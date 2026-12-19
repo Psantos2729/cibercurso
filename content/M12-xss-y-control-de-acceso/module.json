@@ -1,0 +1,33 @@
+{
+  "id": "M12",
+  "slug": "xss-y-control-de-acceso",
+  "position": 12,
+  "title": "XSS y control de acceso",
+  "summary": "Cómo un script se cuela en una página (XSS) y cómo escapar HTML; acceso roto (IDOR) y peticiones falsificadas (CSRF).",
+  "prerequisites": [
+    "M11"
+  ],
+  "concepts": [
+    "HTML y JavaScript en una página",
+    "XSS reflejado y almacenado",
+    "escapar HTML",
+    "IDOR y control de acceso roto",
+    "CSRF y tokens"
+  ],
+  "sources": [
+    "OWASP Top 10 (A01 Control de acceso roto, A03 Inyección) y Cheat Sheets de XSS y CSRF (CC BY-SA 4.0): ideas, redacción propia",
+    "Berkeley CS161, capítulos de XSS y CSRF (CC BY-SA 4.0)",
+    "Stanford CS253 Web Security (solo referencia); PortSwigger Web Security Academy, XSS y control de acceso (solo enlazado)"
+  ],
+  "boss": {
+    "title": "Cuervo del Script",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

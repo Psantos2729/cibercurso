@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Plantilla segura",
+      "statement": "Lee una plantilla con huecos `{nombre}` (solo letras en el nombre del hueco), luego `n` líneas `nombre=valor`. Imprime la plantilla con cada hueco reemplazado por su valor **escapado** con `html.escape` (con `quote=True`). Los huecos sin valor quedan vacíos.",
+      "cases": [
+        {
+          "stdin": "<p>Hola {nombre}, tienes {n} mensajes</p>\n2\nnombre=<b>Ana</b>\nn=3\n",
+          "n": 5,
+          "h": "8f039ea23ef7581f157fad8d0135205ddaa9190fde8e5314cb88bf0205c8ad0e"
+        },
+        {
+          "stdin": "<a title=\"{t}\">x</a>\n1\nt=\" onmouseover=\"robar()\n",
+          "n": 3,
+          "h": "f00be39c18e199f478ae3571265c16eb2158653357838d32863faeee9cc5f7cf"
+        },
+        {
+          "stdin": "{a}{b}\n1\nb=&\n",
+          "n": 1,
+          "h": "cc6b69b40bf71fc62e83faa18f2cb716c60f15129aaf013904019e20c2970852"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Auditoría de accesos",
+      "statement": "Lee `r` recursos `id dueño`, luego `n` peticiones `usuario id` de un registro. Imprime cada petición a un recurso **ajeno o inexistente** como `usuario id`, en orden. Al final imprime cada usuario que hizo 3 o más de esas peticiones, en orden alfabético, como `sospechoso usuario` (o `sin sospechosos`).",
+      "cases": [
+        {
+          "stdin": "3\n1 ana\n2 luis\n3 mia\n5\nana 1\nana 2\nana 3\nana 4\nluis 2\n",
+          "n": 8,
+          "h": "2abac6b4b6eebb8d23475c3f4b891afdd58ae4eecd13ac0af03e8181a1b51bf8"
+        },
+        {
+          "stdin": "1\n1 a\n1\na 1\n",
+          "n": 2,
+          "h": "79c676cf21adcf5abd4a4663eb355f8e8710c28871caf6dacfc8e12e0da1dc4b"
+        },
+        {
+          "stdin": "1\n9 z\n3\nb 1\nb 9\nc 2\n",
+          "n": 8,
+          "h": "2c64356ebb59301466ce51bbd28a6e64578852fed108bb0941fd8365c77df363"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Decodificar entidades",
+      "statement": "Lee `n` líneas con entidades HTML (con nombre como `&lt;` o numéricas como `&#65;` y `&#x41;`). Imprime cada una decodificada y, al lado, separado por ` -> `, la palabra `peligroso` si el texto decodificado contiene `<script` (sin distinguir mayúsculas) o `limpio` si no.",
+      "cases": [
+        {
+          "stdin": "2\n&lt;script&gt;x&lt;/script&gt;\nTom &amp; Jerry\n",
+          "n": 8,
+          "h": "000ccbb31c4a0c374cae2a443c6693777343ee215c9fd0a539a300a50dc68981"
+        },
+        {
+          "stdin": "1\n&#60;SCRIPT&#62;\n",
+          "n": 3,
+          "h": "2deb817a8e11a235273c1d624810e85f4401898188fa6001d11e8032c86d2045"
+        },
+        {
+          "stdin": "1\n&#x48;ola\n",
+          "n": 3,
+          "h": "f04faef7cfd5dba0b3510fa1ed523ab47aba994172bc2ec7160ada843ff234c3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué tipo de XSS afecta a todos los que ven un comentario guardado?",
+      "options": [
+        "Reflejado",
+        "Almacenado",
+        "Basado en DOM",
+        "CSRF"
+      ],
+      "h": "ca82fb219a5c1456dd1136d40796a4fd058c9bfec0f7c7e0fe8744f7b7e5fa8b"
+    },
+    {
+      "question": "¿Cuál es la defensa principal contra XSS?",
+      "options": [
+        "Bloquear la palabra script",
+        "Escapar lo que viene del usuario al mostrarlo",
+        "Usar POST",
+        "Cifrar la base de datos"
+      ],
+      "h": "60882b84c511bae8dc4e5a8523958e200f3bfcd8a20c34cc96eb92b56a00ce70"
+    },
+    {
+      "question": "¿Qué entidad representa el carácter <?",
+      "options": [
+        "&gt;",
+        "&lt;",
+        "&amp;",
+        "&quot;"
+      ],
+      "h": "c17ae00b90770360534f2c2dea58de517d730e10a5a9a4af1abd91acbb0a6633"
+    },
+    {
+      "question": "Cambias ?id=1042 por ?id=1043 y ves la boleta de otro alumno. Es un…",
+      "options": [
+        "XSS",
+        "IDOR / control de acceso roto",
+        "CSRF",
+        "phishing"
+      ],
+      "h": "dbd66c21310a638fe9ea8249f4e19d5593232a4e038f8b9111e9c6695ac98f5c"
+    },
+    {
+      "question": "¿Por qué esconder un botón no es control de acceso?",
+      "options": [
+        "Sí lo es",
+        "Porque el atacante puede escribir la URL o la petición a mano",
+        "Porque los botones son lentos",
+        "Porque HTML no tiene botones"
+      ],
+      "h": "2f9f3201838ab5d7436bb3dccbb3f2cf7136184f5d4b6532c826e2f3feb5900e"
+    },
+    {
+      "question": "¿Qué aprovecha un ataque CSRF?",
+      "options": [
+        "Que el navegador manda tus cookies aunque la petición venga de otra página",
+        "Que tu contraseña es corta",
+        "Un puerto abierto",
+        "Un hash sin sal"
+      ],
+      "h": "1b95c13c9aebdfdd6e5287ecfdd55df5c6084bd25ce37128278be80a170d9c49"
+    },
+    {
+      "question": "¿Qué bandera de cookie ayuda contra CSRF?",
+      "options": [
+        "HttpOnly",
+        "Secure",
+        "SameSite",
+        "Max-Age"
+      ],
+      "h": "8c49e0dc84099ab8b401c896815dabc16cf5f4e3b8f75b488e877236b3216a7e"
+    },
+    {
+      "question": "¿Qué ejecuta código en <img src=x onerror=\"...\">?",
+      "options": [
+        "src",
+        "El atributo de evento onerror",
+        "img",
+        "Nada"
+      ],
+      "h": "55bc45ce9945d058032edc500c60938b88b4c121a7743766c97e83b4dd00a827"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "M12-E03",
+  "title": "¿Es tuya esa boleta?",
+  "statement": "Lee `b` boletas `id dueño`, y luego `n` peticiones `usuario id`. Imprime `200` si la boleta existe y es del usuario, o `403` si no existe o es de otro. El usuario `director` puede ver todas las que existen.",
+  "starter": "b = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Por qué responder igual (403) si la boleta no existe o es ajena?",
+      "options": [
+        "Para ahorrar código",
+        "Para no revelar qué números de boleta existen"
+      ],
+      "answer": 1,
+      "why": "Respuestas distintas dejarían al atacante **enumerar** los ids válidos."
+    }
+  ],
+  "hints": [
+    "Guarda las boletas en un diccionario `{id: dueño}`.",
+    "Permite si `id in boletas and (usuario == boletas[id] or usuario == \"director\")`."
+  ],
+  "tests": [
+    {
+      "stdin": "2\n1042 ana\n1043 luis\n4\nana 1042\nana 1043\ndirector 1043\nana 9999\n",
+      "stdout": "200\n403\n200\n403\n"
+    },
+    {
+      "stdin": "1\n1 x\n1\ndirector 2\n",
+      "stdout": "403\n"
+    }
+  ]
+}

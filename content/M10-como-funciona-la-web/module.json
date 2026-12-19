@@ -1,0 +1,35 @@
+{
+  "id": "M10",
+  "slug": "como-funciona-la-web",
+  "position": 10,
+  "title": "Cómo funciona la web",
+  "summary": "Peticiones y respuestas HTTP, cabeceras, URLs codificadas, cookies y sesiones, y las cabeceras que protegen un sitio.",
+  "prerequisites": [
+    "M09"
+  ],
+  "concepts": [
+    "petición y respuesta HTTP",
+    "métodos GET y POST",
+    "URLs y codificación %",
+    "cookies y sesiones",
+    "tokens (JWT)",
+    "cabeceras de seguridad"
+  ],
+  "sources": [
+    "OWASP Web Security Testing Guide y Cheat Sheets de sesiones y cabeceras HTTP (CC BY-SA 4.0): ideas, redacción propia",
+    "Berkeley CS161, capítulos de seguridad web (CC BY-SA 4.0)",
+    "MDN Web Docs, HTTP (CC BY-SA 2.5, referencia)",
+    "Stanford CS253 Web Security (solo referencia); PortSwigger Web Security Academy (solo enlazado)"
+  ],
+  "boss": {
+    "title": "Chispa del Navegador",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

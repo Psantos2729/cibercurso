@@ -1,0 +1,32 @@
+{
+  "id": "M10-E03",
+  "title": "Revisar cookies",
+  "statement": "Lee `n` y luego `n` cabeceras `Set-Cookie: ...`. Para cada cookie imprime su nombre seguido de lo que le **falta** de esta lista, en este orden: `HttpOnly`, `Secure`, `SameSite`. Si no le falta nada, imprime `nombre ok`. Las banderas no distinguen mayúsculas.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué bandera impide que JavaScript lea la cookie?",
+      "options": [
+        "Secure",
+        "HttpOnly",
+        "SameSite"
+      ],
+      "answer": 1,
+      "why": "**HttpOnly**: la cookie viaja en las peticiones, pero `document.cookie` no la ve."
+    }
+  ],
+  "hints": [
+    "Quita `Set-Cookie: ` y parte por `;`. El nombre es lo que va antes del primer `=`.",
+    "Pasa las banderas a minúsculas y revisa con `startswith` (`SameSite=Lax` empieza con `samesite`)."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nSet-Cookie: sesion=8f3a; HttpOnly; Secure; SameSite=Lax\nSet-Cookie: tema=oscuro\nSet-Cookie: token=abc; secure\n",
+      "stdout": "sesion ok\ntema HttpOnly Secure SameSite\ntoken HttpOnly SameSite\n"
+    },
+    {
+      "stdin": "1\nSet-Cookie: id=1; samesite=Strict; httponly\n",
+      "stdout": "id Secure\n"
+    }
+  ]
+}

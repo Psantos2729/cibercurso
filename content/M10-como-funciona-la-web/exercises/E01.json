@@ -1,0 +1,32 @@
+{
+  "id": "M10-E01",
+  "title": "Leer una petición",
+  "statement": "Lee `n` y luego `n` líneas de una petición HTTP (la primera línea, las cabeceras y quizá una línea vacía). Imprime en líneas separadas el método, la ruta, el valor de `Host` y cuántas cabeceras tiene.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Dónde viajan los datos de un formulario enviado con POST?",
+      "options": [
+        "En la URL",
+        "En el cuerpo de la petición",
+        "En la cookie"
+      ],
+      "answer": 1,
+      "why": "Con **POST** van en el cuerpo, después de la línea vacía."
+    }
+  ],
+  "hints": [
+    "La primera línea se parte en tres con `split()`.",
+    "Cada cabecera: `nombre, valor = linea.split(\": \", 1)`. Para al llegar a una línea vacía."
+  ],
+  "tests": [
+    {
+      "stdin": "4\nGET /buscar?q=gato HTTP/1.1\nHost: colegio.edu\nUser-Agent: Mozilla/5.0\nAccept: */*\n",
+      "stdout": "GET\n/buscar?q=gato\ncolegio.edu\n3\n"
+    },
+    {
+      "stdin": "5\nPOST /login HTTP/1.1\nHost: notas.colegio.edu\nCookie: a=b\n\nusuario=ana\n",
+      "stdout": "POST\n/login\nnotas.colegio.edu\n2\n"
+    }
+  ]
+}

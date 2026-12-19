@@ -1,0 +1,13 @@
+{
+  "id": "M11-E05",
+  "title": "Entrar como admin",
+  "statement": "El editor tiene un login **vulnerable** de práctica. La clave de `admin` es aleatoria: no la vas a adivinar. Usa una inyección SQL en la llamada a `login(...)` para entrar como admin y leer su secreto.\n\nNo leas la base a mano: la idea es entrar por la puerta mal cerrada.",
+  "starter": "import sqlite3, base64\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE usuarios (usuario TEXT, clave TEXT, secreto TEXT)\")\ndb.execute(\"INSERT INTO usuarios VALUES ('ana', 'gato123', 'nada interesante')\")\ndb.execute(\"INSERT INTO usuarios VALUES ('admin', ?, ?)\", (base64.b64encode(__import__(\"os\").urandom(24)).decode(), \"fXNlbm9pdWdfeV9hbGxpbW9je0ZUQw==\"))\n\ndef login(usuario, clave):\n    consulta = \"SELECT usuario, secreto FROM usuarios WHERE usuario = '\" + usuario + \"' AND clave = '\" + clave + \"'\"\n    fila = db.execute(consulta).fetchone()\n    if not fila:\n        return \"acceso denegado\"\n    u, s = fila\n    return u + \": \" + (base64.b64decode(s).decode()[::-1] if u == \"admin\" else s)\n\nprint(login(\"ana\", \"gato123\"))\nprint(login(\"admin\", \"no la sé\"))\n",
+  "hints": [
+    "La consulta pega tu texto entre comillas simples. ¿Qué pasa si tu usuario cierra la comilla?",
+    "Prueba `login(\"admin' --\", \"lo que sea\")`."
+  ],
+  "flag": "8d23d5b64bcb8d1eec318b748f9728270efdb11516a218d9f35f4d40039f79c2",
+  "tests": [],
+  "predict": []
+}

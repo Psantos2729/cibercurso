@@ -1,0 +1,32 @@
+{
+  "id": "M11-E03",
+  "title": "Login a prueba de inyección",
+  "statement": "El editor crea una tabla `usuarios` con dos cuentas. Lee `n` intentos, cada uno en dos líneas (usuario y clave). Para cada intento imprime `bienvenido USUARIO` si las credenciales son correctas o `acceso denegado` si no.\n\nUsa una consulta **con parámetros**: las pruebas incluyen intentos como `admin' --`, que deben fallar.",
+  "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE usuarios (usuario TEXT, clave TEXT)\")\ndb.executemany(\"INSERT INTO usuarios VALUES (?, ?)\", [(\"admin\", \"Zx9!muy-larga\"), (\"ana\", \"gato123\")])\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "Con parámetros, ¿qué busca la base de datos si el usuario escribe `admin' --`?",
+      "options": [
+        "Al usuario admin",
+        "Un usuario llamado literalmente `admin' --`",
+        "Todos los usuarios"
+      ],
+      "answer": 1,
+      "why": "En un hueco `?` todo es **dato**: busca ese nombre tal cual, y no existe."
+    }
+  ],
+  "hints": [
+    "`db.execute(\"SELECT usuario FROM usuarios WHERE usuario = ? AND clave = ?\", (u, c)).fetchone()`.",
+    "Si da `None`, el acceso se niega."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nana\ngato123\nadmin' --\nx\nadmin\nZx9!muy-larga\n",
+      "stdout": "bienvenido ana\nacceso denegado\nbienvenido admin\n"
+    },
+    {
+      "stdin": "2\nana\n' OR '1'='1\n' OR '1'='1' --\nx\n",
+      "stdout": "acceso denegado\nacceso denegado\n"
+    }
+  ]
+}

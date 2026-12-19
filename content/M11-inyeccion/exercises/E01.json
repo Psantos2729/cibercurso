@@ -1,0 +1,36 @@
+{
+  "id": "M11-E01",
+  "title": "Consultar con parámetros",
+  "statement": "El editor ya crea la tabla `alumnos` (nombre, grado, nota) con tres filas. Lee un grado y una nota mínima, y con una consulta **con parámetros** imprime los nombres de los alumnos de ese grado con nota mayor o igual, ordenados por nota de mayor a menor, uno por línea. Si no hay ninguno, imprime `nadie`.",
+  "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE alumnos (nombre TEXT, grado INTEGER, nota INTEGER)\")\ndb.executemany(\"INSERT INTO alumnos VALUES (?, ?, ?)\", [(\"ana\", 5, 92), (\"luis\", 5, 71), (\"mia\", 4, 88)])\n\ngrado = int(input())\nminimo = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué devuelve `fetchall()` si ninguna fila cumple?",
+      "options": [
+        "None",
+        "Una lista vacía",
+        "Un error"
+      ],
+      "answer": 1,
+      "why": "`fetchall()` siempre da una lista; vacía si no hay filas (`fetchone()` es el que da `None`)."
+    }
+  ],
+  "hints": [
+    "La consulta: `\"SELECT nombre FROM alumnos WHERE grado = ? AND nota >= ? ORDER BY nota DESC\"`.",
+    "Pásale `(grado, minimo)` como segundo argumento de `db.execute`."
+  ],
+  "tests": [
+    {
+      "stdin": "5\n70\n",
+      "stdout": "ana\nluis\n"
+    },
+    {
+      "stdin": "4\n90\n",
+      "stdout": "nadie\n"
+    },
+    {
+      "stdin": "5\n80\n",
+      "stdout": "ana\n"
+    }
+  ]
+}

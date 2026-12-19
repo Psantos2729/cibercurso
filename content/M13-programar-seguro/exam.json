@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Validar direcciones IP de un formulario",
+      "statement": "Lee `n` entradas. Imprime `ok` si es una IPv4 válida escrita de forma **canónica** (cuatro números de 0 a 255, solo dígitos, sin ceros a la izquierda salvo el `0` solo, sin espacios), o `rechazar` si no.",
+      "cases": [
+        {
+          "stdin": "5\n10.0.0.1\n010.0.0.1\n8.8.8.8; rm -rf\n256.1.1.1\n0.0.0.0\n",
+          "n": 5,
+          "h": "a20381793b55e407a28a567e3a766062f54e7e794610786ed037b2cf04a4e106"
+        },
+        {
+          "stdin": "1\n1.2.3.4 \n",
+          "n": 1,
+          "h": "ec81ee83a4952bd68d20dc4089d7854a6f5dfa0e1be57344bd4bb1634bf25e22"
+        },
+        {
+          "stdin": "2\n1..2.3\n192.168.001.1\n",
+          "n": 2,
+          "h": "b107c843c2ab355b3ca64896699a6b5a35f1fd2e07cb01f802ce5715cde78169"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Descargas seguras",
+      "statement": "Lee `k` archivos permitidos `id nombre` y luego `n` pedidos. Un pedido puede ser un id (solo dígitos) o un nombre. Imprime el nombre si el pedido es un id que existe, o si es exactamente uno de los nombres permitidos; imprime `404` en cualquier otro caso (incluidos intentos con `..` o `/`).",
+      "cases": [
+        {
+          "stdin": "2\n1 tarea1.pdf\n2 horario.png\n4\n1\nhorario.png\n../../etc/passwd\n3\n",
+          "n": 4,
+          "h": "5bdc6e61c2a52c22dd71e7c2bde05c61b5d4d1f097e89ad6aefd13833d0e2887"
+        },
+        {
+          "stdin": "1\n7 a.txt\n1\nfotos/../a.txt\n",
+          "n": 1,
+          "h": "6b3c238ebcf1f3c07cf0e556faa82c6b8fe96840ff4b6b7e9962a2d855843a0b"
+        },
+        {
+          "stdin": "1\n5 x\n1\n5\n",
+          "n": 1,
+          "h": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Auditoría de dependencias",
+      "statement": "Lee `k` avisos `paquete version_arreglada`, luego `n` dependencias `paquete==version` de un proyecto. Imprime cada dependencia vulnerable (versión menor que la arreglada) como `paquete version -> version_arreglada`. Imprime además `posible typosquatting paquete` para cada dependencia cuyo nombre esté a distancia de edición 1 de algún paquete de los avisos (sin ser igual). Al final, `revisar X` con el total de líneas impresas antes.",
+      "cases": [
+        {
+          "stdin": "2\nrequests 2.31.0\nurllib3 1.26.18\n3\nrequests==2.28.1\nreqeusts==1.0.0\nurllib3==2.0.0\n",
+          "n": 6,
+          "h": "f8910cad2b5dec9c747ba00140e4cdf2e3c8a19d45565d791ea5a5519a05feb5"
+        },
+        {
+          "stdin": "1\nflask 2.3.2\n1\nflask==2.3.2\n",
+          "n": 2,
+          "h": "936202958c42789cdddca127e5d0d363aecfbc6ae93fb01d8e5dd451c101d082"
+        },
+        {
+          "stdin": "1\nnumpy 1.22.0\n1\nnumpi==1.0.0\n",
+          "n": 5,
+          "h": "21501ce42585e8be1ed1aeaef47ff20f7a7b2085dc3ca835e4a453e99a3c57ee"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Por qué es mejor una lista blanca que una lista negra para validar?",
+      "options": [
+        "Es más corta",
+        "Acepta solo lo conocido; lo que olvidaste queda rechazado",
+        "Es más rápida",
+        "No hay diferencia"
+      ],
+      "h": "6f716161eb7e15d57f762d2100a023cbeb6111dbc6cc9e327f86a07ae615d302"
+    },
+    {
+      "question": "¿Qué validación protege de verdad?",
+      "options": [
+        "La del navegador",
+        "La del servidor",
+        "La del cortafuegos",
+        "La del correo"
+      ],
+      "h": "a00dd0e8678d223b57c02297351b5fd35f0a33d98f1af7edb1625bbe01760e41"
+    },
+    {
+      "question": "archivo=../../etc/passwd es un ataque de…",
+      "options": [
+        "XSS",
+        "recorrido de rutas",
+        "CSRF",
+        "phishing"
+      ],
+      "h": "1236b0558fe7bf81a54cc9c27a08aeecf1455b27959e3e985787de751960e869"
+    },
+    {
+      "question": "¿Qué debe ver el usuario cuando el programa falla?",
+      "options": [
+        "El traceback completo",
+        "Un mensaje genérico; el detalle va al registro",
+        "La consulta SQL",
+        "Nada, la página en blanco"
+      ],
+      "h": "9afb7ed619d1e947d5c3abfa6969718f9316002908f03d25d5fbbdd085b54756"
+    },
+    {
+      "question": "¿Dónde deben vivir las claves de una API?",
+      "options": [
+        "En el código",
+        "En un comentario",
+        "En variables de entorno o un gestor de secretos",
+        "En el README"
+      ],
+      "h": "7263876b8e60e249de21fc18c000717f65651ed939581287df5af1eb72db1095"
+    },
+    {
+      "question": "Se filtró una clave en un commit viejo. ¿Qué haces?",
+      "options": [
+        "Borrarla en un commit nuevo y listo",
+        "Cambiar (rotar) la clave",
+        "Hacer el repositorio privado y listo",
+        "Nada"
+      ],
+      "h": "11c90e6e922541c2360e628244c98bacfc1d02c0ba9cd9f544952d7f8811241a"
+    },
+    {
+      "question": "¿Qué módulo de Python se usa para generar tokens de seguridad?",
+      "options": [
+        "random",
+        "secrets",
+        "time",
+        "math"
+      ],
+      "h": "7c327243a75f748e72444b860b029367954234265a1217f5af509364227db885"
+    },
+    {
+      "question": "Instalar reqeusts en lugar de requests puede traer un paquete malicioso. Eso es…",
+      "options": [
+        "typosquatting de paquetes",
+        "IDOR",
+        "inyección SQL",
+        "phishing por SMS"
+      ],
+      "h": "fe23011bb3d6285d7c528fdb2b5c2386a7ce92d14620aea4f77ebbe8d68c4270"
+    }
+  ]
+}

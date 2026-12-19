@@ -1,0 +1,13 @@
+{
+  "id": "M10-E05",
+  "title": "Lo que dice el token",
+  "statement": "Iniciaste sesión en un sitio de práctica y te dio este token de sesión:\n\n```\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvIjoiYW5hIiwicm9sIjoiYWx1bW5vIiwibm90YSI6IkNURntqd3Rfbm9fZXNfY2lmcmFkb30ifQ.c2ltdWxhZGE\n```\n\nUsa el editor de Python para leer lo que lleva adentro. Pega la bandera.",
+  "starter": "token = \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvIjoiYW5hIiwicm9sIjoiYWx1bW5vIiwibm90YSI6IkNURntqd3Rfbm9fZXNfY2lmcmFkb30ifQ.c2ltdWxhZGE\"\n",
+  "hints": [
+    "Un JWT tiene tres partes separadas por puntos; los datos van en la del medio.",
+    "Agrega `=` hasta que el largo sea múltiplo de 4 y usa `base64.urlsafe_b64decode`."
+  ],
+  "flag": "f7fbca570b386903cc477fb64785912cbb946c33cf922e7d17865fc080ec3e89",
+  "tests": [],
+  "predict": []
+}

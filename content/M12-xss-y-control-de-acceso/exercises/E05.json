@@ -1,0 +1,13 @@
+{
+  "id": "M12-E05",
+  "title": "Comentario escondido",
+  "statement": "Este es el HTML de una página del foro. A simple vista no muestra nada raro, pero alguien dejó un mensaje escondido:\n\n```\n<html><body><h1>Foro del colegio</h1><!-- pista: &#67;&#84;&#70;&#123;&#101;&#110;&#116;&#105;&#100;&#97;&#100;&#101;&#115;&#95;&#97;&#108;&#95;&#100;&#101;&#115;&#99;&#117;&#98;&#105;&#101;&#114;&#116;&#111;&#125; --><p>Bienvenidos</p></body></html>\n```\n\nEncuéntralo y decodifícalo en el editor de Python. Pega la bandera.",
+  "starter": "import html\npagina = '<html><body><h1>Foro del colegio</h1><!-- pista: &#67;&#84;&#70;&#123;&#101;&#110;&#116;&#105;&#100;&#97;&#100;&#101;&#115;&#95;&#97;&#108;&#95;&#100;&#101;&#115;&#99;&#117;&#98;&#105;&#101;&#114;&#116;&#111;&#125; --><p>Bienvenidos</p></body></html>'\n",
+  "hints": [
+    "Lo que está entre `<!--` y `-->` es un comentario: el navegador no lo muestra, pero está en el código fuente.",
+    "Los `&#67;` son entidades HTML numéricas: `html.unescape(...)` las convierte en texto."
+  ],
+  "flag": "8114568dc2ab935ce5b9c84920f0ebb0d8d3fed787d36dd368ff2b98db28b541",
+  "tests": [],
+  "predict": []
+}

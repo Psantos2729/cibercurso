@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Construir una respuesta",
+      "statement": "Lee un código de estado y `n` cabeceras `Nombre valor` (el valor es todo después del primer espacio). Imprime la primera línea de la respuesta `HTTP/1.1 CODIGO TEXTO` (200 OK, 301 Moved Permanently, 403 Forbidden, 404 Not Found, 500 Internal Server Error) y luego cada cabecera como `Nombre: valor`, ordenadas alfabéticamente por nombre.",
+      "cases": [
+        {
+          "stdin": "200\n2\nContent-Type text/html\nCache-Control no-store\n",
+          "n": 7,
+          "h": "e0b466e1134ad044db8449fb0398b018b03be84631cac5e26f2615f0cdea4c26"
+        },
+        {
+          "stdin": "404\n0\n",
+          "n": 4,
+          "h": "512742e07bd24d1e1baa5d2d74c70cc84b0c22a33242b926d9a9abd7116c1700"
+        },
+        {
+          "stdin": "301\n1\nLocation https://colegio.edu/nuevo\n",
+          "n": 6,
+          "h": "d105c811b396a6364b9903434cf825c0782953be38d3e00fb81da0ddf0b4e20a"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Leer un JWT",
+      "statement": "Lee un JWT. Decodifica la parte de datos (Base64 URL, agregando el relleno `=` que falte) e imprime cada campo como `clave valor`, ordenados por clave. Luego imprime `ADMIN` si existe el campo `rol` con valor `admin`, o `normal` si no.",
+      "cases": [
+        {
+          "stdin": "eyJhbGciOiJIUzI1NiJ9.eyJ1c3VhcmlvIjoiYW5hIiwicm9sIjoiYWx1bW5vIn0.x\n",
+          "n": 5,
+          "h": "8c9345b0fa08eac0d31f39165e629cf542f18acd1840ab401faede63b3dca823"
+        },
+        {
+          "stdin": "eyJhbGciOiJub25lIn0.eyJyb2wiOiJhZG1pbiIsImlkIjo3fQ.\n",
+          "n": 5,
+          "h": "7871e0340f008054cba6834990483cc8ce1df14b88f5f3526a2f36ce1dd10965"
+        },
+        {
+          "stdin": "e30.eyJ6IjoxLCJhIjoiYiJ9.f\n",
+          "n": 5,
+          "h": "32f1dbb9f27f21c197702f943dfffcae7e600e0b88e26910e991f370c6336edb"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Mismo origen",
+      "statement": "Lee `n` y luego `n` líneas con dos URLs separadas por un espacio. Imprime `mismo` si tienen el mismo origen (esquema, host y puerto; si no hay puerto, 80 para http y 443 para https) o `distinto` si no.",
+      "cases": [
+        {
+          "stdin": "3\nhttps://a.com/x https://a.com:443/y\nhttp://a.com https://a.com\nhttps://a.com https://b.a.com\n",
+          "n": 3,
+          "h": "3e46f5b29e2b37684083bc7048e62785d2255180cc0cfbb590d212613aa25d51"
+        },
+        {
+          "stdin": "1\nhttp://x.com:8080/a http://x.com:8080/b\n",
+          "n": 1,
+          "h": "7850454930a3573c85a74626422f2959e57a91e7dd86d9799d1880f3d398504c"
+        },
+        {
+          "stdin": "1\nhttp://x.com:80 http://x.com\n",
+          "n": 1,
+          "h": "7850454930a3573c85a74626422f2959e57a91e7dd86d9799d1880f3d398504c"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Por qué no se debe mandar una contraseña con GET?",
+      "options": [
+        "GET es más lento",
+        "Queda en la URL: historial, registros y enlaces",
+        "GET no admite letras",
+        "GET no usa HTTPS"
+      ],
+      "h": "d12a28c396e2e08024e416e7a3e70eddba0350812f33f753e8b3577747930867"
+    },
+    {
+      "question": "Quien roba tu cookie de sesión puede…",
+      "options": [
+        "solo ver tu nombre",
+        "hacerse pasar por ti sin tu contraseña",
+        "cambiar tu contraseña sin entrar",
+        "nada"
+      ],
+      "h": "30ce4d0586c660e3bd6b8e2a7169c5d4474e00e39eb5df49e1027632dfb99f71"
+    },
+    {
+      "question": "¿Qué bandera impide que una cookie viaje sin cifrar?",
+      "options": [
+        "HttpOnly",
+        "Secure",
+        "SameSite",
+        "Max-Age"
+      ],
+      "h": "7d4331473abded0def00eceb934c3cb720c8df210304e88c6e5503db70d95733"
+    },
+    {
+      "question": "Los datos dentro de un JWT están…",
+      "options": [
+        "cifrados con AES",
+        "solo codificados: cualquiera los lee",
+        "hasheados",
+        "ocultos por el navegador"
+      ],
+      "h": "efa4c59b4d388f6b50783ead6b74f186ff35f7d4c84a3d708876ca56b5987297"
+    },
+    {
+      "question": "¿Qué cabecera ayuda a frenar XSS diciendo de dónde se cargan scripts?",
+      "options": [
+        "Strict-Transport-Security",
+        "Content-Security-Policy",
+        "Server",
+        "Cookie"
+      ],
+      "h": "4b754b2372fca10bbd07bd1e098cf3e31c058f35e45b507c2312636d5a5bdffe"
+    },
+    {
+      "question": "El origen de una página lo forman…",
+      "options": [
+        "el host solo",
+        "esquema, host y puerto",
+        "la ruta y la consulta",
+        "la IP"
+      ],
+      "h": "75946f2660b2daa8759bf636caea46a8c0f55ac7761e1fbbf868d885d24f4c54"
+    },
+    {
+      "question": "¿Qué es %3C decodificado?",
+      "options": [
+        ">",
+        "<",
+        "%",
+        "3C"
+      ],
+      "h": "7a0e09f3f1a4054289ee12cd55e7e4402b8be8619f5795ba070c903faee186ae"
+    },
+    {
+      "question": "¿Quién controla las cabeceras de una petición HTTP?",
+      "options": [
+        "El servidor",
+        "Quien manda la petición",
+        "El DNS",
+        "El cortafuegos"
+      ],
+      "h": "50badfca5e8f14e5adbd07601c6e24639b72f77510c7a4f5c70c3961d4e475d2"
+    }
+  ]
+}

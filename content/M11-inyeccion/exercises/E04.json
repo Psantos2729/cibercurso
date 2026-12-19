@@ -1,0 +1,35 @@
+{
+  "id": "M11-E04",
+  "title": "Ordenar con lista blanca",
+  "statement": "El editor crea la tabla `alumnos`. Lee el nombre de una columna por la que el usuario quiere ordenar. Si es `nombre`, `grado` o `nota`, úsala; si no (podría ser un intento de inyección), usa `nombre`. Imprime primero `orden COLUMNA` y luego las filas ordenadas de menor a mayor por esa columna (en empate, por nombre), como `nombre grado nota`.",
+  "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE alumnos (nombre TEXT, grado INTEGER, nota INTEGER)\")\ndb.executemany(\"INSERT INTO alumnos VALUES (?, ?, ?)\", [(\"ana\", 5, 92), (\"luis\", 5, 71), (\"mia\", 4, 88)])\n\ncolumna = input()\n",
+  "predict": [
+    {
+      "question": "¿Por qué no sirve `ORDER BY ?` con parámetros?",
+      "options": [
+        "Sí sirve",
+        "Los `?` son para valores, no para nombres de columnas"
+      ],
+      "answer": 1,
+      "why": "Un hueco `?` siempre es un dato; un nombre de columna es parte del código. Para eso, **lista blanca**."
+    }
+  ],
+  "hints": [
+    "`if columna not in {\"nombre\", \"grado\", \"nota\"}: columna = \"nombre\"`.",
+    "Ya validada, puedes pegarla: `\"SELECT * FROM alumnos ORDER BY \" + columna + \", nombre\"`."
+  ],
+  "tests": [
+    {
+      "stdin": "nota\n",
+      "stdout": "orden nota\nluis 5 71\nmia 4 88\nana 5 92\n"
+    },
+    {
+      "stdin": "grado\n",
+      "stdout": "orden grado\nmia 4 88\nana 5 92\nluis 5 71\n"
+    },
+    {
+      "stdin": "nota; DROP TABLE alumnos\n",
+      "stdout": "orden nombre\nana 5 92\nluis 5 71\nmia 4 88\n"
+    }
+  ]
+}
