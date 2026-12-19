@@ -1,0 +1,41 @@
+{
+  "id": "M03-E04",
+  "title": "Permisos a número",
+  "statement": "Lee los 10 caracteres de permisos de `ls -l` (como `-rw-r-----`) e imprime el número octal de 3 dígitos (`640`).\n\nEn la segunda línea imprime `PELIGRO` si **otros** pueden escribir, o `OK` si no.",
+  "starter": "p = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué número es `r-x`?",
+      "options": [
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "why": "r = 4 y x = 1: 4 + 1 = **5**."
+    }
+  ],
+  "hints": [
+    "Ignora el primer carácter (el tipo): trabaja con `p[1:]`.",
+    "Recorre de 3 en 3 y suma 4, 2 o 1 por cada letra.",
+    "\"Otros\" son los últimos tres caracteres; la `w` es el penúltimo de toda la cadena: `p[8]`."
+  ],
+  "tests": [
+    {
+      "stdin": "-rw-r-----\n",
+      "stdout": "640\nOK\n"
+    },
+    {
+      "stdin": "drwxr-xr-x\n",
+      "stdout": "755\nOK\n"
+    },
+    {
+      "stdin": "-rwxrwxrwx\n",
+      "stdout": "777\nPELIGRO\n"
+    },
+    {
+      "stdin": "----------\n",
+      "stdout": "000\nOK\n"
+    }
+  ]
+}

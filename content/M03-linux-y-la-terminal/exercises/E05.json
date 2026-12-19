@@ -1,0 +1,36 @@
+{
+  "id": "M03-E05",
+  "title": "¿Dónde quedé?",
+  "statement": "Lee la carpeta inicial (ruta absoluta), luego `n` y `n` destinos de `cd` (absolutos o relativos, con `.` y `..`). Imprime la carpeta en la que terminas después de cada `cd`, una por línea. Subir desde `/` te deja en `/`.",
+  "starter": "actual = input()\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "Estás en `/home/ana`. ¿Dónde quedas tras `cd ../../etc`?",
+      "options": [
+        "/home/etc",
+        "/etc",
+        "/home/ana/etc"
+      ],
+      "answer": 1,
+      "why": "Dos `..` te llevan a `/`, y de ahí entras a `etc`: **/etc**."
+    }
+  ],
+  "hints": [
+    "Guarda la ruta como lista de partes: `\"/home/ana\"` → `[\"home\", \"ana\"]`.",
+    "Si el destino empieza con `/`, empieza con la lista vacía. `..` hace `pop()` (si hay algo), `.` y vacío no hacen nada."
+  ],
+  "tests": [
+    {
+      "stdin": "/home/ana\n3\n../luis\nfotos/./2026\n/etc\n",
+      "stdout": "/home/luis\n/home/luis/fotos/2026\n/etc\n"
+    },
+    {
+      "stdin": "/\n2\n..\nvar/log\n",
+      "stdout": "/\n/var/log\n"
+    },
+    {
+      "stdin": "/a/b/c\n2\n../../..\n../x\n",
+      "stdout": "/\n/x\n"
+    }
+  ]
+}

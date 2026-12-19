@@ -1,0 +1,36 @@
+{
+  "id": "M01-E02",
+  "title": "Hex a texto",
+  "statement": "Lee una cadena de dígitos hexadecimales (siempre un número par de dígitos, sin espacios) y escribe el texto ASCII que representa: cada par de dígitos es un byte.\n\nEjemplo: con `486f6c61` imprime `Hola`.",
+  "starter": "h = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué carácter es el byte `41`?",
+      "options": [
+        "A",
+        "a",
+        "4"
+      ],
+      "answer": 0,
+      "why": "`41` hex = 65 decimal, que en ASCII es la **A** mayúscula."
+    }
+  ],
+  "hints": [
+    "Recorre la cadena de 2 en 2: `for i in range(0, len(h), 2)`.",
+    "Cada par: `chr(int(h[i:i+2], 16))`. También existe `bytes.fromhex(h).decode()`."
+  ],
+  "tests": [
+    {
+      "stdin": "486f6c61\n",
+      "stdout": "Hola\n"
+    },
+    {
+      "stdin": "4354467b6865787d\n",
+      "stdout": "CTF{hex}\n"
+    },
+    {
+      "stdin": "61\n",
+      "stdout": "a\n"
+    }
+  ]
+}

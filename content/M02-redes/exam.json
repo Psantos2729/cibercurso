@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Contar direcciones",
+      "statement": "Lee `n` y luego `n` sufijos CIDR (enteros de 0 a 32). Para cada uno imprime cuántas direcciones tiene la red y cuántas son usables (total − 2; para /31 y /32 imprime el total en ambas), separadas por un espacio.",
+      "cases": [
+        {
+          "stdin": "3\n24\n30\n32\n",
+          "n": 6,
+          "h": "92ec0bdbe9de4cdafd84b0985bf7551ab374f9d698507719dddbd87258f742db"
+        },
+        {
+          "stdin": "2\n16\n31\n",
+          "n": 4,
+          "h": "91ea2b4d3da4b553697dc326bbfe933760fcf66e2481db4baff5b7a608ed80cb"
+        },
+        {
+          "stdin": "1\n8\n",
+          "n": 2,
+          "h": "22fef5983494bd201c81ae86839dfaa60318b7f56ee842f6d744a71a3559658e"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Conexiones por puerto",
+      "statement": "Lee `n` y luego `n` líneas `ip_origen puerto_destino`. Imprime cada puerto distinto con cuántas conexiones recibió, ordenados por puerto de menor a mayor, con el formato `puerto cantidad`.",
+      "cases": [
+        {
+          "stdin": "5\n1.1.1.1 443\n2.2.2.2 22\n1.1.1.1 443\n3.3.3.3 80\n4.4.4.4 22\n",
+          "n": 6,
+          "h": "f25e9468cc472c56d08d86eedc0547471587c4cfbebbb774f753097e139f766d"
+        },
+        {
+          "stdin": "1\n9.9.9.9 3389\n",
+          "n": 2,
+          "h": "6587e9da1e1ef19ce5871840dc208852406fab679d94dfcbb62c10909b75a938"
+        },
+        {
+          "stdin": "3\n1.1.1.1 8080\n1.1.1.1 80\n1.1.1.1 8080\n",
+          "n": 4,
+          "h": "515e4fecc82867a52e470881e6deff083de94bc60d0c48cf97d3aef77a1a508f"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "IP a número y de vuelta",
+      "statement": "Lee `n` y luego `n` líneas. Si la línea tiene puntos, es una IPv4: imprime su número de 32 bits. Si no, es un número: imprime la IP con puntos.",
+      "cases": [
+        {
+          "stdin": "2\n10.0.0.1\n3232235786\n",
+          "n": 2,
+          "h": "3c6a9a06e49abfabf0a93026092ec9535aa98b93743333265b81c8bbcb41f0ee"
+        },
+        {
+          "stdin": "2\n255.255.255.255\n0\n",
+          "n": 2,
+          "h": "42f792fb972ad28cd93c778fd83c034ec36c0657ef7eb95386ee429b21e85891"
+        },
+        {
+          "stdin": "1\n172.16.5.4\n",
+          "n": 1,
+          "h": "0dff247556171c9d2330e89beb6807e51cc9a6ee3bb96d19fde53351f1c8f370"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Cuántos bytes tiene una dirección IPv4?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "h": "09c605aaa4d64d2a73fade77b716ba78dfd8aba30659de3d4a953723e3f55fbf"
+    },
+    {
+      "question": "¿Qué identifica el puerto?",
+      "options": [
+        "La máquina",
+        "El programa o servicio dentro de la máquina",
+        "El país",
+        "El cable"
+      ],
+      "h": "bec9ae9bf0c984efe4c860b1cbd6c10776c0d8fb5824aedc2834880cbe52eb9f"
+    },
+    {
+      "question": "¿Qué paso del saludo TCP envía el servidor?",
+      "options": [
+        "SYN",
+        "SYN-ACK",
+        "ACK",
+        "FIN"
+      ],
+      "h": "0b8f4d02eaf46d06eb3ac164e5ae144efbb1574a11d0da94cd13a33d37832b4f"
+    },
+    {
+      "question": "¿Por qué DNS suele ir sobre UDP?",
+      "options": [
+        "Porque es cifrado",
+        "Porque las consultas son cortas y la rapidez importa",
+        "Porque TCP no tiene puertos",
+        "Porque UDP garantiza el orden"
+      ],
+      "h": "21e2587c4943a99b4a6b4fb202f86b4f1ee368fff7dbc1464f233a244c2a2f22"
+    },
+    {
+      "question": "¿Cuál de estas IP es privada?",
+      "options": [
+        "8.8.8.8",
+        "172.32.1.1",
+        "192.168.10.4",
+        "200.1.1.1"
+      ],
+      "h": "ca64df4c30c25d1aa5af2d69aa23c6a0fca2d538392f6e3930e2dc2a6cedf812"
+    },
+    {
+      "question": "En un wifi abierto, ¿qué protocolo deja ver tu contraseña a quien escuche?",
+      "options": [
+        "HTTPS",
+        "SSH",
+        "HTTP",
+        "Ninguno"
+      ],
+      "h": "af961e97d066e1e69f194d034a863474de4a84b8d627017fc4f90849e8ced5b7"
+    },
+    {
+      "question": "¿Qué máscara corresponde a /16?",
+      "options": [
+        "255.0.0.0",
+        "255.255.0.0",
+        "255.255.255.0",
+        "255.255.255.255"
+      ],
+      "h": "5e68ee479a5e9a337316f52d8e518bc197198093f64afe28acb19116ed71ad5f"
+    },
+    {
+      "question": "Si alguien envenena el DNS, ¿qué logra?",
+      "options": [
+        "Apagar tu computadora",
+        "Que un nombre correcto te lleve a la IP del atacante",
+        "Leer tus archivos locales",
+        "Cambiar tu contraseña"
+      ],
+      "h": "e955c77a5259690e2c34398317e656c4256aa1a90f7b135f19b976427218e6e0"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "M01-E05",
+  "title": "Mensaje en capas",
+  "statement": "Interceptaste este mensaje. Primero está en **Base64**, y lo que sale está en **hexadecimal**:\n\n```\nNDM1NDQ2N2I2MjY5NzQ3MzVmNzk1ZjYyNzk3NDY1NzM3ZA==\n```\n\nQuita las dos capas en el editor de Python y pega la bandera.",
+  "starter": "import base64\nm = \"NDM1NDQ2N2I2MjY5NzQ3MzVmNzk1ZjYyNzk3NDY1NzM3ZA==\"\n",
+  "hints": [
+    "`base64.b64decode(m).decode()` te da una cadena de dígitos hex.",
+    "Luego `bytes.fromhex(...).decode()`."
+  ],
+  "flag": "61c7e0bb94a66c457c26c18e6baed29b2174d2caed1602747a2981b20813bd0b",
+  "tests": [],
+  "predict": []
+}

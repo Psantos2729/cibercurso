@@ -1,0 +1,45 @@
+{
+  "id": "M01-E04",
+  "title": "¿Qué es este archivo?",
+  "statement": "Lee los primeros bytes de un archivo en hexadecimal (minúsculas, sin espacios) y su nombre en la línea siguiente. Imprime el tipo real según la firma (`png`, `pdf`, `zip`, `jpg`, `exe` o `desconocido`, con la tabla de la lección) y, en otra línea, `SOSPECHOSO` si la extensión del nombre no coincide con el tipo real, o `OK` si coincide.\n\nPara `zip` acepta las extensiones `zip` y `docx`. Si el tipo es `desconocido`, imprime `OK`.\n\nEjemplo: con `4d5a9000` y `tarea.pdf` imprime `exe` y `SOSPECHOSO`.",
+  "starter": "cab = input()\nnombre = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué da `\"foto.tar.png\".split(\".\")[-1]`?",
+      "options": [
+        "foto",
+        "tar",
+        "png"
+      ],
+      "answer": 2,
+      "why": "`[-1]` toma el **último** trozo: la extensión que se ve al final."
+    }
+  ],
+  "hints": [
+    "Guarda las firmas en un diccionario y usa `cab.startswith(firma)`.",
+    "La extensión es `nombre.split(\".\")[-1].lower()`.",
+    "Para zip, compara contra una lista: `ext in [\"zip\", \"docx\"]`."
+  ],
+  "tests": [
+    {
+      "stdin": "4d5a9000\ntarea.pdf\n",
+      "stdout": "exe\nSOSPECHOSO\n"
+    },
+    {
+      "stdin": "89504e470d0a\nfoto.png\n",
+      "stdout": "png\nOK\n"
+    },
+    {
+      "stdin": "504b0304\ninforme.docx\n",
+      "stdout": "zip\nOK\n"
+    },
+    {
+      "stdin": "00112233\nraro.bin\n",
+      "stdout": "desconocido\nOK\n"
+    },
+    {
+      "stdin": "ffd8ffe0\nvacaciones.JPG\n",
+      "stdout": "jpg\nOK\n"
+    }
+  ]
+}

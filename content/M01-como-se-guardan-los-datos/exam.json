@@ -1,0 +1,174 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Binario a decimal",
+      "statement": "Lee `n` y luego `n` líneas, cada una un número binario de hasta 16 dígitos. Imprime cada uno en decimal, uno por línea, y al final la suma de todos en una línea `suma X`.",
+      "cases": [
+        {
+          "stdin": "3\n101\n11111111\n0\n",
+          "n": 5,
+          "h": "543683b743f9b22408ea62aeb985cdb611f8c2815fd8fe2d78e714f695f0f4a4"
+        },
+        {
+          "stdin": "1\n1000000000000000\n",
+          "n": 3,
+          "h": "f47615d4af043fa0bb00de75efc9434165cfe42dddaecb1637766d23dafef8c9"
+        },
+        {
+          "stdin": "2\n1\n10\n",
+          "n": 4,
+          "h": "581d87f6a863fabb895f637c59fb943de4063508492f1d9bd3070533c4339569"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Texto a hex",
+      "statement": "Lee una línea de texto ASCII e imprime cada carácter como dos dígitos hexadecimales en minúscula, separados por espacios.",
+      "cases": [
+        {
+          "stdin": "Hola\n",
+          "n": 4,
+          "h": "8ee42c7ae0f4604b544fe3f7e6e675603df46f56093c9bc70152ec1a2c834326"
+        },
+        {
+          "stdin": "CTF{a b}\n",
+          "n": 8,
+          "h": "7028aae7611e20e41f9f87a9914c61e043e5282b654a9cd098bcd02fcec43194"
+        },
+        {
+          "stdin": "z\n",
+          "n": 1,
+          "h": "fdee4726c2847c8788b39cb69f2777cf672711bb11d9622b07f0fe23fac1480e"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Base64 o no",
+      "statement": "Lee `n` y luego `n` cadenas. Para cada una imprime el texto decodificado si es Base64 válido **y** el resultado es texto UTF-8, o `no` si no lo es. Usa `base64.b64decode(s, validate=True)` dentro de un `try`.",
+      "cases": [
+        {
+          "stdin": "3\naG9sYQ==\nesto no!\nQ1RG\n",
+          "n": 3,
+          "h": "f652ac5da268cede5c6757181bb4afb539f1cbc992396343b293950a9a1a8e55"
+        },
+        {
+          "stdin": "2\n////\nc2VndXJv\n",
+          "n": 2,
+          "h": "31bcdce4d80e55911b7934551ba558ab2f8265b62e7c19b10e819797a83862e0"
+        },
+        {
+          "stdin": "1\nYQ\n",
+          "n": 1,
+          "h": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Mayúsculas sin upper",
+      "statement": "Lee una línea y pasa a mayúscula solo las letras `a`–`z` usando `ord` y `chr` (resta 32). Lo demás queda igual. Imprime el resultado.",
+      "cases": [
+        {
+          "stdin": "hola mundo 123\n",
+          "n": 3,
+          "h": "8f47f1c7afcd5e79137c4f2a6e60892a98c87786960663c5392a7cf0ec47d1f0"
+        },
+        {
+          "stdin": "CTF{xYz}\n",
+          "n": 1,
+          "h": "6ed186e9bd02809f8bf0cd67fd5da27678a845b8284efcfe18b1474b221e970c"
+        },
+        {
+          "stdin": "ñandú\n",
+          "n": 1,
+          "h": "e823257db33c97f997ed67e4cd93411ec83b4b2a4943eefbf6297e05003e25ec"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Cuántos valores distintos caben en un byte?",
+      "options": [
+        "8",
+        "128",
+        "255",
+        "256"
+      ],
+      "h": "94bb42db0ef8dc815efdba0562b167a9d4fc010d6cff1488dc327c48ba633715"
+    },
+    {
+      "question": "¿Cuántos bits representa un dígito hexadecimal?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "h": "2a1fe92a6fb1653692e27047ace5507db598550b79878dd5ea49ad73a3bf4c92"
+    },
+    {
+      "question": "Una contraseña guardada en Base64 está…",
+      "options": [
+        "cifrada con clave",
+        "a la vista de cualquiera que la decodifique",
+        "protegida con un hash",
+        "comprimida y segura"
+      ],
+      "h": "f0df22620a0ffe1aaaf3d47adaae04960d7e05d9b77e956ef5795ebee7d09893"
+    },
+    {
+      "question": "Un archivo «tarea.pdf» empieza con los bytes 4d 5a. Lo más probable es que sea…",
+      "options": [
+        "un PDF dañado",
+        "un ejecutable disfrazado",
+        "una imagen PNG",
+        "un archivo de texto"
+      ],
+      "h": "464631eac47202463438ba99e0a30a4188e0d7b8b3c9350f044116ca6ef04174"
+    },
+    {
+      "question": "¿Cuánto vale el hex ff en decimal?",
+      "options": [
+        "15",
+        "16",
+        "255",
+        "256"
+      ],
+      "h": "9ce0e59160fa98415b08fd8a08667596a267f3d1bb66fe3c01d7687726ef070d"
+    },
+    {
+      "question": "¿Por qué la ñ ocupa 2 bytes en UTF-8 y la n solo 1?",
+      "options": [
+        "Porque la ñ es mayúscula",
+        "Porque la n está en ASCII y la ñ no",
+        "Porque UTF-8 comprime la n",
+        "Ocupan lo mismo"
+      ],
+      "h": "011dd5df2e36659e1f45c21edb02332e7c120e31b1b124e79a36b45fd67261c3"
+    },
+    {
+      "question": "¿Qué carácter de relleno usa Base64 al final?",
+      "options": [
+        "#",
+        "0",
+        "=",
+        "/"
+      ],
+      "h": "730dfe95455c6c13a714535b07842699a785455ca13abfdff39d92f95b9e5bc0"
+    },
+    {
+      "question": "¿Qué delata mejor el tipo real de un archivo?",
+      "options": [
+        "Su extensión",
+        "Su ícono",
+        "Sus primeros bytes",
+        "Su tamaño"
+      ],
+      "h": "3ec429fc54e419869dcc3a2cc086d83d46a5e7c4c2e4a3a6f865f4c6f74ef5a2"
+    }
+  ]
+}

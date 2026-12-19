@@ -1,0 +1,36 @@
+{
+  "id": "M01-E03",
+  "title": "Cifrado de mentira",
+  "statement": "Una app \"protege\" las contraseñas guardándolas en Base64. Lee una línea en Base64 e imprime el texto original.\n\nEjemplo: con `Y2xhdmUxMjM=` imprime `clave123`.\n\nAsí verás por qué codificar **no** es cifrar.",
+  "starter": "import base64\nc = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué hace falta para revertir Base64?",
+      "options": [
+        "La clave secreta",
+        "Nada: solo conocer la tabla",
+        "Fuerza bruta"
+      ],
+      "answer": 1,
+      "why": "Base64 no tiene clave: es una tabla pública. Cualquiera lo decodifica."
+    }
+  ],
+  "hints": [
+    "`base64.b64decode(c)` devuelve bytes.",
+    "Pásalos a texto con `.decode()`."
+  ],
+  "tests": [
+    {
+      "stdin": "Y2xhdmUxMjM=\n",
+      "stdout": "clave123\n"
+    },
+    {
+      "stdin": "cGFzc3dvcmQ=\n",
+      "stdout": "password\n"
+    },
+    {
+      "stdin": "UGFibG8gMjAyNg==\n",
+      "stdout": "Pablo 2026\n"
+    }
+  ]
+}
