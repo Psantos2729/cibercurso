@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Top de IPs",
+      "statement": "Lee `n` líneas de access.log. Imprime las 3 IP con más peticiones (en empate, la IP menor como texto primero) con el formato `IP cantidad`. Si hay menos de 3 IP distintas, imprime las que haya.",
+      "cases": [
+        {
+          "stdin": "5\n1.1.1.1 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n2.2.2.2 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n1.1.1.1 - - [19/Dec/2026:10:00:00 +0000] \"GET /a HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n3.3.3.3 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n4.4.4.4 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 6,
+          "h": "c229880ec6294e8148b29f1f60386d8552a27037d50fa31db08d77ebdf397d46"
+        },
+        {
+          "stdin": "1\n9.9.9.9 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 2,
+          "h": "6b914fc4b7722e5d0d54a35011f9120a005b6d218c5106365773e0e53a62fae7"
+        },
+        {
+          "stdin": "4\nb - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 1 512 \"-\" \"Mozilla/5.0\"\na - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 1 512 \"-\" \"Mozilla/5.0\"\nb - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 1 512 \"-\" \"Mozilla/5.0\"\na - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 1 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 4,
+          "h": "5fe84908444d3c30304d10b9088e871e8281a1be28ef62fa3877df8872e1a753"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Fuerza bruta en una ventana",
+      "statement": "Lee el umbral `k`, la ventana `w` en segundos, luego `n` líneas `segundo ip resultado` (ordenadas por segundo; resultado `ok` o `fallo`). Imprime, en orden alfabético, las IP que en algún momento acumularon `k` o más fallos dentro de cualquier intervalo de `w` segundos (un fallo en el segundo `t` y otro en `t + w - 1` caen en la misma ventana). Si ninguna, imprime `nadie`.",
+      "cases": [
+        {
+          "stdin": "3\n10\n6\n1 a fallo\n3 a fallo\n5 b fallo\n9 a fallo\n20 b fallo\n21 b fallo\n",
+          "n": 1,
+          "h": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        {
+          "stdin": "3\n5\n3\n1 x fallo\n4 x fallo\n6 x fallo\n",
+          "n": 1,
+          "h": "31f4440284e9e6a5b4ff8e5888fb44c99f8cc00b9cb1187cbfebbfb3e9c3f4d5"
+        },
+        {
+          "stdin": "2\n100\n2\n1 z ok\n2 z ok\n",
+          "n": 1,
+          "h": "31f4440284e9e6a5b4ff8e5888fb44c99f8cc00b9cb1187cbfebbfb3e9c3f4d5"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Rutas sospechosas",
+      "statement": "Lee `n` líneas de access.log. Imprime, en el orden en que aparecen y sin repetir, las rutas pedidas que contengan alguna de estas palabras: `admin`, `.git`, `backup`, `.sql`, `passwd`. Luego `total X` con cuántas peticiones (con repeticiones) fueron sospechosas.",
+      "cases": [
+        {
+          "stdin": "4\n1 - - [19/Dec/2026:10:00:00 +0000] \"GET /admin HTTP/1.1\" 403 512 \"-\" \"Mozilla/5.0\"\n1 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n2 - - [19/Dec/2026:10:00:00 +0000] \"GET /admin HTTP/1.1\" 403 512 \"-\" \"Mozilla/5.0\"\n3 - - [19/Dec/2026:10:00:00 +0000] \"GET /db.sql HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 4,
+          "h": "3b8afcfaf55fc77508f6d197e152648309687e27c54b1dba3b04cbda2e679dfd"
+        },
+        {
+          "stdin": "1\n1 - - [19/Dec/2026:10:00:00 +0000] \"GET /index HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 2,
+          "h": "06cbd62eb549a56b5ee511f6ebdb9b7361872db759fb65eb2e6ee7b5fe4f4b84"
+        },
+        {
+          "stdin": "2\n1 - - [19/Dec/2026:10:00:00 +0000] \"GET /etc/passwd HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n1 - - [19/Dec/2026:10:00:00 +0000] \"GET /.git/HEAD HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n",
+          "n": 4,
+          "h": "7f31a53d0842e028a64b126c5ddd945fe838d93081f0b1bc44a51734b830a795"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué código de estado indica que la ruta no existe?",
+      "options": [
+        "200",
+        "301",
+        "403",
+        "404"
+      ],
+      "h": "fbc57e3737ac18427da7f9e3b203d4bd844e078a90a7a97e6fdd610344f2fd4c"
+    },
+    {
+      "question": "¿Qué archivo registra los intentos de entrar por SSH en Linux?",
+      "options": [
+        "/var/log/auth.log",
+        "/etc/passwd",
+        "/home/ana/.bashrc",
+        "/tmp/ssh"
+      ],
+      "h": "339d27fd366766b9f5e93576a53132dce7786e25a376076847a9051322d54bb3"
+    },
+    {
+      "question": "En una regex, ¿cómo se escribe un punto literal?",
+      "options": [
+        ".",
+        "\\.",
+        "*",
+        "\\d"
+      ],
+      "h": "e222b471cfe41e3b445f4060b2188296210abcce5d4a2cb32713e4e0181bf727"
+    },
+    {
+      "question": "Una IP toca 200 puertos distintos en un minuto. Probablemente es…",
+      "options": [
+        "un usuario normal",
+        "un escaneo de puertos",
+        "un respaldo",
+        "un error de DNS"
+      ],
+      "h": "f6b19abeab4f167aca2286ddda182e0d389bbdecd7d7a701e7c125fcc3ccedd8"
+    },
+    {
+      "question": "La regla avisa de un ataque, pero era un profesor que olvidó su contraseña. Eso es un…",
+      "options": [
+        "falso negativo",
+        "falso positivo",
+        "verdadero positivo",
+        "incidente"
+      ],
+      "h": "b6f278139e46faad7b04c05965e1ebbf30094e77e16385f7b01d1f7645cfc0df"
+    },
+    {
+      "question": "¿Para qué sirve un SIEM?",
+      "options": [
+        "Para cifrar discos",
+        "Para juntar y analizar registros de muchas máquinas en un solo lugar",
+        "Para bloquear puertos",
+        "Para guardar contraseñas"
+      ],
+      "h": "156cab8c69f01225792619fef7b20e772e86de08e1920ae2ca2959ac900d2847"
+    },
+    {
+      "question": "¿Por qué los atacantes intentan borrar los registros?",
+      "options": [
+        "Para liberar espacio",
+        "Para no dejar rastro de lo que hicieron",
+        "Para acelerar el servidor",
+        "No lo hacen"
+      ],
+      "h": "2d3fa8c11010492c96370dca466db469c761407ee17b4d25f2084ef9d61b9912"
+    },
+    {
+      "question": "¿Por qué se usan ventanas de tiempo en las reglas?",
+      "options": [
+        "Para que sean más lentas",
+        "Para distinguir ráfagas de ataque de fallos esporádicos",
+        "Porque los logs no tienen hora",
+        "Para borrar datos viejos"
+      ],
+      "h": "7be2511aa13a4cf56f961f8a30ebebccd5b6520f0c662425cb7a68f29030054f"
+    }
+  ]
+}

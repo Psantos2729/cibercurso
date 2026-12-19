@@ -1,0 +1,31 @@
+{
+  "id": "M08-E02",
+  "title": "¿Está parchado?",
+  "statement": "Lee la primera versión arreglada de un programa (como `2.4.10`) y luego `n` líneas `servidor version`. Imprime `servidor VULNERABLE` si su versión es menor que la arreglada, o `servidor ok` si no. Las versiones tienen siempre 3 números.",
+  "starter": "arreglada = input()\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué da `\"2.4.9\" < \"2.4.10\"` en Python?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "why": "Comparando **texto**, `\"9\" > \"1\"`, así que da `False`, aunque 9 < 10. Hay que convertir a números."
+    }
+  ],
+  "hints": [
+    "Convierte con `tuple(int(x) for x in v.split(\".\"))`.",
+    "Las tuplas se comparan con `<` número por número."
+  ],
+  "tests": [
+    {
+      "stdin": "2.4.10\n4\nweb1 2.4.9\nweb2 2.4.10\nweb3 2.10.0\nweb4 1.99.99\n",
+      "stdout": "web1 VULNERABLE\nweb2 ok\nweb3 ok\nweb4 VULNERABLE\n"
+    },
+    {
+      "stdin": "1.0.0\n1\nx 0.9.9\n",
+      "stdout": "x VULNERABLE\n"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "M08-E04",
+  "title": "¿Cumple 3-2-1?",
+  "statement": "Lee `n` y luego `n` copias de unos datos, cada una `medio lugar` (por ejemplo `disco casa`, `nube fuera`). Imprime tres líneas: `copias X`, `medios Y` (tipos de medio distintos) y `fuera Z` (copias cuyo lugar es `fuera`). Luego `cumple` si hay al menos 3 copias, 2 medios distintos y 1 fuera, o `no cumple`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "Tres copias, todas en discos dentro de tu casa. ¿Cumple 3-2-1?",
+      "options": [
+        "Sí",
+        "No"
+      ],
+      "answer": 1,
+      "why": "Falla en los **2 medios** distintos y en la copia **fuera** del lugar: un incendio se lleva todo."
+    }
+  ],
+  "hints": [
+    "Usa un conjunto para los medios distintos: `len(set(medios))`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\ndisco casa\ndisco casa\nnube fuera\n",
+      "stdout": "copias 3\nmedios 2\nfuera 1\ncumple\n"
+    },
+    {
+      "stdin": "3\ndisco casa\ndisco casa\ndisco casa\n",
+      "stdout": "copias 3\nmedios 1\nfuera 0\nno cumple\n"
+    },
+    {
+      "stdin": "2\ndisco casa\nnube fuera\n",
+      "stdout": "copias 2\nmedios 2\nfuera 1\nno cumple\n"
+    }
+  ]
+}

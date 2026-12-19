@@ -1,0 +1,31 @@
+{
+  "id": "M08-E01",
+  "title": "Evaluar un cortafuegos",
+  "statement": "Lee la política por defecto (`permitir` o `bloquear`), luego `r` reglas `accion puerto` y luego `n` puertos de paquetes que llegan. Para cada paquete imprime `puerto accion` según la **primera regla que coincide**, o la política por defecto.",
+  "starter": "defecto = input()\nr = int(input())\n",
+  "predict": [
+    {
+      "question": "Reglas: `bloquear 22`, `permitir 22`. ¿Qué pasa con un paquete al 22?",
+      "options": [
+        "Se permite",
+        "Se bloquea"
+      ],
+      "answer": 1,
+      "why": "Manda la **primera** que coincide: `bloquear 22`."
+    }
+  ],
+  "hints": [
+    "Guarda las reglas en una lista de tuplas, en orden.",
+    "Para cada paquete recorre las reglas y en cuanto una coincida, usa su acción y `break`. Si el `for` termina sin `break`, usa el defecto (`for … else`)."
+  ],
+  "tests": [
+    {
+      "stdin": "bloquear\n3\npermitir 443\nbloquear 22\npermitir 22\n3\n22\n443\n3389\n",
+      "stdout": "22 bloquear\n443 permitir\n3389 bloquear\n"
+    },
+    {
+      "stdin": "permitir\n1\nbloquear 23\n2\n23\n80\n",
+      "stdout": "23 bloquear\n80 permitir\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "M09-E05",
+  "title": "El que buscaba a ciegas",
+  "statement": "Alguien recorrió el sitio del colegio probando rutas que no existen. Lee `caso.txt` y encuentra la firma del intruso en el registro de la web.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/home/ana/caso.txt": "Anoche alguien recorrió el sitio del colegio buscando archivos que no existen.\nEl registro de la web está en /var/log/web/access.log. El intruso dejó su firma en la última columna.\n",
+      "/var/log/web/access.log": "198.51.100.7 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n198.51.100.8 - - [19/Dec/2026:10:00:00 +0000] \"GET /horario HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n203.0.113.77 - - [19/Dec/2026:10:00:00 +0000] \"GET /admin HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n203.0.113.77 - - [19/Dec/2026:10:01:00 +0000] \"GET /backup.zip HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n203.0.113.77 - - [19/Dec/2026:10:02:00 +0000] \"GET /.git/config HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n203.0.113.77 - - [19/Dec/2026:10:03:00 +0000] \"GET /wp-login.php HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n203.0.113.77 - - [19/Dec/2026:10:04:00 +0000] \"GET /db.sql HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n203.0.113.77 - - [19/Dec/2026:10:05:00 +0000] \"GET /config.php HTTP/1.1\" 404 512 \"-\" \"escaner/1.0 CTF{los_404_delatan}\"\n198.51.100.9 - - [19/Dec/2026:10:00:00 +0000] \"GET /notas HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n198.51.100.7 - - [19/Dec/2026:10:00:00 +0000] \"GET /favicon.ico HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n",
+      "/var/log/web/error.log": "aviso: disco al 70%\n"
+    }
+  },
+  "hints": [
+    "El registro está en `/var/log/web/access.log`.",
+    "Las rutas que no existen devuelven 404: `grep 404 access.log`. Mira la última columna de esas líneas."
+  ],
+  "flag": "a19894c5fc7d4a677cd9db9c6a885e1ba715e3542a38fed05de98767b79c38b7",
+  "tests": [],
+  "predict": []
+}

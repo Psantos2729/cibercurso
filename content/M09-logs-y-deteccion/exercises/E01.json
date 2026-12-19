@@ -1,0 +1,32 @@
+{
+  "id": "M09-E01",
+  "title": "Códigos de estado",
+  "statement": "Lee `n` y luego `n` líneas de un access.log (formato de la lección). Imprime cuántas peticiones hubo de cada código de estado, ordenados de menor a mayor, como `codigo cantidad`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "En `\"GET /admin HTTP/1.1\" 403 210`, ¿qué significa el 403?",
+      "options": [
+        "La página existe y se mostró",
+        "Prohibido",
+        "No existe"
+      ],
+      "answer": 1,
+      "why": "**403** es *Forbidden*: la ruta existe pero no tienes permiso."
+    }
+  ],
+  "hints": [
+    "Con `split()`, el código de estado es la parte 8 (contando desde 0).",
+    "Cuenta en un diccionario y recorre `sorted(conteo)`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\n1.1.1.1 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n1.1.1.1 - - [19/Dec/2026:10:00:00 +0000] \"GET /x HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0\"\n2.2.2.2 - - [19/Dec/2026:10:00:00 +0000] \"GET /a HTTP/1.1\" 403 512 \"-\" \"Mozilla/5.0\"\n3.3.3.3 - - [19/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0\"\n",
+      "stdout": "200 2\n403 1\n404 1\n"
+    },
+    {
+      "stdin": "1\n9.9.9.9 - - [19/Dec/2026:10:00:00 +0000] \"GET /err HTTP/1.1\" 500 512 \"-\" \"Mozilla/5.0\"\n",
+      "stdout": "500 1\n"
+    }
+  ]
+}
