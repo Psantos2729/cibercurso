@@ -1,38 +1,57 @@
 import { ISLANDS } from '@/features/game/islands';
 import type { ModuleView } from './masteryView';
+import { ZoneFx } from './ZoneFx';
 
-// Posición de cada zona en el mapa (centro del círculo), como la propuesta A.
-const NODES = [{ x: 100, y: 300 }, { x: 270, y: 170 }, { x: 440, y: 290 }, { x: 610, y: 150 }, { x: 780, y: 260 }];
+// Centro de cada zona en la pantalla de monitoreo (coordenadas del SVG de 880 × 470).
+const NODES = [{ x: 105, y: 380 }, { x: 270, y: 190 }, { x: 440, y: 380 }, { x: 610, y: 190 }, { x: 775, y: 380 }];
+const TAG = { done: 'asegurada', now: 'en curso', far: 'bloqueada' } as const;
 
-/** Mapa de 5 zonas conectadas como una red. La línea encendida llega hasta la zona en curso. */
+/** Mapa de zonas como una pantalla del centro de operaciones: cada zona es un nodo de la red con un led por módulo. */
 export function ZoneMap({ views, selectedId, currentId, onSelect }: {
   views: ModuleView[]; selectedId: string; currentId: string | undefined; onSelect: (id: string) => void;
 }) {
   const at = Math.max(0, ISLANDS.findIndex((z) => views.findIndex((v) => v.module.id === currentId) <= z.last));
   const path = (n: number) => NODES.slice(0, n).map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+  const safe = views.filter((v) => v.status === 'mastered').length;
   return (
-    <div className="panel zonemap" role="group" aria-label="Mapa de zonas">
-      <div className="zonemap__world">
-        <svg className="zonemap__lines" width="880" height="440" aria-hidden="true">
-          <path d={path(5)} stroke="var(--line-strong)" strokeWidth="2" fill="none" strokeDasharray="6 6" />
-          <path d={path(at + 1)} stroke="var(--accent)" strokeWidth="2" fill="none" />
-        </svg>
-        {ISLANDS.map((z, i) => {
-          const mods = views.slice(z.first, z.last + 1);
-          const done = mods.filter((v) => v.status === 'mastered').length;
-          const tone = done === mods.length && mods.length ? 'done' : i === at ? 'now' : 'far';
-          const first = mods.find((v) => v.open && v.status !== 'mastered') ?? mods[0];
-          const here = mods.some((v) => v.module.id === selectedId);
-          return (
-            <button key={z.zone} type="button" className={`zone zone--${tone}`} aria-current={here}
-              style={{ left: NODES[i].x - 85, top: NODES[i].y - 36 }}
-              onClick={() => first && onSelect(first.module.id)}>
-              <span className="zone__dot">{tone === 'done' ? 'OK' : i <= at ? `${done}/${mods.length}` : '--'}</span>
-              <span className="zone__name">{z.name}</span>
-              <span className="zone__sub">M{String(z.first).padStart(2, '0')}–M{String(z.last).padStart(2, '0')} · jefe: {z.boss.name}</span>
-            </button>
-          );
-        })}
+    <div className="panel soc" role="group" aria-label="Mapa de zonas">
+      <div className="soc__bar">
+        <span className="accent">// red del curso</span>
+        <span className="muted">{safe} de {views.length} módulos asegurados</span>
+        <span className="soc__live">en vivo</span>
+      </div>
+      <div className="soc__screen">
+        <div className="soc__world">
+          <svg className="soc__links" viewBox="0 0 880 470" aria-hidden="true">
+            <path d={path(5)} className="soc__link" />
+            <path d={path(at + 1)} className="soc__link soc__link--on" />
+          </svg>
+          {ISLANDS.map((z, i) => {
+            const mods = views.slice(z.first, z.last + 1);
+            const done = mods.filter((v) => v.status === 'mastered').length;
+            const tone = done === mods.length && mods.length ? 'done' : i === at ? 'now' : i < at ? 'done' : 'far';
+            const first = mods.find((v) => v.open && v.status !== 'mastered') ?? mods[0];
+            const here = mods.some((v) => v.module.id === selectedId);
+            return (
+              <button key={z.zone} type="button" className={`node node--${tone}`} aria-current={here}
+                style={{ left: NODES[i].x - 90, top: NODES[i].y - 52 }}
+                onClick={() => first && onSelect(first.module.id)}>
+                <ZoneFx tone={tone} />
+                <span className="node__head">
+                  <span>ZONA-0{i + 1}</span>
+                  <span className="node__tag">{TAG[tone]}</span>
+                </span>
+                <span className="node__name">{z.zone}</span>
+                <span className="node__leds" aria-label={`${done} de ${mods.length} módulos dominados`}>
+                  {mods.map((v) => (
+                    <span key={v.module.id} className={`led led--${v.status === 'mastered' ? 'ok' : v.open ? 'open' : 'off'}`} />
+                  ))}
+                </span>
+                <span className="node__sub">M{String(z.first).padStart(2, '0')}–M{String(z.last).padStart(2, '0')} · {z.boss.name}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
