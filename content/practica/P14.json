@@ -1,0 +1,15 @@
+{
+  "id": "P14",
+  "title": "Cookie de sesión",
+  "statement": "Estas son las cabeceras de una respuesta. La cookie de sesión lleva datos codificados, no cifrados.\n\n```\nHTTP/1.1 200 OK\nSet-Cookie: tema=oscuro\nSet-Cookie: sesion=eyJ1IjogImFuYSIsICJyb2wiOiAiYWx1bW5vIiwgImYiOiAiQ1RGe2Nvb2tpZV9sZWdpYmxlfSJ9; HttpOnly\n```",
+  "starter": "import base64\nvalor = \"eyJ1IjogImFuYSIsICJyb2wiOiAiYWx1bW5vIiwgImYiOiAiQ1RGe2Nvb2tpZV9sZWdpYmxlfSJ9\"\n",
+  "predict": [],
+  "hints": [
+    "El valor de `sesion` termina en `=`: ¿qué codificación es?"
+  ],
+  "level": "medio",
+  "topic": "web",
+  "tests": [],
+  "zone": 4,
+  "flag": "d2ef988cc59c685aeb49148659d53bca92e3bc71b860a318b7db662b31a6ce5c"
+}

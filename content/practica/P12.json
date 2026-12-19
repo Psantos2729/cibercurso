@@ -1,0 +1,26 @@
+{
+  "id": "P12",
+  "title": "El ejecutable disfrazado",
+  "statement": "En la carpeta de descargas hay varios archivos. Uno dice ser un PDF, pero su firma lo delata. Encuéntralo: la bandera está dentro.",
+  "starter": "",
+  "predict": [],
+  "hints": [
+    "Mira los primeros bytes de cada archivo con `head`.",
+    "Un ejecutable de Windows empieza con `MZ` (M01)."
+  ],
+  "level": "dificil",
+  "topic": "malware",
+  "tests": [],
+  "zone": 3,
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana/descargas",
+    "files": {
+      "/home/ana/descargas/tarea.pdf": "%PDF-1.7\nTarea de matemática\n",
+      "/home/ana/descargas/horario.pdf": "%PDF-1.4\nHorario\n",
+      "/home/ana/descargas/factura.pdf": "MZ\u0000 este programa no corre en DOS\nCTF{la_firma_no_miente}\n",
+      "/home/ana/descargas/foto.png": "PNG\n"
+    }
+  },
+  "flag": "8e278594eee26e8f5b7a9c2d0af5807f7273ddab57d49862dbefe755b4c09eb1"
+}

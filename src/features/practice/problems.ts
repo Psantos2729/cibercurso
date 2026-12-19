@@ -1,7 +1,7 @@
 import type { PracticeDef, PracticeLevel } from '@/content/types';
 import { ISLANDS } from '@/features/game/islands';
 
-// shortcut: la lista carga los 60 enunciados completos (~150 KB, solo en /practica); si crece mucho, hacer un índice como content-index.
+// shortcut: la lista carga todos los enunciados completos (solo en /practica); si crece mucho, hacer un índice como content-index.
 const files = import.meta.glob<PracticeDef>('../../../content/practica/*.json', { eager: true, import: 'default' });
 
 export const PROBLEMS = Object.values(files).sort((a, b) => a.id.localeCompare(b.id));

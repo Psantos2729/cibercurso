@@ -1,0 +1,49 @@
+{
+  "id": "P04",
+  "title": "Laberinto de carpetas",
+  "statement": "La bandera está en algún archivo de este servidor, pero hay decenas de carpetas y archivos falsos. Encuéntrala.",
+  "starter": "",
+  "predict": [],
+  "hints": [
+    "`find / -name \"*bandera*\"` encuentra nombres; `grep` revisa contenidos.",
+    "Algunos archivos no los puedes leer: mira los permisos con `ls -l`."
+  ],
+  "level": "dificil",
+  "topic": "terminal",
+  "tests": [],
+  "zone": 1,
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/srv/datos/carpeta1/notas1.txt": "nada por aquí (1-1)\n",
+      "/srv/datos/carpeta1/notas2.txt": "nada por aquí (1-2)\n",
+      "/srv/datos/carpeta1/notas3.txt": "nada por aquí (1-3)\n",
+      "/srv/datos/carpeta2/notas1.txt": "nada por aquí (2-1)\n",
+      "/srv/datos/carpeta2/notas2.txt": "nada por aquí (2-2)\n",
+      "/srv/datos/carpeta2/notas3.txt": "nada por aquí (2-3)\n",
+      "/srv/datos/carpeta3/notas1.txt": "nada por aquí (3-1)\n",
+      "/srv/datos/carpeta3/notas2.txt": "nada por aquí (3-2)\n",
+      "/srv/datos/carpeta3/notas3.txt": "nada por aquí (3-3)\n",
+      "/srv/datos/carpeta4/notas1.txt": "nada por aquí (4-1)\n",
+      "/srv/datos/carpeta4/notas2.txt": "nada por aquí (4-2)\n",
+      "/srv/datos/carpeta4/notas3.txt": "nada por aquí (4-3)\n",
+      "/srv/datos/carpeta5/notas1.txt": "nada por aquí (5-1)\n",
+      "/srv/datos/carpeta5/notas2.txt": "nada por aquí (5-2)\n",
+      "/srv/datos/carpeta5/notas3.txt": "nada por aquí (5-3)\n",
+      "/srv/datos/carpeta3/.bandera_falsa": "CTF{casi_pero_no}\n",
+      "/opt/viejo/bandera.bak": "CTF{esta_tampoco}\n",
+      "/var/tmp/.cache/x/bandera.txt": "CTF{buscar_bien_es_la_mitad}\n",
+      "/home/ana/LEEME": "Hay tres banderas. Solo una puedes leer.\n"
+    },
+    "perms": {
+      "/srv/datos/carpeta3/.bandera_falsa": "-rw-------",
+      "/opt/viejo/bandera.bak": "-rw-------"
+    },
+    "owners": {
+      "/srv/datos/carpeta3/.bandera_falsa": "root",
+      "/opt/viejo/bandera.bak": "root"
+    }
+  },
+  "flag": "229ee4a256a24d3b21260d00b702e5d80aff6e8aaf85b8eceebc37df85538afb"
+}

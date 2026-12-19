@@ -1,0 +1,14 @@
+{
+  "id": "P21",
+  "title": "Otra base",
+  "statement": "No todo lo que parece Base64 lo es. Este texto solo usa mayúsculas y los dígitos 2–7:\n\n```\nINKEM63CMFZWKMZSL52GC3LCNFSW4X3FPBUXG5DFPU======\n```",
+  "starter": "import base64\nm = \"INKEM63CMFZWKMZSL52GC3LCNFSW4X3FPBUXG5DFPU======\"\n",
+  "predict": [],
+  "hints": [
+    "Es **Base32**: `base64.b32decode`."
+  ],
+  "level": "dificil",
+  "topic": "Base32",
+  "tests": [],
+  "flag": "ade24862f73c953bc820ab71b573afd7998c48fcd1d33481b914ae4a300821fe"
+}

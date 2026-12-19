@@ -1,0 +1,24 @@
+{
+  "id": "P13",
+  "title": "Viaje imposible",
+  "statement": "Lee `n` logins `usuario HH:MM pais`, ordenados por hora. Un **viaje imposible** es cuando un usuario entra desde un país distinto al de su login anterior con menos de 120 minutos de diferencia. Imprime cada uno como `usuario paisA->paisB en X min`, en orden, o `sin alertas`.",
+  "starter": "n = int(input())\n",
+  "predict": [],
+  "hints": [
+    "Guarda por usuario su último (minutos, país).",
+    "Minutos: `int(h) * 60 + int(m)`."
+  ],
+  "level": "muy-dificil",
+  "topic": "detección",
+  "tests": [
+    {
+      "stdin": "5\nana 08:00 GT\nleo 08:10 GT\nana 08:50 RU\nleo 12:00 MX\nana 11:00 GT\n",
+      "stdout": "ana GT->RU en 50 min\n"
+    },
+    {
+      "stdin": "2\na 00:00 GT\na 02:00 US\n",
+      "stdout": "sin alertas\n"
+    }
+  ],
+  "zone": 3
+}

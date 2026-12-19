@@ -1,0 +1,16 @@
+{
+  "id": "P17",
+  "title": "Token sin firma",
+  "statement": "Un sitio de práctica acepta tokens con `\"alg\": \"none\"` (sin firma). Tu token es de alumno. Fabrica uno con `\"rol\": \"admin\"` y pásalo a `verificar(...)` en el editor para obtener la bandera.",
+  "starter": "import base64, json\n\ndef b64(o):\n    return base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip(\"=\")\n\ndef verificar(token):\n    cab, datos, firma = token.split(\".\")\n    d = lambda s: json.loads(base64.urlsafe_b64decode(s + \"=\" * (-len(s) % 4)))\n    if d(cab).get(\"alg\") != \"none\":\n        return \"solo acepto tokens sin firma en este laboratorio\"\n    if d(datos).get(\"rol\") == \"admin\":\n        return bytes.fromhex(\"4354467b616c675f6e6f6e655f65735f756e5f6572726f727d\").decode()\n    return \"hola, \" + d(datos).get(\"usuario\", \"?\")\n\nmio = b64({\"alg\": \"none\"}) + \".\" + b64({\"usuario\": \"ana\", \"rol\": \"alumno\"}) + \".\"\nprint(verificar(mio))\n",
+  "predict": [],
+  "hints": [
+    "Un JWT es `base64url(cabecera).base64url(datos).firma`; con `none`, la firma va vacía pero el punto final se queda.",
+    "Arma la cabecera `{\"alg\": \"none\"}` y los datos con `\"rol\": \"admin\"`."
+  ],
+  "level": "muy-dificil",
+  "topic": "JWT",
+  "tests": [],
+  "zone": 4,
+  "flag": "004bb7642e870e196f3eea72190604ad6b988c74b423802381f753499a65bfc3"
+}

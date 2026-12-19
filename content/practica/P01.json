@@ -1,0 +1,15 @@
+{
+  "id": "P01",
+  "title": "Cebolla de tres capas",
+  "statement": "Este mensaje tiene tres capas, de afuera hacia adentro: **Base64**, luego **hexadecimal** y por último está **al revés**.\n\n```\nN2Q2MTcwNjE2MzVmNzM2MTcyNzQ1ZjYxNzA2MTYzN2I0NjU0NDM=\n```",
+  "starter": "import base64\nm = \"N2Q2MTcwNjE2MzVmNzM2MTcyNzQ1ZjYxNzA2MTYzN2I0NjU0NDM=\"\n",
+  "predict": [],
+  "hints": [
+    "Quita una capa a la vez e imprime el resultado de cada paso."
+  ],
+  "level": "medio",
+  "topic": "codificaciones",
+  "tests": [],
+  "zone": 1,
+  "flag": "33f1aa8bc698f4208e84cf59df0f00250569ec9d5120ba21017d37f4cb0991b3"
+}

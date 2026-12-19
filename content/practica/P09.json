@@ -1,0 +1,24 @@
+{
+  "id": "P09",
+  "title": "Política de contraseñas",
+  "statement": "Lee `n` contraseñas. Imprime `ok` o los motivos de rechazo separados por espacios, en este orden: `corta` (menos de 12), `comun` (en minúsculas está en: `password`, `123456789012`, `qwertyuiopas`), `repetida` (tiene 3 caracteres iguales seguidos), `secuencia` (tiene 4 dígitos seguidos crecientes, como `1234` o `5678`).",
+  "starter": "n = int(input())\n",
+  "predict": [],
+  "hints": [
+    "Para \"repetida\": recorre con índice y compara `c[i] == c[i+1] == c[i+2]`.",
+    "Para \"secuencia\": cuatro dígitos donde cada uno es el anterior + 1."
+  ],
+  "level": "dificil",
+  "topic": "contraseñas",
+  "tests": [
+    {
+      "stdin": "5\nabc\n123456789012\nCaballo-Azul-Grapa\naaaClave-larga-x\nmiclave1234larga\n",
+      "stdout": "corta\ncomun secuencia\nok\nrepetida\nsecuencia\n"
+    },
+    {
+      "stdin": "1\nPasssword\n",
+      "stdout": "corta repetida\n"
+    }
+  ],
+  "zone": 2
+}

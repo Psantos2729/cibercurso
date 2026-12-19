@@ -1,0 +1,16 @@
+{
+  "id": "P06",
+  "title": "Vigenère con clave corta",
+  "statement": "Este mensaje está cifrado con Vigenère. La clave son **3 letras minúsculas** y sabes que el mensaje empieza con `la bandera`.\n\n```\ndo msbowfl wg nlt{ndogw_rp_lfpk} qfarldo\n```\n\nPega la bandera con `CTF` en mayúsculas.",
+  "starter": "m = \"do msbowfl wg nlt{ndogw_rp_lfpk} qfarldo\"\n",
+  "predict": [],
+  "hints": [
+    "Con texto conocido, la clave sale letra por letra: `(cifrada - clara) % 26`.",
+    "O prueba las 26³ = 17 576 claves."
+  ],
+  "level": "dificil",
+  "topic": "Vigenère",
+  "tests": [],
+  "zone": 2,
+  "flag": "2ea2dd3ed4cd6ea18d41a6d74cbde2cf3d9d28ba3aa336b9efd6df9a313d63a5"
+}

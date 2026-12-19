@@ -28,7 +28,7 @@ const ANALYSIS: Field[] = [
   { key: 'process', label: 'Proceso', hint: '¿Qué cálculos o decisiones hay entre la entrada y la salida?' },
   { key: 'edge', label: 'Casos especiales', hint: '¿Qué entradas raras podrían romperlo? (cero, negativos, texto vacío…)' },
 ];
-const PSEUDO: Field[] = [{ key: 'pseudo', label: 'Pseudocódigo', hint: 'Como en los labs, en inglés: Begin, read n, if … end if, for i ← 0 to n-1 … end for, write …, End. Las reglas están en la guía de pseudocódigo.' }];
+const PSEUDO: Field[] = [{ key: 'pseudo', label: 'Pseudocódigo', hint: 'En inglés, como en la guía: Begin, read n, if … end if, for i ← 0 to n-1 … end for, write …, End. Las reglas están en la guía de pseudocódigo.' }];
 
 interface Props {
   exercise: ExerciseDef;

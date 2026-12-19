@@ -3,8 +3,8 @@ import { pathReach, type StepState } from './questPath';
 const STEPS = [
   { name: 'Lección', detail: 'conceptos y preguntas de predicción' },
   { name: 'Práctica guiada', detail: 'ejercicios con pistas' },
-  { name: 'Tareas reales', detail: 'tus tareas de Computación y Programación' },
-  { name: 'Labs C5', detail: 'ejercicios del PDF de laboratorios' },
+  { name: 'Retos', detail: 'banderas del módulo y la sección de retos' },
+  { name: 'Laboratorio externo', detail: 'OverTheWire, picoCTF o PortSwigger' },
   { name: 'Examen de dominio', detail: 'casos ocultos, sin pistas' },
 ];
 
