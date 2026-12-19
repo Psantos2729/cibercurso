@@ -1,0 +1,31 @@
+{
+  "id": "M06-E01",
+  "title": "Calcular huellas",
+  "statement": "Lee `n` y luego `n` líneas de texto. Imprime el SHA-256 en hexadecimal de cada línea (sin el salto de línea), uno por renglón.",
+  "starter": "import hashlib\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Cuántos dígitos hex tiene un SHA-256?",
+      "options": [
+        "32",
+        "64",
+        "256"
+      ],
+      "answer": 1,
+      "why": "256 bits ÷ 4 bits por dígito hex = **64** dígitos."
+    }
+  ],
+  "hints": [
+    "`hashlib.sha256(texto.encode()).hexdigest()`."
+  ],
+  "tests": [
+    {
+      "stdin": "2\nhola\nHola\n",
+      "stdout": "b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79\ne633f4fc79badea1dc5db970cf397c8248bac47cc3acf9915ba60b5d76b0e88f\n"
+    },
+    {
+      "stdin": "1\nCTF{x}\n",
+      "stdout": "3f0fe1af9a1fc32a5d3a5f329329af513f93b26968d2ba98356fdb6fbffe6c57\n"
+    }
+  ]
+}

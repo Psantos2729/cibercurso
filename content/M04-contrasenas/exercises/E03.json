@@ -1,0 +1,36 @@
+{
+  "id": "M04-E03",
+  "title": "¿Repites contraseñas?",
+  "statement": "Lee `n` y luego `n` líneas `sitio contraseña`. Imprime los sitios que comparten contraseña con algún otro, en el orden en que aparecieron, uno por línea. Si ninguno repite, imprime `todas distintas`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "Si un sitio pequeño filtra tu contraseña y la usas en tu correo, ¿qué ataque te expone?",
+      "options": [
+        "Fuerza bruta en línea",
+        "Relleno de credenciales",
+        "Diccionario"
+      ],
+      "answer": 1,
+      "why": "El atacante prueba la pareja filtrada en otros sitios: eso es **relleno de credenciales**."
+    }
+  ],
+  "hints": [
+    "Primero guarda todas las parejas en una lista.",
+    "Cuenta cuántas veces aparece cada contraseña con un diccionario; repite si la cuenta es mayor que 1."
+  ],
+  "tests": [
+    {
+      "stdin": "4\ncorreo gato123\nbanco Xq8!a\njuegos gato123\nforo hola\n",
+      "stdout": "correo\njuegos\n"
+    },
+    {
+      "stdin": "2\na uno\nb dos\n",
+      "stdout": "todas distintas\n"
+    },
+    {
+      "stdin": "3\na x y\nb x y\nc x\n",
+      "stdout": "a\nb\n"
+    }
+  ]
+}

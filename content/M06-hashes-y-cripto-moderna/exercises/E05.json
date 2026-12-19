@@ -1,0 +1,13 @@
+{
+  "id": "M06-E05",
+  "title": "RSA de juguete",
+  "statement": "Interceptaste un mensaje cifrado con una clave pública RSA demasiado pequeña:\n\n```\nn = 3233\ne = 17\ncifrado = [641, 2159, 325, 855, 2412, 1230, 1632, 119, 281, 2170, 3179, 1627, 2160, 3179, 884, 2185, 1516]\n```\n\nCada número es un carácter (su código ASCII) cifrado por separado. Factoriza `n`, calcula la clave privada `d` y descifra. Pega la bandera.",
+  "starter": "n, e = 3233, 17\ncifrado = [641, 2159, 325, 855, 2412, 1230, 1632, 119, 281, 2170, 3179, 1627, 2160, 3179, 884, 2185, 1516]\n",
+  "hints": [
+    "Busca `p` probando divisores de `n` desde 2; `q = n // p`.",
+    "`phi = (p-1)*(q-1)` y `d = pow(e, -1, phi)`. Cada carácter: `chr(pow(c, d, n))`."
+  ],
+  "flag": "7019a1ae950f8443558aa9c6ccac407ddefcd54445832de12e7930606a92c9ed",
+  "tests": [],
+  "predict": []
+}

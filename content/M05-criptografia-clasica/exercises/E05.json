@@ -1,0 +1,13 @@
+{
+  "id": "M05-E05",
+  "title": "Romper sin clave",
+  "statement": "Interceptaste este mensaje cifrado con César. No tienes la clave, pero es largo: el análisis de frecuencias o la fuerza bruta lo abren.\n\n```\nuj kjwmnaj nb lco{oanldnwlrjb_mnujcjw} h wjmrn mnkn bjknaux yxazdn nbcn vnwbjsn nb bnlancx nwcan wxbxcaxb\n```\n\nLa bandera está dentro del mensaje. Pégala con `CTF` en mayúsculas.",
+  "starter": "m = \"uj kjwmnaj nb lco{oanldnwlrjb_mnujcjw} h wjmrn mnkn bjknaux yxazdn nbcn vnwbjsn nb bnlancx nwcan wxbxcaxb\"\n",
+  "hints": [
+    "Prueba las 25 claves e imprime cada resultado; busca la línea legible.",
+    "O cuenta letras: la más frecuente del cifrado probablemente es la `e`."
+  ],
+  "flag": "be1745fe00ed561e31891c2702ae4d819e12410f311d615f03a4d552b6b63cab",
+  "tests": [],
+  "predict": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "M05-E03",
+  "title": "La letra delatora",
+  "statement": "Lee un texto cifrado con César. Supón que su letra más frecuente (solo cuentan las letras minúsculas; si hay empate, la primera en orden alfabético) corresponde a la `e` y calcula la clave. Imprime la clave y, en la siguiente línea, el texto descifrado.",
+  "starter": "cifrado = input()\n",
+  "predict": [
+    {
+      "question": "Si la letra más común del cifrado es `h`, ¿qué clave sale?",
+      "options": [
+        "3",
+        "4",
+        "7"
+      ],
+      "answer": 0,
+      "why": "De `e` a `h` hay 3 posiciones: `(ord(\"h\") - ord(\"e\")) % 26` = **3**."
+    }
+  ],
+  "hints": [
+    "Cuenta con un diccionario. Para desempatar por orden alfabético, recorre `sorted(conteo)`, o usa `max(sorted(conteo), key=conteo.get)`.",
+    "Clave: `(ord(letra) - ord(\"e\")) % 26`. Descifra corriendo `-clave`."
+  ],
+  "tests": [
+    {
+      "stdin": "hvwh hv xq phqvdmh vhfuhwr gh suxhed\n",
+      "stdout": "3\neste es un mensaje secreto de prueba\n"
+    },
+    {
+      "stdin": "pw bfp wpp xfnsz j lyol xfnsz gp xfnsz\n",
+      "stdout": "11\nel que lee mucho y anda mucho ve mucho\n"
+    },
+    {
+      "stdin": "rd ud ptd rhdloqd fzmz kz d\n",
+      "stdout": "25\nse ve que siempre gana la e\n"
+    }
+  ]
+}

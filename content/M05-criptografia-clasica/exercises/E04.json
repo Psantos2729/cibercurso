@@ -1,0 +1,36 @@
+{
+  "id": "M05-E04",
+  "title": "Vigenère",
+  "statement": "Lee un modo (`cifrar` o `descifrar`), una clave (minúsculas) y un mensaje en minúsculas con espacios y signos. Aplica Vigenère: solo las letras minúsculas avanzan en la clave; lo demás queda igual y no consume clave. Imprime el resultado.\n\nEjemplo: `cifrar`, `limon`, `atacar al alba` → ver la lección.",
+  "starter": "modo = input()\nclave = input()\ntexto = input()\n",
+  "predict": [
+    {
+      "question": "Con la clave `b`, ¿en qué se convierte `zz`?",
+      "options": [
+        "aa",
+        "zz",
+        "bb"
+      ],
+      "answer": 0,
+      "why": "`b` corre 1: z → **a**, en ambas letras."
+    }
+  ],
+  "hints": [
+    "Lleva un índice `j` aparte, que solo sube cuando cifras una letra.",
+    "El corrimiento es `ord(clave[j % len(clave)]) - 97`; con `descifrar`, réstalo."
+  ],
+  "tests": [
+    {
+      "stdin": "cifrar\nlimon\natacar al alba\n",
+      "stdout": "lbmqnc ix oymi\n"
+    },
+    {
+      "stdin": "descifrar\nlimon\nlbmqnc ix oymi\n",
+      "stdout": "atacar al alba\n"
+    },
+    {
+      "stdin": "cifrar\nb\nzz, top!\n",
+      "stdout": "aa, upq!\n"
+    }
+  ]
+}

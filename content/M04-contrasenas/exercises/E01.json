@@ -1,0 +1,39 @@
+{
+  "id": "M04-E01",
+  "title": "Espacio de búsqueda",
+  "statement": "Lee el largo `L` de una contraseña y una palabra que dice qué caracteres usa: `digitos` (10), `minusculas` (26), `letras` (52), `alfanumerico` (62) o `todo` (95).\n\nImprime el número de combinaciones posibles y, en otra línea, la entropía en bits con un decimal.\n\nEjemplo: `4` y `digitos` imprime `10000` y `13.3`.",
+  "starter": "import math\nL = int(input())\ntipo = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué tiene más combinaciones?",
+      "options": [
+        "8 caracteres de 95 símbolos",
+        "16 minúsculas"
+      ],
+      "answer": 1,
+      "why": "95⁸ ≈ 6.6 × 10¹⁵, y 26¹⁶ ≈ 4.4 × 10²²: la longitud gana."
+    }
+  ],
+  "hints": [
+    "Un diccionario `{\"digitos\": 10, ...}` te da `N`.",
+    "Combinaciones: `N ** L`. Entropía: `L * math.log2(N)`, impresa con `f\"{e:.1f}\"`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\ndigitos\n",
+      "stdout": "10000\n13.3\n"
+    },
+    {
+      "stdin": "8\nminusculas\n",
+      "stdout": "208827064576\n37.6\n"
+    },
+    {
+      "stdin": "12\ntodo\n",
+      "stdout": "540360087662636962890625\n78.8\n"
+    },
+    {
+      "stdin": "16\nalfanumerico\n",
+      "stdout": "47672401706823533450263330816\n95.3\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "M06",
+  "slug": "hashes-y-cripto-moderna",
+  "position": 6,
+  "title": "Hashes y criptografía moderna",
+  "summary": "Funciones hash e integridad, cómo guardar contraseñas con sal, cifrado simétrico y de clave pública, y firmas digitales.",
+  "prerequisites": [
+    "M05"
+  ],
+  "concepts": [
+    "propiedades de un hash",
+    "integridad de archivos",
+    "sal y hashes lentos",
+    "ataque de diccionario a hashes",
+    "simétrica vs. clave pública",
+    "RSA de juguete y firmas"
+  ],
+  "sources": [
+    "Berkeley CS161, capítulos de hashes, MAC y criptografía asimétrica (CC BY-SA 4.0): ideas adaptadas, redacción propia",
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Securing Data» (CC BY-NC-SA 4.0)",
+    "OWASP Password Storage Cheat Sheet (CC BY-SA 4.0)",
+    "CyBOK v1.1, área Criptografía aplicada (OGL v3, © Crown Copyright, NCSC 2021)",
+    "MIT 6.1600 y Stanford (Boneh), notas de criptografía (solo referencia)"
+  ],
+  "boss": {
+    "title": "Kraken Cifrado",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}
