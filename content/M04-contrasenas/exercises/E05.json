@@ -1,0 +1,13 @@
+{
+  "id": "M04-E05",
+  "title": "El PIN robado",
+  "statement": "Robaste (en este laboratorio) el hash SHA-256 del PIN de 4 dígitos de una cuenta de práctica:\n\n```\na388f562e286fdf28986f9253579f4d096446e01dd0c771996a51ff11b390fa2\n```\n\nPrueba los 10 000 PIN posibles en el editor de Python hasta encontrar el que da ese hash. La bandera es `CTF{` + el PIN + `}`.\n\nAsí verás por qué un PIN corto no aguanta un ataque fuera de línea.",
+  "starter": "import hashlib\nobjetivo = \"a388f562e286fdf28986f9253579f4d096446e01dd0c771996a51ff11b390fa2\"\n",
+  "hints": [
+    "Recorre `for i in range(10000)` y arma el PIN con `str(i).zfill(4)`.",
+    "Compara `hashlib.sha256(pin.encode()).hexdigest() == objetivo`."
+  ],
+  "flag": "5724c67cb9384dd83b9f800030cb7369e853d6075c7936f2ab894cb09b0067fd",
+  "tests": [],
+  "predict": []
+}

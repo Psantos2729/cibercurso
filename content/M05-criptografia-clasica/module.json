@@ -1,0 +1,35 @@
+{
+  "id": "M05",
+  "slug": "criptografia-clasica",
+  "position": 5,
+  "title": "Criptografía clásica",
+  "summary": "César, análisis de frecuencias, Vigenère y XOR: cifrar y romper los cifrados históricos para entender por qué hacen falta los modernos.",
+  "prerequisites": [
+    "M04"
+  ],
+  "concepts": [
+    "cifrado y descifrado",
+    "César y fuerza bruta de claves",
+    "análisis de frecuencias",
+    "Vigenère",
+    "XOR y libreta de un solo uso",
+    "principio de Kerckhoffs"
+  ],
+  "sources": [
+    "Berkeley CS161, capítulos de criptografía simétrica (CC BY-SA 4.0): ideas adaptadas, redacción propia",
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Securing Data» (CC BY-NC-SA 4.0)",
+    "CyBOK v1.1, área Criptografía (OGL v3, © Crown Copyright, NCSC 2021)",
+    "Stanford, curso de criptografía de Dan Boneh (solo referencia)"
+  ],
+  "boss": {
+    "title": "Romper un mensaje sin la clave",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

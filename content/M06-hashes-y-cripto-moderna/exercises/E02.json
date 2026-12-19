@@ -1,0 +1,32 @@
+{
+  "id": "M06-E02",
+  "title": "¿Llegó intacto?",
+  "statement": "Lee el SHA-256 publicado de un archivo y luego `n` y `n` líneas `nombre contenido` (el contenido es todo lo que sigue al primer espacio). Imprime `nombre intacto` o `nombre ALTERADO` según si el SHA-256 del contenido coincide con el publicado.",
+  "starter": "import hashlib\npublicado = input()\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "Si cambias un espacio en un archivo, su SHA-256…",
+      "options": [
+        "cambia en un dígito",
+        "cambia por completo",
+        "no cambia"
+      ],
+      "answer": 1,
+      "why": "Es el **efecto avalancha**: cualquier cambio altera la huella entera."
+    }
+  ],
+  "hints": [
+    "`nombre, contenido = input().split(\" \", 1)`.",
+    "Compara `hashlib.sha256(contenido.encode()).hexdigest() == publicado`."
+  ],
+  "tests": [
+    {
+      "stdin": "c9829271d4e5a28c518b6178220c0ba89125c225068030ed1ec717a800a6c8a8\n3\nespejo1 instalador v1.0\nespejo2 instalador v1.0 \nespejo3 instalador v1.1\n",
+      "stdout": "espejo1 intacto\nespejo2 ALTERADO\nespejo3 ALTERADO\n"
+    },
+    {
+      "stdin": "0e9f64031fcb2bc708b531c2a20441580425d151a38503f38592a7dd36019d3b\n1\nx a b c\n",
+      "stdout": "x intacto\n"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "M04-E04",
+  "title": "¿Cuánto aguanta?",
+  "statement": "Lee el número de combinaciones posibles de una contraseña (un entero) y los intentos por segundo del atacante. En el **peor caso** el atacante prueba todas. Imprime el tiempo con la unidad más grande en la que dé al menos 1, redondeando hacia abajo: `X años` (365 días), `X dias`, `X horas`, `X minutos` o `X segundos`.\n\nEjemplo: `10000` y `100` → 100 segundos → `1 minutos`.",
+  "starter": "combinaciones = int(input())\nvelocidad = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Cuántos segundos tiene un día?",
+      "options": [
+        "3 600",
+        "86 400",
+        "1 440"
+      ],
+      "answer": 1,
+      "why": "24 × 60 × 60 = **86 400**."
+    }
+  ],
+  "hints": [
+    "Segundos totales: `combinaciones // velocidad`.",
+    "Revisa de la unidad más grande a la más pequeña con una lista de `(nombre, segundos)`."
+  ],
+  "tests": [
+    {
+      "stdin": "10000\n100\n",
+      "stdout": "1 minutos\n"
+    },
+    {
+      "stdin": "208827064576\n1000000\n",
+      "stdout": "2 dias\n"
+    },
+    {
+      "stdin": "10\n1000\n",
+      "stdout": "0 segundos\n"
+    },
+    {
+      "stdin": "540360087662636962890625\n10000000000\n",
+      "stdout": "1713470 años\n"
+    }
+  ]
+}

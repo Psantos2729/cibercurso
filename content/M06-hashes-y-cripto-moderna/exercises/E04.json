@@ -1,0 +1,31 @@
+{
+  "id": "M06-E04",
+  "title": "Comprobar con sal",
+  "statement": "Un sitio guarda las contraseñas «estiradas» como en la lección: empieza con `h = sal + contraseña` (bytes) y repite `h = sha256(h)` (el resumen en bytes, `.digest()`) tantas veces como diga **vueltas**. Guarda `h` en hex.\n\nLee la **sal** en hex, el número de **vueltas**, el **hash guardado** y luego `n` y `n` intentos. Imprime `correcta` o `incorrecta` para cada intento.",
+  "starter": "import hashlib\nsal = bytes.fromhex(input())\nvueltas = int(input())\nguardado = input()\n",
+  "predict": [
+    {
+      "question": "¿La sal debe ser secreta?",
+      "options": [
+        "Sí, como la contraseña",
+        "No: se guarda junto al hash; su trabajo es que cada hash sea único"
+      ],
+      "answer": 1,
+      "why": "La sal no protege por secreta: evita hashes iguales y tablas precalculadas."
+    }
+  ],
+  "hints": [
+    "Escribe una función `estirar(intento)` que arranque con `h = sal + intento.encode()`.",
+    "Dentro, `for _ in range(vueltas): h = hashlib.sha256(h).digest()`, y al final compara `h.hex() == guardado`."
+  ],
+  "tests": [
+    {
+      "stdin": "a1b2c3d4\n1000\n9fba967128badd26f2500af2f16c609c265097316036977d23699b3c322cceb2\n3\nfrase larga\nFrase larga\nfrase larga \n",
+      "stdout": "correcta\nincorrecta\nincorrecta\n"
+    },
+    {
+      "stdin": "00\n10\n87d189e9b5c9c573fa83d4026c88e3010afe2057696b55478e14c89c41e81130\n1\nx\n",
+      "stdout": "correcta\n"
+    }
+  ]
+}

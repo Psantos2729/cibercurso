@@ -1,0 +1,44 @@
+{
+  "id": "M04-E02",
+  "title": "Medidor de contraseñas",
+  "statement": "Lee una contraseña y calcula su puntaje:\n\n- +1 si tiene **12 o más** caracteres, +1 más si tiene **16 o más**,\n- +1 si tiene minúsculas, +1 si tiene mayúsculas, +1 si tiene dígitos, +1 si tiene algún otro símbolo.\n\nImprime `debil` (0–2), `media` (3–4) o `fuerte` (5–6). **Pero** si la contraseña, en minúsculas, es una de estas comunes: `password`, `123456`, `qwerty`, `p@ssw0rd`, `colegio2026`, imprime `comun` sin importar el puntaje.",
+  "starter": "c = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué devuelve `any(ch.isdigit() for ch in \"ab3\")`?",
+      "options": [
+        "True",
+        "False",
+        "3"
+      ],
+      "answer": 0,
+      "why": "`any` es `True` si **al menos uno** cumple: el `3` es dígito."
+    }
+  ],
+  "hints": [
+    "Revisa primero si es común (con `c.lower()`).",
+    "Usa `any(ch.islower() for ch in c)` y similares; \"otro símbolo\" es `not ch.isalnum()`."
+  ],
+  "tests": [
+    {
+      "stdin": "P@ssw0rd\n",
+      "stdout": "comun\n"
+    },
+    {
+      "stdin": "gato\n",
+      "stdout": "debil\n"
+    },
+    {
+      "stdin": "caballocorrectobateria\n",
+      "stdout": "media\n"
+    },
+    {
+      "stdin": "Caballo correcto 42!\n",
+      "stdout": "fuerte\n"
+    },
+    {
+      "stdin": "Abc123\n",
+      "stdout": "media\n"
+    }
+  ]
+}

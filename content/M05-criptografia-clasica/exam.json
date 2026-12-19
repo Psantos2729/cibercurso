@@ -1,0 +1,174 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "XOR con una clave",
+      "statement": "Lee un byte `k` (0–255) y un mensaje ASCII. Imprime el mensaje cifrado con XOR byte a byte, en hexadecimal (dos dígitos minúsculos por byte, sin espacios).",
+      "cases": [
+        {
+          "stdin": "42\nhola\n",
+          "n": 1,
+          "h": "62757db6b4371a54aeb6c9b20df118bff3d733eb41a07a8c3a30fc36e1d024b0"
+        },
+        {
+          "stdin": "0\nCTF\n",
+          "n": 1,
+          "h": "96b861e86c9f99813fd6a21e29e7dc5e9ae371ad80f3595674d90a5335edb7ef"
+        },
+        {
+          "stdin": "255\nA b\n",
+          "n": 1,
+          "h": "28b12fb7b775acf668a79d41e48b3ad4f48f4366093f2a4ce10558c5b29b2a8f"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Descifrar XOR por fuerza bruta",
+      "statement": "Lee un mensaje cifrado con XOR de una clave de un byte, en hex, y una palabra que aparece en el original. Prueba las claves de 0 a 255 e imprime la clave y el texto original de la primera que lo contenga. Ignora las claves que produzcan bytes no imprimibles (fuera de 32–126).",
+      "cases": [
+        {
+          "stdin": "212c6d3f2838232422236d283e6d2c6d212c3e6d74\nreunion\n",
+          "n": 7,
+          "h": "50f6b937f8c7232c5e5430550d759ddea0b988470f416905c5999bf1821b3ec2"
+        },
+        {
+          "stdin": "4255477a796e737c\nCTF\n",
+          "n": 2,
+          "h": "ce271aa8e5e91f16312d1634e8858474c5dee5a9ca3bd09ea7d2957c67f0cc5f"
+        },
+        {
+          "stdin": "aba4a9beade8a4a9baafa9\nclave\n",
+          "n": 3,
+          "h": "d53d25f34bc0e67c645613ef5481b7d7f4bf9f2485cd63babcdc2d819858a4ad"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "César con todo el alfabeto ASCII",
+      "statement": "Lee un texto y una clave `k`. Cifra corriendo **solo los caracteres imprimibles** del 32 al 126 dentro de ese rango (95 caracteres, dando la vuelta). Imprime el resultado.",
+      "cases": [
+        {
+          "stdin": "Hola~\n1\n",
+          "n": 1,
+          "h": "619fd9ad844a77e9a415d3a3bf5e2a62d4204a2a2ba25b2cf7806d27c578f85a"
+        },
+        {
+          "stdin": "abc xyz\n-3\n",
+          "n": 1,
+          "h": "f5f8feb015ccac40a885451402c221e3fa7ef20c7514790fb689648c8b2de725"
+        },
+        {
+          "stdin": "CTF{1}\n95\n",
+          "n": 1,
+          "h": "1f2c9581a8c6b378a1b367431bf1de08e5e4661e63c628578175c06929ca136f"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Frecuencias",
+      "statement": "Lee un texto y muestra las 3 letras minúsculas más frecuentes con su cantidad, una por línea (`letra cantidad`), de mayor a menor; en empate, en orden alfabético. Si hay menos de 3 letras distintas, muestra las que haya.",
+      "cases": [
+        {
+          "stdin": "el que lee mucho\n",
+          "n": 6,
+          "h": "844b709c746f2c3f60c1dc96c69c03d3c2d72a15fb6b2916f100e07fbec0dceb"
+        },
+        {
+          "stdin": "aab\n",
+          "n": 4,
+          "h": "684e3ba744701fe4f9c65291972d1132f6bdb9dad0ded1d3dc5e55de43f6a9db"
+        },
+        {
+          "stdin": "zzz yyy xxx www\n",
+          "n": 6,
+          "h": "dc114c55ccceb9a0e3e4ab17dbb4b108c3e78ce1a2132301ead3065aebb62ce5"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Por qué César es inseguro?",
+      "options": [
+        "Usa letras",
+        "Tiene solo 25 claves posibles",
+        "Es muy antiguo",
+        "No da la vuelta al alfabeto"
+      ],
+      "h": "4aac768db1d00bac1b68d9b8dd0cd19c2f1ebd3b3c7b20750a7abe2fd0bdc6b8"
+    },
+    {
+      "question": "El principio de Kerckhoffs dice que la seguridad debe estar en…",
+      "options": [
+        "esconder el método",
+        "la clave",
+        "el largo del mensaje",
+        "el idioma"
+      ],
+      "h": "c4cc3f2b90bc1794464056e6414b016cf725ccab1d6d1af930040c251d325128"
+    },
+    {
+      "question": "¿Qué ataque rompe una sustitución simple con textos largos?",
+      "options": [
+        "Análisis de frecuencias",
+        "Relleno de credenciales",
+        "Phishing",
+        "Inyección SQL"
+      ],
+      "h": "b8a91441ff37626e88abef1a2cb786d14ded73ac1c37b6e3ae36b75eefab0c90"
+    },
+    {
+      "question": "¿Qué da 12 ^ 12 en Python?",
+      "options": [
+        "24",
+        "0",
+        "144",
+        "1"
+      ],
+      "h": "6a40bb27eaeb917dea98c200e0dc1e49eced632fda56afbcb8a85a55fc0ebe27"
+    },
+    {
+      "question": "¿Qué debilidad tiene Vigenère?",
+      "options": [
+        "Ninguna",
+        "Si se adivina el largo de la clave, se parte en varios César",
+        "Solo cifra vocales",
+        "Necesita una computadora"
+      ],
+      "h": "2e7cbced5e1fa2e1aac87cfb59b5e4ceadb3f3b45735af39231d72f5dd70fbba"
+    },
+    {
+      "question": "¿Qué condición NO hace falta para que la libreta de un solo uso sea irrompible?",
+      "options": [
+        "Clave aleatoria",
+        "Clave tan larga como el mensaje",
+        "Usar la clave una sola vez",
+        "Que el método sea secreto"
+      ],
+      "h": "2d079a9f5ad969bac791f6df9e27d406575597eb61db377a11f5f3da1eff3d03"
+    },
+    {
+      "question": "Si se reutiliza una clave XOR en dos mensajes, c1 ^ c2 es igual a…",
+      "options": [
+        "la clave",
+        "m1 ^ m2",
+        "0",
+        "m1"
+      ],
+      "h": "b967f428053eefd888d3644071e48acab9d1d9b27c148c882e18c37709ac6366"
+    },
+    {
+      "question": "En español, ¿cuál es la letra más frecuente?",
+      "options": [
+        "a",
+        "e",
+        "s",
+        "z"
+      ],
+      "h": "fcf7ab5db019d0ed4acfe76f1f96e430ba596bbeea85ff6b8298af55d7d84087"
+    }
+  ]
+}

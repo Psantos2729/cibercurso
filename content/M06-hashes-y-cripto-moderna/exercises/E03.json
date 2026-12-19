@@ -1,0 +1,32 @@
+{
+  "id": "M06-E03",
+  "title": "Diccionario contra hashes",
+  "statement": "Te dan una base de datos filtrada de hashes SHA-256 **sin sal**. Lee `n` y `n` palabras de un diccionario, luego `m` y `m` líneas `usuario hash`. Imprime `usuario contraseña` para cada usuario cuya contraseña esté en el diccionario, o `usuario ?` si no.",
+  "starter": "import hashlib\n",
+  "predict": [
+    {
+      "question": "¿Por qué conviene calcular primero el hash de cada palabra del diccionario?",
+      "options": [
+        "Porque es más seguro",
+        "Para buscar cada usuario en un diccionario de Python sin recalcular",
+        "Porque SHA-256 lo exige"
+      ],
+      "answer": 1,
+      "why": "Calculas cada hash **una vez** y luego cada búsqueda es instantánea. Justo lo que la **sal** impide."
+    }
+  ],
+  "hints": [
+    "Arma `tabla = {sha256(palabra): palabra}`.",
+    "Para cada usuario: `tabla.get(h, \"?\")`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\n123456\nqwerty\ndragon\nfutbol\n3\nana a9c43be948c5cabd56ef2bacffb77cdaa5eec49dd5eb0cc4129cf3eda5f0e74c\nleo d6b6f74fe1272e8a72230db057dfe9868be41ca2950940eae687ac29be5be9e7\nmia 8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92\n",
+      "stdout": "ana dragon\nleo ?\nmia 123456\n"
+    },
+    {
+      "stdin": "1\nhola\n1\nx b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79\n",
+      "stdout": "x hola\n"
+    }
+  ]
+}

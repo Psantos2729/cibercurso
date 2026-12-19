@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Duplicados por hash",
+      "statement": "Lee `n` y luego `n` líneas `nombre contenido` (el contenido es todo lo que sigue al primer espacio). Agrupa los archivos con el mismo SHA-256 del contenido. Imprime cada grupo de 2 o más archivos en una línea, con sus nombres separados por espacios, en el orden en que apareció el primero de cada grupo. Si no hay duplicados, imprime `sin duplicados`.",
+      "cases": [
+        {
+          "stdin": "4\na.txt hola\nb.txt chao\nc.txt hola\nd.txt chao\n",
+          "n": 4,
+          "h": "736acdd61bb6662ce200eb503f509cadd6be1429f910e8a73b11e9b548a14139"
+        },
+        {
+          "stdin": "2\nx uno\ny dos\n",
+          "n": 2,
+          "h": "3f695af75512d59692b6b452a6e2fbb15e8dad825ac1619161df4b964807cc2f"
+        },
+        {
+          "stdin": "3\np mismo texto\nq mismo texto\nr mismo texto\n",
+          "n": 3,
+          "h": "4fbb3a35a6721b484441a046abd39e2e079ac4573263c53d85f75758b37fda88"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Sal y diccionario",
+      "statement": "Lee una sal (texto), `n` palabras de un diccionario y luego un hash hex. El sitio calcula `sha256(sal + contraseña)`. Imprime la palabra del diccionario que da ese hash, o `no encontrada`.",
+      "cases": [
+        {
+          "stdin": "k9#\n3\nsol\nluna\nmar\nd8bf34b5f77a7439ec9c4306dd1f9dc9d00dcf775c31e4c070860790f852a87b\n",
+          "n": 1,
+          "h": "970ec274ca867815174ebe4eff19282000f9495a6c7254e94991d1fb4dc3df30"
+        },
+        {
+          "stdin": "zz\n2\na\nb\n3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d\n",
+          "n": 2,
+          "h": "43d285f144894e3c58c794d1bd658a6d3a2d4a560b5dd530b8864887c3459e76"
+        },
+        {
+          "stdin": "@\n1\nclave\n33a56ac2db0819299c0f1c61c9c85493df14956d02cc7566e6e543941c6d4671\n",
+          "n": 1,
+          "h": "6d5074b4bf2b913866157d7674f1eda042c5c614876de876f7512702d2572a06"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "RSA completo",
+      "statement": "Lee dos primos `p` y `q`, el exponente público `e` y un mensaje `m` (entero menor que `p·q`). Imprime en líneas separadas: `n`, `d`, el cifrado `c = m^e mod n` y el descifrado de `c` (que debe dar `m`).",
+      "cases": [
+        {
+          "stdin": "61\n53\n17\n65\n",
+          "n": 4,
+          "h": "73dbc87849d19456d2b17d68a5da1ecfb3284201005095b13fa318435eb85803"
+        },
+        {
+          "stdin": "11\n13\n7\n9\n",
+          "n": 4,
+          "h": "7c34512839d15cd88316c10873aac15b48228a7cd2a5c602d231e9cd23fc2097"
+        },
+        {
+          "stdin": "101\n103\n7\n1234\n",
+          "n": 4,
+          "h": "a20fc064a50e01e9a95c012a9d7c282d2457e3804b89a4c5b9310c4c2e9340ab"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué propiedad hace que un hash sirva para verificar integridad?",
+      "options": [
+        "Que tiene clave",
+        "Que cualquier cambio en los datos cambia la huella",
+        "Que es reversible",
+        "Que es lento"
+      ],
+      "h": "fc0c697d4172ce649c39d9549752dca1597749cfdd5a1594adf1df3523a60ee9"
+    },
+    {
+      "question": "¿Para qué sirve la sal en el almacenamiento de contraseñas?",
+      "options": [
+        "Para cifrar la contraseña",
+        "Para que hashes iguales no delaten contraseñas iguales y las tablas precalculadas no sirvan",
+        "Para hacer el hash reversible",
+        "Para acortar el hash"
+      ],
+      "h": "453c6a5d8a629d355f40f6331f44cb01cf267a4a987aeb6b0e39e9608e0f1b98"
+    },
+    {
+      "question": "¿Cuál es la mejor opción para guardar contraseñas?",
+      "options": [
+        "SHA-256 sin sal",
+        "MD5 con sal",
+        "Argon2id o PBKDF2 con sal única",
+        "Base64"
+      ],
+      "h": "2af98ec6dd37612607b6caded677cee0b245a4df6ead9c2622e6533ecce2984d"
+    },
+    {
+      "question": "En RSA, ¿qué clave usa quien te manda un secreto?",
+      "options": [
+        "Tu clave privada",
+        "Tu clave pública",
+        "Su clave privada",
+        "Ninguna"
+      ],
+      "h": "a96e19e80b07abeebf337b6ed56f36b7ddcf4efd5433e1de026f6a0adba0a9a8"
+    },
+    {
+      "question": "Una firma digital se verifica con…",
+      "options": [
+        "la clave privada del firmante",
+        "la clave pública del firmante",
+        "la sal",
+        "el certificado del lector"
+      ],
+      "h": "5995da576326979cb7802c1f16e7a0db3d0e9cbaa266117f46242b8f100ee165"
+    },
+    {
+      "question": "¿Por qué HTTPS usa AES para los datos en lugar de RSA?",
+      "options": [
+        "RSA es inseguro",
+        "El cifrado simétrico es mucho más rápido",
+        "AES no necesita clave",
+        "Por costumbre"
+      ],
+      "h": "5ccfe89a421f2bb69387e5bc4bfb6b247c91bb6805a5ca29d54ae6663ec890b0"
+    },
+    {
+      "question": "¿Qué significa que MD5 tenga colisiones conocidas?",
+      "options": [
+        "Que es lento",
+        "Que se pueden fabricar dos archivos distintos con la misma huella",
+        "Que es reversible",
+        "Que usa sal"
+      ],
+      "h": "87b56e82a54b73a680e9837e36ff8b308fc43b77ebf59e35faf627b290c7c2a7"
+    },
+    {
+      "question": "¿Qué hace inseguro un RSA con n = 3233?",
+      "options": [
+        "e es impar",
+        "n se factoriza al instante",
+        "El mensaje es corto",
+        "Nada"
+      ],
+      "h": "0f9b4c7d6825ef53608626e238c7603cc1cf96d6338aee9aa4712f88f6f716b0"
+    }
+  ]
+}

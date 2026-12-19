@@ -1,0 +1,36 @@
+{
+  "id": "M05-E02",
+  "title": "Fuerza bruta a César",
+  "statement": "Lee un mensaje cifrado con César (solo minúsculas y espacios) y una palabra que **sabes** que aparece en el mensaje original. Prueba las claves de 1 a 25 e imprime la clave y el mensaje descifrado de la **primera** clave con la que aparezca esa palabra, separados por un espacio.",
+  "starter": "cifrado = input()\npista = input()\n",
+  "predict": [
+    {
+      "question": "¿Cuántas claves útiles tiene César?",
+      "options": [
+        "25",
+        "26",
+        "256"
+      ],
+      "answer": 0,
+      "why": "Correr 0 o 26 deja el texto igual: quedan **25** claves útiles."
+    }
+  ],
+  "hints": [
+    "Descifrar con la clave `k` es cifrar con `-k`.",
+    "Comprueba `pista in descifrado.split()` (palabra completa) y sal del ciclo con `break`."
+  ],
+  "tests": [
+    {
+      "stdin": "hahxblu hs hthuljly\namanecer\n",
+      "stdout": "7 ataquen al amanecer\n"
+    },
+    {
+      "stdin": "fu wfupy ym fulau\nclave\n",
+      "stdout": "20 la clave es larga\n"
+    },
+    {
+      "stdin": "ipmb nvoep\nhola\n",
+      "stdout": "1 hola mundo\n"
+    }
+  ]
+}

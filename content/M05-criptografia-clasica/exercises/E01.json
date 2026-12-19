@@ -1,0 +1,40 @@
+{
+  "id": "M05-E01",
+  "title": "Cifrar con César",
+  "statement": "Lee un mensaje y una clave `k` (puede ser negativa). Imprime el mensaje cifrado con César: corre las mayúsculas y minúsculas `k` posiciones (dando la vuelta) y deja igual todo lo demás.\n\nEjemplo: `Hola, Mundo` con `3` imprime `Krod, Pxqgr`.",
+  "starter": "texto = input()\nk = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué letra queda al correr la `y` 3 posiciones?",
+      "options": [
+        "b",
+        "a",
+        "z"
+      ],
+      "answer": 0,
+      "why": "y → z → a → **b**: el `% 26` da la vuelta al alfabeto."
+    }
+  ],
+  "hints": [
+    "Para una minúscula: `chr((ord(c) - 97 + k) % 26 + 97)`. Para mayúscula, lo mismo con 65.",
+    "En Python `%` con negativos da un resultado positivo: `-1 % 26` es `25`. Así descifrar funciona solo."
+  ],
+  "tests": [
+    {
+      "stdin": "Hola, Mundo\n3\n",
+      "stdout": "Krod, Pxqgr\n"
+    },
+    {
+      "stdin": "xyz\n3\n",
+      "stdout": "abc\n"
+    },
+    {
+      "stdin": "Krod, Pxqgr\n-3\n",
+      "stdout": "Hola, Mundo\n"
+    },
+    {
+      "stdin": "Ataque a las 5!\n13\n",
+      "stdout": "Ngndhr n ynf 5!\n"
+    }
+  ]
+}

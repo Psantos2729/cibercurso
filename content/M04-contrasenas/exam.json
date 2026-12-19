@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Entropía de frases",
+      "statement": "Una frase de contraseña se arma con `k` palabras elegidas al azar de una lista de `w` palabras. Lee `n` y luego `n` líneas `k w`. Para cada una imprime los bits de entropía (`k × log2(w)`) con un decimal y `fuerte` si son 60 o más, `debil` si no.",
+      "cases": [
+        {
+          "stdin": "3\n4 7776\n6 7776\n3 1000\n",
+          "n": 6,
+          "h": "02a252f51343526868cb523fa9cb91502308d309775edc9b7592bed716f47c51"
+        },
+        {
+          "stdin": "1\n10 2\n",
+          "n": 2,
+          "h": "91e8d92397f29f22242b5deb9f26667cc7aa4d2229e9d8e4c35d166bf3374f62"
+        },
+        {
+          "stdin": "2\n5 4096\n8 1024\n",
+          "n": 4,
+          "h": "c4bc20c0e4b2a9825e5d91d9962ae110f5531e4bc5aeaf00ec8e584e808dab71"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Auditoría de un club",
+      "statement": "Lee `n` y luego `n` líneas `usuario contraseña` (la contraseña no tiene espacios). Imprime los usuarios con contraseña **débil**: menos de 10 caracteres, o igual (sin distinguir mayúsculas) a su nombre de usuario, o solo dígitos. Uno por línea en orden, o `ninguno`.",
+      "cases": [
+        {
+          "stdin": "4\nana anaana1234\nleo 1234567890123\nmia MiaMiaMia\nsol Larguisima!Clave\n",
+          "n": 2,
+          "h": "95c4e87d55744ee39df5d27f6ffec9c8a4bfa816866880c229d34c9abddb7252"
+        },
+        {
+          "stdin": "1\nroberto Roberto\n",
+          "n": 1,
+          "h": "72534c4a93ddc043fe3229ed46b1d526c4ccc747febdcd0f284f7f6057a37858"
+        },
+        {
+          "stdin": "2\na Correcto-Caballo\nb Bateria_Grapa_9\n",
+          "n": 1,
+          "h": "3f695d04348e0bb62f1df29cffb76b6e90cd4d0b460a1bd893c481b5e92d1c10"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Fuerza bruta a un hash corto",
+      "statement": "Lee el hash SHA-256 (hex) de una clave de exactamente 3 letras minúsculas. Encuéntrala probando todas las combinaciones e imprímela.",
+      "cases": [
+        {
+          "stdin": "8db59feb4d217f26c79d6e76eea6ff80398e8b823e376bb783be870a96cab9e7\n",
+          "n": 1,
+          "h": "8db59feb4d217f26c79d6e76eea6ff80398e8b823e376bb783be870a96cab9e7"
+        },
+        {
+          "stdin": "17f165d5a5ba695f27c023a83aa2b3463e23810e360b7517127e90161eebabda\n",
+          "n": 1,
+          "h": "17f165d5a5ba695f27c023a83aa2b3463e23810e360b7517127e90161eebabda"
+        },
+        {
+          "stdin": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\n",
+          "n": 1,
+          "h": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué aumenta más la dificultad de adivinar una contraseña?",
+      "options": [
+        "Cambiar una letra por @",
+        "Agregar varios caracteres de largo",
+        "Empezar con mayúscula",
+        "Terminar en !"
+      ],
+      "h": "41a5e7099dabb05fd205d6d5a320698cd812a8dcfe0ed24e4fda9762575b435c"
+    },
+    {
+      "question": "¿Por qué P@ssw0rd es mala aunque tenga símbolos?",
+      "options": [
+        "Es muy larga",
+        "Está en todos los diccionarios de ataque",
+        "Tiene un cero",
+        "No tiene espacios"
+      ],
+      "h": "acb103f86c2732af8233e6d3859354a4cd04ec4af1005d8f964137683e125095"
+    },
+    {
+      "question": "Te llega un SMS con un código para entrar. Eso es un factor de tipo…",
+      "options": [
+        "algo que sabes",
+        "algo que tienes",
+        "algo que eres",
+        "ninguno"
+      ],
+      "h": "a967264822891fb24939d0866d310aacb5f48b4d632158002e0f4351ff3cf26a"
+    },
+    {
+      "question": "¿Qué método de dos pasos resiste mejor el phishing?",
+      "options": [
+        "SMS",
+        "Preguntas de seguridad",
+        "Llave física o passkey",
+        "Correo de respaldo"
+      ],
+      "h": "53a75492d8921c8c6f2b0a6467966fc12e5a18fd92e556e51b043642cfcaf158"
+    },
+    {
+      "question": "¿Qué módulo de Python debe usarse para generar contraseñas?",
+      "options": [
+        "random",
+        "secrets",
+        "math",
+        "string"
+      ],
+      "h": "cb748a2d6816150c97f9b3e8c1a33dea0047dcdb32efdd2546c49eae45184244"
+    },
+    {
+      "question": "Un ataque que prueba en tu banco la contraseña filtrada de un foro se llama…",
+      "options": [
+        "diccionario",
+        "relleno de credenciales",
+        "fuerza bruta en línea",
+        "TOTP"
+      ],
+      "h": "3458338c4c76433a8cfa0435c1dd36b6efdd901e071889ed3ff016bcfe3c4105"
+    },
+    {
+      "question": "¿Cuántas combinaciones tiene un PIN de 6 dígitos?",
+      "options": [
+        "60",
+        "6⁶",
+        "1 000 000",
+        "100 000"
+      ],
+      "h": "35fd2d23bbc45f58053d9c702669637641affd33b816c52e6c29e850ed0b3418"
+    },
+    {
+      "question": "Según NIST, obligar a cambiar la contraseña cada mes…",
+      "options": [
+        "es la mejor práctica",
+        "suele producir contraseñas predecibles y no se recomienda sin motivo",
+        "es obligatorio por ley",
+        "reemplaza a MFA"
+      ],
+      "h": "6b8f5f961d09d58d0ff0a1803fb684b39d773199ed78ab5d4ac46a729c564ff6"
+    }
+  ]
+}

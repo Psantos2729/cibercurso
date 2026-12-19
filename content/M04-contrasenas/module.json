@@ -1,0 +1,34 @@
+{
+  "id": "M04",
+  "slug": "contrasenas",
+  "position": 4,
+  "title": "Contraseñas y cuentas",
+  "summary": "Qué hace fuerte a una contraseña, cuánto tarda un ataque de fuerza bruta, diccionarios, gestores y la verificación en dos pasos.",
+  "prerequisites": [
+    "M03"
+  ],
+  "concepts": [
+    "espacio de búsqueda y entropía",
+    "fuerza bruta y diccionario",
+    "reutilización y relleno de credenciales",
+    "gestores de contraseñas",
+    "verificación en dos pasos (MFA)"
+  ],
+  "sources": [
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Securing Accounts» (CC BY-NC-SA 4.0): redacción propia",
+    "NIST SP 800-63B, Guía de identidad digital: autenticadores (dominio público)",
+    "OWASP Authentication Cheat Sheet (CC BY-SA 4.0): ideas, redacción propia",
+    "CyBOK v1.1, área Autenticación, autorización y responsabilidad (OGL v3, © Crown Copyright, NCSC 2021)"
+  ],
+  "boss": {
+    "title": "Auditoría de contraseñas de un club",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}
