@@ -1,0 +1,31 @@
+{
+  "id": "M09-E04",
+  "title": "Detectar un escaneo",
+  "statement": "Lee el umbral `k`, luego `n` y `n` líneas `ip puerto` de conexiones. Imprime las IP que tocaron **`k` o más puertos distintos**, en orden alfabético, con el formato `IP puertos`, donde `puertos` es la lista de puertos distintos ordenada de menor a mayor y separada por comas. Si ninguna, imprime `sin escaneos`.",
+  "starter": "k = int(input())\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "Una IP se conecta 50 veces al puerto 443. ¿Es un escaneo?",
+      "options": [
+        "Sí",
+        "Probablemente no: es un solo puerto"
+      ],
+      "answer": 1,
+      "why": "Un escaneo toca **muchos puertos distintos**; 50 visitas a la web es un usuario normal."
+    }
+  ],
+  "hints": [
+    "`puertos.setdefault(ip, set()).add(p)` arma un conjunto por IP.",
+    "Para imprimir: `\",\".join(str(p) for p in sorted(conjunto))`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\n7\n9.9.9.9 22\n9.9.9.9 80\n1.1.1.1 443\n9.9.9.9 23\n1.1.1.1 443\n9.9.9.9 22\n5.5.5.5 1\n",
+      "stdout": "9.9.9.9 22,23,80\n"
+    },
+    {
+      "stdin": "2\n2\na 1\nb 2\n",
+      "stdout": "sin escaneos\n"
+    }
+  ]
+}

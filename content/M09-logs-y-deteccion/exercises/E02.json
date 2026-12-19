@@ -1,0 +1,32 @@
+{
+  "id": "M09-E02",
+  "title": "Extraer con regex",
+  "statement": "Lee `n` y luego `n` líneas de auth.log. Para cada línea de contraseña fallida (`Failed password for USUARIO from IP`) imprime `USUARIO IP`. Ignora las demás líneas. Si no hubo ninguna, imprime `sin fallos`.",
+  "starter": "import re\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Con qué coincide `\\d+`?",
+      "options": [
+        "Un solo dígito",
+        "Uno o más dígitos seguidos",
+        "La letra d"
+      ],
+      "answer": 1,
+      "why": "`\\d` es un dígito y `+` significa **uno o más**."
+    }
+  ],
+  "hints": [
+    "Patrón: `r\"Failed password for (\\S+) from (\\S+)\"`. `\\S` es cualquier cosa que no sea espacio.",
+    "Con `m = re.search(...)`, los grupos son `m.group(1)` y `m.group(2)`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nDec 19 03:12:01 srv sshd[811]: Failed password for root from 203.0.113.9 port 51022 ssh2\nDec 19 08:30:15 srv sshd[902]: Accepted publickey for ana from 10.0.0.12 port 40112 ssh2\nDec 19 09:00:00 srv sshd[903]: Failed password for luis from 198.51.100.4 port 2 ssh2\n",
+      "stdout": "root 203.0.113.9\nluis 198.51.100.4\n"
+    },
+    {
+      "stdin": "1\ncron: ok\n",
+      "stdout": "sin fallos\n"
+    }
+  ]
+}

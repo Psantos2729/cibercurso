@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Cortafuegos con redes",
+      "statement": "Lee la política por defecto, luego `r` reglas `accion puerto red` (la red en CIDR, `0.0.0.0/0` = cualquiera) y luego `n` paquetes `ip puerto`. Para cada paquete imprime la acción de la primera regla cuyo puerto coincida **y** cuya red contenga la IP; si ninguna, la política por defecto.",
+      "cases": [
+        {
+          "stdin": "bloquear\n3\npermitir 22 10.0.0.0/8\nbloquear 22 0.0.0.0/0\npermitir 443 0.0.0.0/0\n3\n10.1.2.3 22\n8.8.8.8 22\n8.8.8.8 443\n",
+          "n": 3,
+          "h": "b7cc9ab50197ccf684c267a2a2d74317bdc1de3a7f4f347062fe3628003a9515"
+        },
+        {
+          "stdin": "permitir\n1\nbloquear 80 192.168.0.0/16\n2\n192.168.5.5 80\n1.1.1.1 80\n",
+          "n": 2,
+          "h": "91326a4a39a5d3e633a300d6a95b7b36341fa64583d3dbc8d4bff4630cd2db7d"
+        },
+        {
+          "stdin": "bloquear\n0\n1\n1.2.3.4 1\n",
+          "n": 1,
+          "h": "2d97cebab47a131314abc01b8d2a4d09c777461935399e22e09d94e33fd7e02c"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Inventario de parches",
+      "statement": "Lee `k` líneas `programa version_arreglada`, luego `n` líneas `equipo programa version`. Imprime, por cada equipo con al menos un programa vulnerable (versión menor que la arreglada; programas que no están en la lista no cuentan), `equipo` seguido de los programas vulnerables en el orden en que aparecieron. Al final `equipos vulnerables X`. Los equipos se imprimen en el orden en que aparecieron por primera vez.",
+      "cases": [
+        {
+          "stdin": "2\nnavegador 120.0.5\nlector 3.2.0\n4\npc1 navegador 119.9.9\npc1 lector 3.10.0\npc2 navegador 120.0.5\npc3 lector 3.1.9\n",
+          "n": 7,
+          "h": "c193908cf6b3cfc9bafccbca2c7811a85dafadea0d232cb5c40d38fe6e11cfc0"
+        },
+        {
+          "stdin": "1\nx 1.0.0\n1\na y 0.0.1\n",
+          "n": 3,
+          "h": "6df72fc728167761485fe56cfc26ad27495bb431c603de1530dfa52b2f600783"
+        },
+        {
+          "stdin": "1\nz 2.0.0\n2\nb z 1.9.0\nb z 1.0.0\n",
+          "n": 6,
+          "h": "e3d77c3eb417727c520611319c89c39de540a5006d94c129506974eea7357cb8"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Roles y permisos",
+      "statement": "Lee `r` líneas `rol permiso1 permiso2 ...`, luego `u` líneas `usuario rol` y luego `n` consultas `usuario permiso`. Imprime `si` o `no` para cada consulta. Un usuario o rol desconocido no tiene permisos.",
+      "cases": [
+        {
+          "stdin": "2\nalumno ver\nprofe ver poner\n2\nana alumno\nlopez profe\n4\nana poner\nlopez poner\nana ver\nintruso ver\n",
+          "n": 4,
+          "h": "2658487b052f575b32f4640cdbe08b7e72d1ba908390784dee9d602c737acfb7"
+        },
+        {
+          "stdin": "1\nadmin todo\n1\nx jefe\n1\nx todo\n",
+          "n": 1,
+          "h": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+        },
+        {
+          "stdin": "1\nlector\n1\nm lector\n1\nm ver\n",
+          "n": 1,
+          "h": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "En un cortafuegos, ¿qué regla decide cuando varias coinciden?",
+      "options": [
+        "La última",
+        "La más específica",
+        "La primera",
+        "La que permite"
+      ],
+      "h": "01c511cef36c9c2b6b39438534487bbf4572b289bcdcceaa20a4ceb761387600"
+    },
+    {
+      "question": "¿Por qué es más segura la política «bloquear por defecto»?",
+      "options": [
+        "Porque es más rápida",
+        "Porque lo que olvidaste configurar queda cerrado",
+        "Porque permite todo lo conocido",
+        "No lo es"
+      ],
+      "h": "49d5063eb9c015e1bc0430bf608506602e87cf2fabfa60ffd195ce2b3f8b50eb"
+    },
+    {
+      "question": "¿Qué versión es mayor?",
+      "options": [
+        "1.9.9",
+        "1.10.0",
+        "Son iguales",
+        "Depende del texto"
+      ],
+      "h": "947b9f3817beb4d454ec7c1bdeee4d1df1c0cfd4b7d2c3faa805b808d58aa921"
+    },
+    {
+      "question": "¿Cuál NO es una medida de endurecimiento?",
+      "options": [
+        "Apagar servicios que no se usan",
+        "Cambiar contraseñas de fábrica",
+        "Activar el modo de depuración en producción",
+        "Prohibir entrar como root por SSH"
+      ],
+      "h": "2fb7e5e5496283f9161e47f17ebc7891586d3977903c5f2622137048fd396f71"
+    },
+    {
+      "question": "En la regla 3-2-1, ¿qué significa el 1?",
+      "options": [
+        "Un respaldo por año",
+        "Una copia fuera del lugar",
+        "Un solo medio",
+        "Una contraseña"
+      ],
+      "h": "a276489b0f66d0bc795d7ee5c1ee13753614d92bfb54d10c3638d7b1334da3fe"
+    },
+    {
+      "question": "¿Por qué un respaldo siempre conectado no protege del ransomware?",
+      "options": [
+        "Porque es lento",
+        "Porque el ransomware también lo cifra",
+        "Porque no tiene contraseña",
+        "Sí protege"
+      ],
+      "h": "857138dc5960f584cf0585b8a1ecd7f6aa025c854b0c54bf661b5d81d7b29876"
+    },
+    {
+      "question": "En RBAC, los permisos se asignan a…",
+      "options": [
+        "cada archivo",
+        "roles",
+        "direcciones IP",
+        "contraseñas"
+      ],
+      "h": "099e8498f0d73716bb96e28244d2ee97e631e88981bcac53200b405d3fd2d8d5"
+    },
+    {
+      "question": "Un ataque usa una falla que tenía parche desde hace meses. El problema principal fue…",
+      "options": [
+        "el cifrado",
+        "no actualizar",
+        "el cortafuegos",
+        "la contraseña"
+      ],
+      "h": "1ea5ce3611b5d6a8a75690ea84f6bd6a82783b64402a94607535a3e07f4e5050"
+    }
+  ]
+}

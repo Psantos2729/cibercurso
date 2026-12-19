@@ -1,0 +1,31 @@
+{
+  "id": "M09-E03",
+  "title": "Alarma de fuerza bruta",
+  "statement": "Lee el umbral `k`, luego `n` y `n` líneas de auth.log. Imprime las IP con **`k` o más** contraseñas fallidas, en el orden en que apareció su primer fallo, con el formato `IP fallos`. Si después de algún fallo la misma IP tuvo un `Accepted`, agrega la palabra `COMPROMETIDA` al final de su línea. Si ninguna IP llega al umbral, imprime `todo tranquilo`.",
+  "starter": "import re\nk = int(input())\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué es más grave?",
+      "options": [
+        "20 fallos desde una IP",
+        "20 fallos y luego un éxito desde la misma IP"
+      ],
+      "answer": 1,
+      "why": "El éxito final sugiere que el atacante **adivinó** la contraseña."
+    }
+  ],
+  "hints": [
+    "Lleva un diccionario de fallos por IP (un `dict` recuerda el orden en que agregaste las claves).",
+    "Busca `Accepted \\S+ for \\S+ from (\\S+)` y, si esa IP ya tenía fallos, márcala en un conjunto."
+  ],
+  "tests": [
+    {
+      "stdin": "3\n6\nFailed password for root from 1.1.1.1 port 1\nFailed password for root from 1.1.1.1 port 2\nFailed password for x from 2.2.2.2 port 3\nFailed password for admin from 1.1.1.1 port 4\nAccepted password for admin from 1.1.1.1 port 5\nAccepted publickey for ana from 10.0.0.1 port 6\n",
+      "stdout": "1.1.1.1 3 COMPROMETIDA\n"
+    },
+    {
+      "stdin": "2\n2\nFailed password for a from 3.3.3.3 port 1\nAccepted password for a from 4.4.4.4 port 2\n",
+      "stdout": "todo tranquilo\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "M08-E03",
+  "title": "Auditar una configuración",
+  "statement": "Lee `n` y luego `n` líneas de un archivo de configuración. Ignora líneas vacías y las que empiezan con `#`. Las demás son `Opcion valor`. Imprime `revisar Opcion` por cada opción peligrosa, en el orden en que aparecen:\n\n- `PermitRootLogin yes`\n- `PasswordAuthentication yes`\n- `PermitEmptyPasswords yes`\n- `Port 23` (Telnet)\n\nAl final imprime `problemas X`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Por qué es peligroso `PermitRootLogin yes`?",
+      "options": [
+        "Hace lento SSH",
+        "Deja intentar entrar directo como el usuario con todo el poder",
+        "Apaga el cortafuegos"
+      ],
+      "answer": 1,
+      "why": "Un atacante solo necesita adivinar **una** contraseña para tenerlo todo."
+    }
+  ],
+  "hints": [
+    "Guarda las combinaciones peligrosas como un conjunto de tuplas `{(\"PermitRootLogin\", \"yes\"), ...}`.",
+    "Salta con `continue` las líneas vacías y los comentarios."
+  ],
+  "tests": [
+    {
+      "stdin": "6\nPort 22\n# PermitRootLogin yes\nPermitRootLogin yes\n\nPasswordAuthentication no\nPermitEmptyPasswords yes\n",
+      "stdout": "revisar PermitRootLogin\nrevisar PermitEmptyPasswords\nproblemas 2\n"
+    },
+    {
+      "stdin": "2\nPort 23\nPasswordAuthentication yes\n",
+      "stdout": "revisar Port\nrevisar PasswordAuthentication\nproblemas 2\n"
+    },
+    {
+      "stdin": "1\nPort 2222\n",
+      "stdout": "problemas 0\n"
+    }
+  ]
+}

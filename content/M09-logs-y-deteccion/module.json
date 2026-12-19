@@ -1,0 +1,35 @@
+{
+  "id": "M09",
+  "slug": "logs-y-deteccion",
+  "position": 9,
+  "title": "Registros y detección",
+  "summary": "Leer registros del sistema y de la web, extraer datos con expresiones regulares y detectar fuerza bruta y escaneos.",
+  "prerequisites": [
+    "M08"
+  ],
+  "concepts": [
+    "qué es un registro (log)",
+    "auth.log y access.log",
+    "expresiones regulares",
+    "detectar fuerza bruta",
+    "detectar escaneos",
+    "reglas de detección y SIEM"
+  ],
+  "sources": [
+    "CyBOK v1.1, área Operaciones de seguridad y gestión de incidentes (OGL v3, © Crown Copyright, NCSC 2021)",
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Securing Systems» (CC BY-NC-SA 4.0): redacción propia",
+    "Documentación de Python, módulo re (referencia)",
+    "CMU 18-330, tema de detección (solo referencia)"
+  ],
+  "boss": {
+    "title": "Dragón de los Logs",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "M08-E05",
+  "title": "Auditoría de configuración",
+  "statement": "Te contrataron (en este laboratorio) para auditar un servidor. Lee `auditoria.txt` y encuentra la opción mal puesta en `/etc`.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/home/ana/auditoria.txt": "Revisa la configuración en /etc. Una opción está peligrosamente encendida (yes)\ndonde debería estar apagada: la bandera está en esa misma línea.\n",
+      "/etc/ssh/sshd_config": "Port 22\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\n",
+      "/etc/web/servidor.conf": "ServerTokens Prod\nDirectoryListing no\nDebugMode yes  # CTF{nunca_debug_en_produccion}\nUseTLS yes\n",
+      "/etc/ftp/ftp.conf": "Enabled no\nAnonymousLogin no\n",
+      "/etc/hostname": "servidor-colegio\n"
+    }
+  },
+  "hints": [
+    "`find /etc -name \"*conf*\"` lista los archivos de configuración.",
+    "Revísalos con `cat`, o busca la palabra con `grep yes` en cada uno."
+  ],
+  "flag": "b00ef61358e4ef17a6f76b835d75e13da3f1ea2d324196c5f1769eb4aa1ddd34",
+  "tests": [],
+  "predict": []
+}
