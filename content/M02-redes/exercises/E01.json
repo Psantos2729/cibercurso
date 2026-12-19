@@ -1,0 +1,44 @@
+{
+  "id": "M02-E01",
+  "title": "¿Es una IPv4 válida?",
+  "statement": "Lee una cadena e imprime `valida` si es una IPv4 correcta (4 números de 0 a 255, solo dígitos, separados por puntos) o `invalida` si no.\n\nEjemplo: `10.0.0.256` es `invalida`.",
+  "starter": "ip = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué da `\"1.2.3\".split(\".\")`?",
+      "options": [
+        "[\"1\", \"2\", \"3\"]",
+        "[1, 2, 3]",
+        "\"123\""
+      ],
+      "answer": 0,
+      "why": "`split` devuelve una lista de **cadenas**; tiene 3 partes, así que no es una IPv4."
+    }
+  ],
+  "hints": [
+    "Parte con `split(\".\")` y revisa que salgan 4 partes.",
+    "Cada parte debe cumplir `p.isdigit()` y `0 <= int(p) <= 255`. Revisa `isdigit` primero, para que `int` no falle."
+  ],
+  "tests": [
+    {
+      "stdin": "192.168.1.20\n",
+      "stdout": "valida\n"
+    },
+    {
+      "stdin": "10.0.0.256\n",
+      "stdout": "invalida\n"
+    },
+    {
+      "stdin": "1.2.3\n",
+      "stdout": "invalida\n"
+    },
+    {
+      "stdin": "a.b.c.d\n",
+      "stdout": "invalida\n"
+    },
+    {
+      "stdin": "0.0.0.0\n",
+      "stdout": "valida\n"
+    }
+  ]
+}

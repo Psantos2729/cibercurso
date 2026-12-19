@@ -1,0 +1,13 @@
+{
+  "id": "M02-E05",
+  "title": "La IP escondida",
+  "statement": "En un registro encontraste este número de 32 bits, que en realidad es una dirección IP:\n\n```\n3232235786\n```\n\nConviértelo a la forma con puntos `a.b.c.d`. La bandera es `CTF{` + la IP + `}`, por ejemplo `CTF{1.2.3.4}`.",
+  "starter": "n = 3232235786\n",
+  "hints": [
+    "Cada byte se saca con `(n >> 24) & 255`, `(n >> 16) & 255`, …",
+    "También: `str(ipaddress.ip_address(n))`."
+  ],
+  "flag": "bf82fccc7fd1aecf001cbe6b083c2c576e77cd1283ef3584687296420e21ea8a",
+  "tests": [],
+  "predict": []
+}

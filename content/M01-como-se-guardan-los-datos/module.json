@@ -1,0 +1,33 @@
+{
+  "id": "M01",
+  "slug": "como-se-guardan-los-datos",
+  "position": 1,
+  "title": "Cómo se guardan los datos",
+  "summary": "Bits, bytes, binario y hexadecimal; texto con ASCII y UTF-8; Base64 y las firmas que delatan qué es un archivo.",
+  "prerequisites": [
+    "M00"
+  ],
+  "concepts": [
+    "bits y bytes",
+    "binario y hexadecimal",
+    "ASCII y UTF-8",
+    "Base64",
+    "firmas de archivo (magic numbers)"
+  ],
+  "sources": [
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Securing Data» (CC BY-NC-SA 4.0): redacción propia",
+    "CyBOK v1.1, área Forense (OGL v3, © Crown Copyright, NCSC 2021)",
+    "RFC 4648, codificaciones Base16/Base32/Base64 (referencia)"
+  ],
+  "boss": {
+    "title": "Decodificador de mensajes en capas",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

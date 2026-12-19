@@ -1,0 +1,34 @@
+{
+  "id": "M03-E03",
+  "title": "Permisos bien leídos",
+  "statement": "Hay varias copias de configuración (`.bak`) regadas por el disco, pero no todas las puedes leer. Encuentra la que sí es legible para ti y saca su bandera.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/home/ana/pista.txt": "Hay copias de configuración regadas por todo el disco.\nSolo una la puedes leer tú. Busca los archivos que terminan en .bak\n",
+      "/opt/app/config.bak": "clave=CTF{falsa_esta_no}\n",
+      "/srv/web/sitio.bak": "clave=CTF{permisos_bien_leidos}\n",
+      "/root/secreto.bak": "clave=CTF{tampoco_esta}\n",
+      "/srv/web/index.html": "<h1>Hola</h1>\n"
+    },
+    "perms": {
+      "/opt/app/config.bak": "-rw-------",
+      "/root/secreto.bak": "-rw-------",
+      "/srv/web/sitio.bak": "-rw-r--r--"
+    },
+    "owners": {
+      "/opt/app/config.bak": "root",
+      "/root/secreto.bak": "root",
+      "/srv/web/sitio.bak": "www"
+    }
+  },
+  "hints": [
+    "`find / -name \"*.bak\"` lista todas las copias.",
+    "`ls -l` en cada carpeta muestra permisos y dueño. Solo puedes leer las que tienen `r` en \"otros\" (o que sean tuyas)."
+  ],
+  "flag": "628f5376b67815033b014aec4a6d68ad70045b250276890708db4d8bb00ca30a",
+  "tests": [],
+  "predict": []
+}

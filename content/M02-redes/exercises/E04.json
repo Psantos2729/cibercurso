@@ -1,0 +1,36 @@
+{
+  "id": "M02-E04",
+  "title": "¿Misma red?",
+  "statement": "Lee una red en notación CIDR (como `192.168.1.0/24`) y luego `n` y `n` direcciones IP. Imprime `adentro` o `afuera` para cada una.",
+  "starter": "red = input()\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Cuántas direcciones tiene una red `/30`?",
+      "options": [
+        "2",
+        "4",
+        "30"
+      ],
+      "answer": 1,
+      "why": "Quedan 32 − 30 = 2 bits: 2² = **4** direcciones."
+    }
+  ],
+  "hints": [
+    "Puedes usar `ipaddress.ip_network(red)` y `ipaddress.ip_address(ip) in red`.",
+    "O a mano: convierte a número y compara con la máscara, como en la lección."
+  ],
+  "tests": [
+    {
+      "stdin": "192.168.1.0/24\n3\n192.168.1.77\n192.168.2.77\n192.168.1.255\n",
+      "stdout": "adentro\nafuera\nadentro\n"
+    },
+    {
+      "stdin": "10.0.0.0/30\n3\n10.0.0.3\n10.0.0.4\n10.0.0.0\n",
+      "stdout": "adentro\nafuera\nadentro\n"
+    },
+    {
+      "stdin": "172.16.0.0/12\n2\n172.31.9.9\n172.32.0.1\n",
+      "stdout": "adentro\nafuera\n"
+    }
+  ]
+}

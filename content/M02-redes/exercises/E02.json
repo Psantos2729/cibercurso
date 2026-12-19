@@ -1,0 +1,47 @@
+{
+  "id": "M02-E02",
+  "title": "¿Pública o privada?",
+  "statement": "Lee una IPv4 válida e imprime `privada` si está en alguno de los rangos de la lección (10.x.x.x, 172.16–31.x.x, 192.168.x.x), `local` si es `127.x.x.x`, o `publica` en otro caso.",
+  "starter": "a, b, c, d = map(int, input().split(\".\"))\n",
+  "predict": [
+    {
+      "question": "¿`172.32.0.1` es privada?",
+      "options": [
+        "Sí",
+        "No"
+      ],
+      "answer": 1,
+      "why": "El rango privado de 172 va solo de **172.16** a **172.31**."
+    }
+  ],
+  "hints": [
+    "Basta mirar los dos primeros números `a` y `b`.",
+    "Para el rango de 172: `a == 172 and 16 <= b <= 31`."
+  ],
+  "tests": [
+    {
+      "stdin": "192.168.0.10\n",
+      "stdout": "privada\n"
+    },
+    {
+      "stdin": "172.32.0.1\n",
+      "stdout": "publica\n"
+    },
+    {
+      "stdin": "172.20.5.5\n",
+      "stdout": "privada\n"
+    },
+    {
+      "stdin": "127.0.0.1\n",
+      "stdout": "local\n"
+    },
+    {
+      "stdin": "8.8.8.8\n",
+      "stdout": "publica\n"
+    },
+    {
+      "stdin": "10.200.1.1\n",
+      "stdout": "privada\n"
+    }
+  ]
+}

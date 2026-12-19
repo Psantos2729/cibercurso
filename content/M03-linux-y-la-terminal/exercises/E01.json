@@ -1,0 +1,23 @@
+{
+  "id": "M03-E01",
+  "title": "Lo que no se ve",
+  "statement": "Estás en la carpeta personal de **ana** en un servidor. Explora con la terminal y encuentra la bandera.\n\nEscribe `help` para ver los comandos disponibles.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/home/ana/notas.txt": "Recordatorio: la bandera no está aquí.\nPrueba a ver lo que no se ve.\n",
+      "/home/ana/.bandera": "CTF{lo_oculto_no_es_secreto}\n",
+      "/home/ana/fotos/playa.png": "(imagen)\n",
+      "/etc/hostname": "servidor-colegio\n"
+    }
+  },
+  "hints": [
+    "`ls` no muestra los archivos que empiezan con punto.",
+    "Prueba `ls -a` y luego `cat` con el nombre que aparezca."
+  ],
+  "flag": "b970fe26132379d462e1fe2d2e02a20567790ddcd9d1bae4f89c269f6387ab92",
+  "tests": [],
+  "predict": []
+}

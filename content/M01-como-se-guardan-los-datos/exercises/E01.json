@@ -1,0 +1,40 @@
+{
+  "id": "M01-E01",
+  "title": "Byte a binario",
+  "statement": "Lee un entero de 0 a 255 e imprímelo en binario con **8 dígitos**, rellenando con ceros a la izquierda.\n\nEjemplo: con `5` imprime `00000101`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Cuánto vale `11111111` en decimal?",
+      "options": [
+        "128",
+        "255",
+        "256"
+      ],
+      "answer": 1,
+      "why": "128+64+32+16+8+4+2+1 = **255**, el mayor valor de un byte."
+    }
+  ],
+  "hints": [
+    "`format(n, \"08b\")` hace todo de una vez.",
+    "Si quieres hacerlo a mano: divide entre 2 ocho veces y junta los residuos al revés."
+  ],
+  "tests": [
+    {
+      "stdin": "5\n",
+      "stdout": "00000101\n"
+    },
+    {
+      "stdin": "65\n",
+      "stdout": "01000001\n"
+    },
+    {
+      "stdin": "255\n",
+      "stdout": "11111111\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "00000000\n"
+    }
+  ]
+}

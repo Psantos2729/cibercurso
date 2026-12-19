@@ -1,0 +1,22 @@
+{
+  "id": "M03-E02",
+  "title": "La aguja en el registro",
+  "statement": "Alguien entró al servidor a la fuerza. Lee `LEEME.txt` y busca en los registros la bandera que dejó el intruso.\n\nEl registro es largo: no lo leas entero, búscala.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana",
+    "files": {
+      "/home/ana/LEEME.txt": "Los registros del servidor están en /var/log.\nAlguien entró a la fuerza: la bandera quedó en el mensaje de bienvenida que recibió.\n",
+      "/var/log/auth.log": "sshd[101]: Failed password for root from 203.0.113.1\nsshd[102]: Failed password for root from 203.0.113.2\nsshd[103]: Failed password for root from 203.0.113.3\nsshd[104]: Failed password for root from 203.0.113.4\nsshd[105]: Failed password for root from 203.0.113.5\nsshd[106]: Failed password for root from 203.0.113.6\nsshd[107]: Failed password for root from 203.0.113.7\nsshd[108]: Failed password for root from 203.0.113.8\nsshd[109]: Failed password for root from 203.0.113.9\nsshd[110]: Failed password for root from 203.0.113.10\nsshd[111]: Failed password for root from 203.0.113.11\nsshd[112]: Failed password for root from 203.0.113.12\nsshd[113]: Failed password for root from 203.0.113.13\nsshd[114]: Failed password for root from 203.0.113.14\nsshd[115]: Failed password for root from 203.0.113.15\nsshd[116]: Failed password for root from 203.0.113.16\nsshd[117]: Failed password for root from 203.0.113.17\nsshd[118]: Failed password for root from 203.0.113.18\nsshd[119]: Failed password for root from 203.0.113.19\nsshd[120]: Failed password for root from 203.0.113.20\nsshd[121]: Failed password for root from 203.0.113.21\nsshd[122]: Failed password for root from 203.0.113.22\nsshd[123]: Failed password for root from 203.0.113.23\nsshd[124]: Failed password for root from 203.0.113.24\nsshd[125]: Failed password for root from 203.0.113.25\nsshd[126]: Failed password for root from 203.0.113.26\nsshd[127]: Failed password for root from 203.0.113.27\nsshd[128]: Failed password for root from 203.0.113.28\nsshd[129]: Failed password for root from 203.0.113.29\nsshd[200]: Accepted password for admin from 203.0.113.66\nsshd[200]: banner: CTF{grep_encuentra_todo}\nsshd[301]: Accepted publickey for ana from 10.0.0.1\nsshd[302]: Accepted publickey for ana from 10.0.0.2\nsshd[303]: Accepted publickey for ana from 10.0.0.3\nsshd[304]: Accepted publickey for ana from 10.0.0.4\nsshd[305]: Accepted publickey for ana from 10.0.0.5\nsshd[306]: Accepted publickey for ana from 10.0.0.6\nsshd[307]: Accepted publickey for ana from 10.0.0.7\nsshd[308]: Accepted publickey for ana from 10.0.0.8\nsshd[309]: Accepted publickey for ana from 10.0.0.9\nsshd[310]: Accepted publickey for ana from 10.0.0.10\nsshd[311]: Accepted publickey for ana from 10.0.0.11\nsshd[312]: Accepted publickey for ana from 10.0.0.12\nsshd[313]: Accepted publickey for ana from 10.0.0.13\nsshd[314]: Accepted publickey for ana from 10.0.0.14\n",
+      "/var/log/syslog": "kernel: arranque normal\ncron: respaldo terminado\n"
+    }
+  },
+  "hints": [
+    "Los registros están en `/var/log`. `cd /var/log` y `ls`.",
+    "`grep CTF auth.log` muestra solo la línea que te interesa."
+  ],
+  "flag": "1becf46925036de1e7b52d05a23f3a61117e0bd4b98f9685491a7fe9ae1d5c66",
+  "tests": [],
+  "predict": []
+}

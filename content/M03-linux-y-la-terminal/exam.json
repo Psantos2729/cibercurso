@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Octal a permisos",
+      "statement": "Lee `n` y luego `n` números octales de 3 dígitos (como `640`). Imprime cada uno como 9 caracteres de permisos (`rw-r-----`).",
+      "cases": [
+        {
+          "stdin": "3\n640\n755\n000\n",
+          "n": 3,
+          "h": "e0fa46ef06bdb53a00d0cfecab7df5808b3467b0f1f2e2dd458690e9200f44c5"
+        },
+        {
+          "stdin": "1\n777\n",
+          "n": 1,
+          "h": "6d59a747f500edd85bef0c78f787262e3df33814196dd17deca9a00c08cb7d04"
+        },
+        {
+          "stdin": "2\n600\n421\n",
+          "n": 2,
+          "h": "cae2b6485afd770f1bda60228b7ffa4b86f7c74fff36145b522e5f9f71066234"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "grep -c",
+      "statement": "Lee una palabra, luego `n` y `n` líneas de un registro. Imprime cuántas líneas contienen la palabra **sin distinguir mayúsculas**, y luego esas líneas tal cual, en orden.",
+      "cases": [
+        {
+          "stdin": "failed\n4\nFailed password root\naccepted ana\nFAILED password admin\ncron ok\n",
+          "n": 7,
+          "h": "d2d8266221a39d327fb33ba5934240ac7aab2d2dee83090a6a3ebe9b27355b64"
+        },
+        {
+          "stdin": "ctf\n2\nnada\naqui no\n",
+          "n": 1,
+          "h": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "stdin": "x\n1\nX marca\n",
+          "n": 3,
+          "h": "b0406774faa858ac2102d6dc9a3d82cd33f7a36e9e5eca53aad6182e90f0deb3"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "¿Quién puede leer?",
+      "statement": "Lee el usuario actual, luego `n` y `n` líneas `permisos dueño nombre` (permisos de 10 caracteres como en `ls -l`). Imprime los nombres de los archivos que el usuario puede leer: si es el dueño, mira el bit `r` del dueño; si no, el de otros. El usuario `root` puede leer todo. Uno por línea, o `ninguno`.",
+      "cases": [
+        {
+          "stdin": "ana\n3\n-rw------- ana a.txt\n-rw------- root b.txt\n-rw-r--r-- www c.txt\n",
+          "n": 2,
+          "h": "528da4de59783940e5a758f6259f5bb1ae5a5873f425ab0cce4939e0361a3b48"
+        },
+        {
+          "stdin": "root\n1\n---------- ana x\n",
+          "n": 1,
+          "h": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "stdin": "luis\n2\n-rw-r----- ana n\n--w------- luis m\n",
+          "n": 1,
+          "h": "3f695d04348e0bb62f1df29cffb76b6e90cd4d0b460a1bd893c481b5e92d1c10"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué muestra `ls -a` que `ls` no muestra?",
+      "options": [
+        "Los permisos",
+        "Los archivos que empiezan con punto",
+        "Los archivos de root",
+        "Las carpetas"
+      ],
+      "h": "26e055c2857f0a0bbc6beb9eb1b226c45d31e173ca45f1f1ccf22f283cf1e535"
+    },
+    {
+      "question": "Si estás en /home/ana, ¿a dónde lleva `cd ..`?",
+      "options": [
+        "/",
+        "/home",
+        "/home/ana/..",
+        "/ana"
+      ],
+      "h": "a7f392df2ddda48a9461d67252160b46d1395f92ca758c0895f4261c128295e3"
+    },
+    {
+      "question": "¿Qué número octal es rwxr-x---?",
+      "options": [
+        "750",
+        "755",
+        "570",
+        "740"
+      ],
+      "h": "9d9113ac9b0c477e0a092f709511c89ecd25c66ffff6864c108bd9609c81f569"
+    },
+    {
+      "question": "¿Qué permisos debe tener una clave SSH privada?",
+      "options": [
+        "777",
+        "644",
+        "600",
+        "755"
+      ],
+      "h": "a390ecc2a8a4d2bcb4d68395ba4a8ad0838761573561bd1fea610796f3a87861"
+    },
+    {
+      "question": "¿Qué comando busca archivos por nombre?",
+      "options": [
+        "grep",
+        "find",
+        "cat",
+        "wc"
+      ],
+      "h": "56c37a2603cbd14b0692c652c81ea9e9f9defcfd4e0e7c789ea88caa7bdda83e"
+    },
+    {
+      "question": "¿Por qué no conviene trabajar siempre como root?",
+      "options": [
+        "Es más lento",
+        "Un error o un programa malicioso podría hacer cualquier cosa",
+        "No puede leer archivos",
+        "No tiene carpeta personal"
+      ],
+      "h": "2fb49f6f6f0a400fa3fbf35745c167ca5ebbf5923395b643b026d76d36b23edf"
+    },
+    {
+      "question": "En `-rw-r--r-- ana`, ¿quién puede escribir?",
+      "options": [
+        "Todos",
+        "Solo ana",
+        "El grupo y ana",
+        "Nadie"
+      ],
+      "h": "dbf54fd8e22627c9577379864fecc3bd6a3ebb466b882672e2c3bd8c2ebe05d9"
+    },
+    {
+      "question": "¿Qué ruta es absoluta?",
+      "options": [
+        "notas.txt",
+        "../etc",
+        "/var/log/syslog",
+        "./x"
+      ],
+      "h": "5e904d69c22cef7db0252d2a7ab3d37245b568576553cd1f4ac600ae850f2ee9"
+    }
+  ]
+}
