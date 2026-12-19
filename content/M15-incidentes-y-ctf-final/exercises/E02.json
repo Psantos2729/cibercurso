@@ -1,0 +1,31 @@
+{
+  "id": "M15-E02",
+  "title": "Línea de tiempo",
+  "statement": "Lee `n` eventos de distintas fuentes, cada uno `fuente HH:MM:SS descripcion…` (la descripción puede tener espacios). Imprímelos ordenados por hora (en empate, en el orden en que llegaron) con el formato `HH:MM:SS [fuente] descripcion`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Funciona ordenar horas como texto `\"HH:MM:SS\"`?",
+      "options": [
+        "Sí, si todas tienen el mismo formato con ceros",
+        "Nunca"
+      ],
+      "answer": 0,
+      "why": "`\"08:05:00\" < \"10:00:00\"` como texto porque cada posición se compara en orden y los ceros alinean todo."
+    }
+  ],
+  "hints": [
+    "`fuente, hora, texto = input().split(\" \", 2)`.",
+    "`sorted` es estable: con `key=lambda e: e[1]`, los empates conservan el orden de llegada."
+  ],
+  "tests": [
+    {
+      "stdin": "4\nauth 08:05:00 login correcto de admin\nweb 08:01:12 GET /login\nfirewall 08:09:30 conexión saliente a :4444\nauth 08:02:00 12 claves fallidas\n",
+      "stdout": "08:01:12 [web] GET /login\n08:02:00 [auth] 12 claves fallidas\n08:05:00 [auth] login correcto de admin\n08:09:30 [firewall] conexión saliente a :4444\n"
+    },
+    {
+      "stdin": "2\nb 10:00:00 segundo\na 10:00:00 primero llegó después\n",
+      "stdout": "10:00:00 [b] segundo\n10:00:00 [a] primero llegó después\n"
+    }
+  ]
+}

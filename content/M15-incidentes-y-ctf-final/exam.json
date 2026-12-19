@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Informe de incidente",
+      "statement": "Lee `n` eventos `HH:MM ip resultado` de un servidor (resultado `ok` o `fallo`), ya ordenados. Detecta el patrón «3 o más fallos de una IP seguidos (de esa IP) y luego un `ok` de la misma IP». Para cada IP que lo cumpla, en el orden en que se produjo su `ok`, imprime `IP comprometida a las HH:MM tras X fallos` (X = fallos seguidos justo antes del ok). Si ninguna, imprime `sin compromisos`.",
+      "cases": [
+        {
+          "stdin": "7\n08:00 1.1.1.1 fallo\n08:01 1.1.1.1 fallo\n08:01 2.2.2.2 fallo\n08:02 1.1.1.1 fallo\n08:03 2.2.2.2 ok\n08:04 1.1.1.1 fallo\n08:05 1.1.1.1 ok\n",
+          "n": 8,
+          "h": "6b220b1d7bb18de224a7ee9f06e03b6f2be9e5f7c99e147d169c1c03b7d2e8bb"
+        },
+        {
+          "stdin": "2\n09:00 a ok\n09:01 a fallo\n",
+          "n": 2,
+          "h": "98095f71b68a361e2f6aa2334a46154bfcf261adf77bae08792200d921af0520"
+        },
+        {
+          "stdin": "4\n10:00 z fallo\n10:01 z fallo\n10:02 z ok\n10:03 z fallo\n",
+          "n": 2,
+          "h": "98095f71b68a361e2f6aa2334a46154bfcf261adf77bae08792200d921af0520"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Cadena de decodificación",
+      "statement": "Lee un texto y una lista de capas a quitar, en orden, separadas por espacios: `b64` (Base64), `hex` (hexadecimal), `rev` (al revés), `rot13` (César 13 en letras) o `xorN` (XOR con el byte N, por ejemplo `xor42`; trabaja sobre el texto como bytes latin-1). Aplica cada capa y al final imprime el texto resultante.",
+      "cases": [
+        {
+          "stdin": "NDM1NDQ2N2I2MTYyNjM3ZA==\nb64 hex\n",
+          "n": 1,
+          "h": "3ab5d6e64ed914b9d447b3e8ab85cdaf550a379f9883a5818d002186589b8e10"
+        },
+        {
+          "stdin": "}baeb{SGP\nrev rot13\n",
+          "n": 1,
+          "h": "1d066556ce4d495baa9115942ccb9efb3bc0bd3cde53fafb560f3f17cf65771f"
+        },
+        {
+          "stdin": "646b667162\nhex xor7\n",
+          "n": 1,
+          "h": "6d5074b4bf2b913866157d7674f1eda042c5c614876de876f7512702d2572a06"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Integridad de la evidencia",
+      "statement": "Al empezar la investigación se guardó el SHA-256 de cada archivo de evidencia. Lee `k` líneas `archivo hash` y luego `n` líneas `archivo contenido…` con el contenido actual. Imprime `archivo ok`, `archivo ALTERADO` o `archivo SIN REGISTRO`, y al final `evidencia confiable` si todo está ok y registrado, o `evidencia comprometida`.",
+      "cases": [
+        {
+          "stdin": "2\nauth.log 02f5fea3afd1f9c0fbb4975fd479ff36455a064ce943372f95528669bc949bd1\nweb.log c767025d0edc7a064cf0003cc4d5a2f5f9e013c608f7a6909554afcdb1126fb2\n2\nauth.log fallo fallo ok\nweb.log GET /admin\n",
+          "n": 6,
+          "h": "0595166120d75e5a5c7fca3d55f117cdff30aaeff39c67f45e64a186efca69cc"
+        },
+        {
+          "stdin": "1\na 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\n1\na x\n",
+          "n": 4,
+          "h": "bd1d74164c7ed60ba946249396b90669d353a3becdd120240b61f87f36a040c4"
+        },
+        {
+          "stdin": "0\n1\nnuevo.txt hola\n",
+          "n": 5,
+          "h": "b31883715b26b38d09a8fb4cdb8cf2212ebdb5e206d062d7dafbe952703fb257"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué fase viene justo después de detectar y analizar un incidente?",
+      "options": [
+        "Recuperación",
+        "Contención",
+        "Lecciones aprendidas",
+        "Preparación"
+      ],
+      "h": "c247c21d22b3aee636ef36efc8d5ead888c9d498ea1ffb476a5d302dfac2d061"
+    },
+    {
+      "question": "¿Por qué no conviene borrar el malware de inmediato?",
+      "options": [
+        "Porque es ilegal",
+        "Porque se pierden pruebas y puede quedar otra puerta abierta",
+        "Porque es lento",
+        "Sí conviene"
+      ],
+      "h": "59aeb0929885e813754021c2853daec0c781f9404a6ab69b184cc5c6dea21ab0"
+    },
+    {
+      "question": "¿Para qué se calcula el hash de la evidencia al principio?",
+      "options": [
+        "Para comprimirla",
+        "Para probar después que no se alteró",
+        "Para cifrarla",
+        "Para borrarla"
+      ],
+      "h": "7006f6cf0730d21e66fafbfbd306cd0d6d1a85cc349b0cd092933b774aaf22ab"
+    },
+    {
+      "question": "Un IOC puede ser…",
+      "options": [
+        "una IP, un dominio o el hash de un archivo malicioso",
+        "una contraseña fuerte",
+        "un cortafuegos",
+        "una política de respaldos"
+      ],
+      "h": "2f2d651c80403232a1c8199bafa52a69ba50c2dcacc5a4c6e39f6844285c59cc"
+    },
+    {
+      "question": "La reunión de lecciones aprendidas debe…",
+      "options": [
+        "buscar al culpable",
+        "entender qué falló y qué cambiar, sin culpables",
+        "saltarse si todo salió bien",
+        "hacerse antes de contener"
+      ],
+      "h": "f2b3996b6be2b5ce1a852ae6ade15fa2e0863f63950b4ea4f71babcf3fc676a8"
+    },
+    {
+      "question": "Un texto termina en == y solo tiene letras, dígitos, + y /. Probablemente es…",
+      "options": [
+        "SHA-256",
+        "Base64",
+        "César",
+        "hex"
+      ],
+      "h": "fba76f9362d647122331a63d8624139394122088830a457ed2cdf47765cbb9b7"
+    },
+    {
+      "question": "¿Qué hace falta para ordenar eventos de servidores en distintas zonas horarias?",
+      "options": [
+        "Nada",
+        "Pasarlos a un formato común, como UTC",
+        "Ordenarlos por fuente",
+        "Borrar los repetidos"
+      ],
+      "h": "62e07dbea788b47c581d4d8bdcca2ae6a67b19c48979a5f6b10ca2ec453d1b43"
+    },
+    {
+      "question": "¿Qué separa a un hacker ético de un delincuente?",
+      "options": [
+        "Las herramientas",
+        "El permiso y la intención de reportar",
+        "La velocidad",
+        "El lenguaje de programación"
+      ],
+      "h": "97f2fbf4b0c9c06e451b13bcdfef329a2b64d7c04ba45ada2bd1d9adca5358f0"
+    }
+  ]
+}

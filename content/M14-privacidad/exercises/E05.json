@@ -1,0 +1,23 @@
+{
+  "id": "M14-E05",
+  "title": "Antes de publicar",
+  "statement": "Las fotos del club se iban a publicar en la página del colegio. Revísalas antes: una de ellas lleva datos escondidos que no deberían salir.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana/fotos",
+    "files": {
+      "/home/ana/fotos/LEEME.txt": "Estas fotos se iban a publicar en la página del club. Antes, revisa qué datos llevan escondidos.\n",
+      "/home/ana/fotos/torneo.jpg": "ÿØÿ EXIF\nModelo: Teléfono X\nFecha: 2026:11:02 15:20:11\nGPS: (borrado)\n[datos de imagen]\n",
+      "/home/ana/fotos/equipo.jpg": "ÿØÿ EXIF\nModelo: Cámara Y\nFecha: 2026:11:03 09:12:45\nGPS: 14 38 3.6 N, 90 30 46.8 W\nComentario: CTF{metadatos_hablan}\n[datos de imagen]\n",
+      "/home/ana/fotos/trofeo.jpg": "ÿØÿ\n[datos de imagen]\n"
+    }
+  },
+  "hints": [
+    "Los metadatos EXIF van al principio del archivo: `head foto.jpg` o `cat`.",
+    "Busca en todas a la vez con `grep GPS` y `grep Comentario` en cada archivo."
+  ],
+  "flag": "47fab940c2cfb2e504915bb98b31430ced765fe3a1faec768cbf2dae283eb3b6",
+  "tests": [],
+  "predict": []
+}

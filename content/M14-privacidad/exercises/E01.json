@@ -1,0 +1,35 @@
+{
+  "id": "M14-E01",
+  "title": "¿Dónde se tomó la foto?",
+  "statement": "Lee `n` y luego `n` líneas de EXIF `Campo: valor`. Busca el campo `GPS`, con el formato `G M S N, G M S W` (grados, minutos, segundos y referencia para latitud y longitud). Imprime la latitud y la longitud en decimal con 5 decimales, separadas por un espacio (sur y oeste negativos). Si no hay GPS, imprime `sin ubicacion`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué signo tiene una longitud al **oeste** de Greenwich?",
+      "options": [
+        "Positivo",
+        "Negativo"
+      ],
+      "answer": 1,
+      "why": "Por convención, **sur** y **oeste** se escriben negativos. Guatemala está en longitud ≈ −90."
+    }
+  ],
+  "hints": [
+    "Guarda los campos en un diccionario partiendo cada línea con `split(\": \", 1)`.",
+    "Parte el GPS por `\", \"` y cada mitad por espacios: `g, m, s, ref`. Decimal = `g + m/60 + s/3600`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nModelo: Teléfono X\nGPS: 14 38 3.6 N, 90 30 46.8 W\nFecha: 2026:12:19 07:41:03\n",
+      "stdout": "14.63433 -90.51300\n"
+    },
+    {
+      "stdin": "1\nModelo: Z\n",
+      "stdout": "sin ubicacion\n"
+    },
+    {
+      "stdin": "1\nGPS: 33 52 4.8 S, 151 12 36 E\n",
+      "stdout": "-33.86800 151.21000\n"
+    }
+  ]
+}

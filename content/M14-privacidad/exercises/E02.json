@@ -1,0 +1,31 @@
+{
+  "id": "M14-E02",
+  "title": "Enmascarar datos",
+  "statement": "Lee `n` registros `nombre correo telefono` (el nombre es una sola palabra; el teléfono, dígitos con un guion). Imprime cada registro enmascarado: el nombre se reemplaza por `alumno_N` (N = posición desde 1), el correo deja solo la primera letra del usuario y el dominio (`a***@colegio.edu`) y el teléfono solo los últimos 4 dígitos (`****-5678`).",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Seudonimizar con `sha256(correo)` protege bien la identidad?",
+      "options": [
+        "Sí, los hashes no se revierten",
+        "No: se pueden probar correos conocidos y comparar hashes"
+      ],
+      "answer": 1,
+      "why": "Es un **ataque de diccionario** (M06): la lista de correos del colegio es pequeña."
+    }
+  ],
+  "hints": [
+    "`usuario, dominio = correo.split(\"@\")`.",
+    "Para el teléfono: `\"****-\" + telefono[-4:]`."
+  ],
+  "tests": [
+    {
+      "stdin": "2\nana ana.lopez@colegio.edu 5512-5678\nluis luis@correo.com 4400-1234\n",
+      "stdout": "alumno_1 a***@colegio.edu ****-5678\nalumno_2 l***@correo.com ****-1234\n"
+    },
+    {
+      "stdin": "1\nx xy@z.org 1-0000\n",
+      "stdout": "alumno_1 x***@z.org ****-0000\n"
+    }
+  ]
+}

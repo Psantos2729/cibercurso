@@ -1,0 +1,28 @@
+{
+  "id": "M15-E01",
+  "title": "Ordenar la respuesta",
+  "statement": "Lee 6 acciones de una respuesta a incidente, desordenadas, cada una con su fase: `preparacion`, `deteccion`, `contencion`, `erradicacion`, `recuperacion` o `lecciones`, seguida de un espacio y la descripción. Imprime las descripciones en el orden correcto de las fases, una por línea, con el número de paso: `1. descripcion`.",
+  "starter": "acciones = [input() for _ in range(6)]\n",
+  "predict": [
+    {
+      "question": "¿Qué va primero después de detectar un equipo con malware?",
+      "options": [
+        "Borrar el malware",
+        "Contenerlo: aislarlo de la red",
+        "Restaurar el respaldo"
+      ],
+      "answer": 1,
+      "why": "Primero se **contiene** para frenar el daño y preservar evidencia; erradicar viene después."
+    }
+  ],
+  "hints": [
+    "Una lista con las fases en orden: `orden = [\"preparacion\", \"deteccion\", ...]`.",
+    "Ordena con `sorted(acciones, key=lambda a: orden.index(a.split()[0]))` y quita la primera palabra al imprimir."
+  ],
+  "tests": [
+    {
+      "stdin": "recuperacion restaurar respaldo limpio\ncontencion aislar el equipo\nlecciones reunión sin culpables\npreparacion probar respaldos\nerradicacion borrar el malware y parchar\ndeteccion revisar la alerta\n",
+      "stdout": "1. probar respaldos\n2. revisar la alerta\n3. aislar el equipo\n4. borrar el malware y parchar\n5. restaurar respaldo limpio\n6. reunión sin culpables\n"
+    }
+  ]
+}

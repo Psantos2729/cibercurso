@@ -1,0 +1,14 @@
+{
+  "id": "M15-E05",
+  "title": "CTF final",
+  "statement": "Última misión. El editor trae un `registro` de logins y un `paquete` capturado. Tu informe de inteligencia dice:\n\n1. El atacante es la IP con **más fallos** en el registro… y que además terminó entrando (`ok`).\n2. Cifró el paquete con **XOR**, usando como clave el **último número** de su IP.\n3. Lo que sale del XOR está en **Base64**.\n\nEl paquete está en hexadecimal. Quita todas las capas y pega la bandera.",
+  "starter": "registro = [\n    \"08:00 ok 10.0.0.4\",\n    \"08:01 fallo 203.0.113.57\",\n    \"08:01 fallo 203.0.113.57\",\n    \"08:02 fallo 198.51.100.23\",\n    \"08:02 fallo 203.0.113.57\",\n    \"08:03 fallo 203.0.113.57\",\n    \"08:03 ok 10.0.0.8\",\n    \"08:04 fallo 198.51.100.23\",\n    \"08:04 ok 203.0.113.57\",\n    \"08:05 fallo 10.0.0.4\",\n]\npaquete = \"68086b7e5c0b774f5b617b4a63616b515a0a6b55610b4151610a73085d7e7f00\"\n",
+  "hints": [
+    "Cuenta los fallos por IP con un diccionario (M09) y revisa cuáles tienen un `ok` después.",
+    "La clave es `int(ip.split(\".\")[-1])`. Luego `bytes(b ^ clave for b in bytes.fromhex(paquete))`.",
+    "Lo que sale es texto Base64: `base64.b64decode(...)`."
+  ],
+  "flag": "adbc1b7e07f9d781977eb8c30a34f4283f8a46f3a5498bec80993d5778c6b793",
+  "tests": [],
+  "predict": []
+}
