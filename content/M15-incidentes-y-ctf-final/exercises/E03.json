@@ -1,0 +1,32 @@
+{
+  "id": "M15-E03",
+  "title": "Cazar IOC",
+  "statement": "Lee `k` indicadores de compromiso (IPs, dominios o hashes), luego `n` líneas de registros. Imprime cada línea que contenga algún IOC con el formato `N: ioc1, ioc2` (N = número de línea desde 1, los IOC en el orden en que se leyeron). Al final imprime `lineas X` con cuántas tuvieron al menos uno.",
+  "starter": "k = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Por qué los IOC \"envejecen\"?",
+      "options": [
+        "Porque se borran solos",
+        "Porque los atacantes cambian de IP y dominio con facilidad",
+        "Porque los hashes caducan"
+      ],
+      "answer": 1,
+      "why": "Una IP o dominio cambia en minutos; por eso también se buscan **comportamientos**."
+    }
+  ],
+  "hints": [
+    "Guarda los IOC en una lista para conservar su orden.",
+    "Para cada línea: `[i for i in iocs if i in linea]`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\n203.0.113.9\nmalo.example\ne99a18c4\n4\nGET / desde 10.0.0.4\nDNS consulta malo.example desde 203.0.113.9\narchivo e99a18c4 ejecutado\ntodo normal\n",
+      "stdout": "2: 203.0.113.9, malo.example\n3: e99a18c4\nlineas 2\n"
+    },
+    {
+      "stdin": "1\nx.y\n1\nnada\n",
+      "stdout": "lineas 0\n"
+    }
+  ]
+}

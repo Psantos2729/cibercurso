@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Limpiar EXIF",
+      "statement": "Lee `n` líneas EXIF `Campo: valor`. Imprime solo los campos que son seguros de publicar, en el orden original: se **eliminan** `GPS`, `Autor`, `Serie` y `Comentario`. Al final imprime `eliminados X`.",
+      "cases": [
+        {
+          "stdin": "5\nModelo: X\nGPS: 1 2 3 N, 4 5 6 W\nFecha: 2026:01:01 10:00:00\nAutor: Ana\nAncho: 4000\n",
+          "n": 9,
+          "h": "9ba93a7f2bf7cb2bfe3352d81d0bb84b34eae3efcabb996b33b2a627497631d6"
+        },
+        {
+          "stdin": "1\nComentario: hola\n",
+          "n": 2,
+          "h": "4942bb73ec961288d134cf6c1456acf47e816f6a27b07d3365e80667ce594163"
+        },
+        {
+          "stdin": "1\nModelo: Z\n",
+          "n": 4,
+          "h": "1dea5671182290189b6ce458affcb1a44dc890d5e36674ba2ba549873f5695cc"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Huella en bits",
+      "statement": "Lee `n` líneas `caracteristica personas_que_la_comparten total`. Imprime los bits que aporta cada una (`log2(total/comparten)`) con 2 decimales, como `caracteristica bits`, y al final `total X bits` (suma con 2 decimales) y `UNICO` si la suma es 33 o más, o `comun` si no.",
+      "cases": [
+        {
+          "stdin": "3\nidioma 1 50\nzona 1 20\npantalla 1 10\n",
+          "n": 10,
+          "h": "461a9f0994ae9b94f109e0206a24647064e10795ea13c82c8087cb28f7bc850d"
+        },
+        {
+          "stdin": "2\nfuentes 1 100000\ngpu 1 200000\n",
+          "n": 8,
+          "h": "419efe8e20dc424c51138fe4567751ddd20e53c1957985187aab413c44d7adc7"
+        },
+        {
+          "stdin": "1\nnavegador 1 2\n",
+          "n": 6,
+          "h": "edcbe45db35dc9479931acf081c0aaafa17fb5795b14d8899b98931c9c9a8723"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Seudónimos con clave",
+      "statement": "Lee una clave secreta y `n` correos. Imprime para cada correo un seudónimo: los primeros 10 dígitos hex de `HMAC-SHA256(clave, correo)` (usa los módulos `hmac` y `hashlib`), en el formato `correo -> seudonimo`. Un mismo correo debe dar siempre el mismo seudónimo.",
+      "cases": [
+        {
+          "stdin": "clave-del-colegio\n3\nana@c.edu\nluis@c.edu\nana@c.edu\n",
+          "n": 9,
+          "h": "9a9015f7e409e90c69096fad86f7765aac0a66300d758fafc6d82eb32c087a26"
+        },
+        {
+          "stdin": "x\n1\ny\n",
+          "n": 3,
+          "h": "83f253f11e55e0f247983892b4e83ee8044d345137491ab9da14c90c6603c962"
+        },
+        {
+          "stdin": "otra\n1\nana@c.edu\n",
+          "n": 3,
+          "h": "1576b45bf46cdb351362d49294fd7a110e32a1e37574298799c075f3b4a3a704"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Qué metadato de una foto puede revelar dónde vives?",
+      "options": [
+        "El ancho",
+        "El GPS",
+        "El formato",
+        "El nombre del archivo"
+      ],
+      "h": "4caa9a45e70882942964228bb33833674a8c0dabdadefbb50986786336932668"
+    },
+    {
+      "question": "Un mismo rastreador presente en miles de sitios puede…",
+      "options": [
+        "cifrar tu disco",
+        "armar un perfil de tu recorrido por todos ellos",
+        "cambiar tu contraseña",
+        "nada"
+      ],
+      "h": "16382d41b3184870951781043ed238a5efff66bc4a8fd12181c93820c60fe8a2"
+    },
+    {
+      "question": "¿Qué hace una VPN respecto a tu privacidad?",
+      "options": [
+        "Te vuelve anónimo por completo",
+        "Oculta tu IP al sitio, pero el proveedor de la VPN ve tu tráfico",
+        "Borra tus cookies",
+        "Bloquea el phishing"
+      ],
+      "h": "835211b7abf212bae2c05084513d3832193325a06ba98cc8e57eb8822ffb0704"
+    },
+    {
+      "question": "¿Por qué quitar los nombres no basta para anonimizar?",
+      "options": [
+        "Porque se pueden combinar otros datos para reidentificar",
+        "Porque los nombres son largos",
+        "Sí basta",
+        "Porque la ley lo prohíbe"
+      ],
+      "h": "a0351ae1b1c27e1146cf71a3e9a56b5c9f1ddd3e71fe95075bf3e782c24d10be"
+    },
+    {
+      "question": "Una tabla 5-anónima significa que…",
+      "options": [
+        "tiene 5 filas",
+        "cada combinación de cuasi-identificadores se repite al menos 5 veces",
+        "tiene 5 columnas",
+        "la ven 5 personas"
+      ],
+      "h": "7c83ba78016dbaee85830703ec368fb9b85bbf561de8274fa32e978c7ed083f7"
+    },
+    {
+      "question": "La minimización de datos consiste en…",
+      "options": [
+        "comprimir la base de datos",
+        "recoger y guardar solo lo necesario",
+        "borrar todo cada día",
+        "cifrar los datos"
+      ],
+      "h": "81f494be3de8b8575d7691680bacc167556d0abceb40db02a8cc47bf4cac84a4"
+    },
+    {
+      "question": "Aunque un chat vaya cifrado, ¿qué metadato sigue visible para el servicio?",
+      "options": [
+        "El texto de los mensajes",
+        "Quién habla con quién y cuándo",
+        "Las fotos",
+        "Nada"
+      ],
+      "h": "66b57204b5df9428fbaa298b75d3c55168bae10db6c35b5c489291b8bebc101b"
+    },
+    {
+      "question": "¿Cuándo es ético hacer OSINT sobre una persona?",
+      "options": [
+        "Siempre que sea público",
+        "Sobre ti mismo o con autorización",
+        "Si es un compañero",
+        "Nunca"
+      ],
+      "h": "f43b9f3e42352d1d71dc49ae77156ef29cbc75f584a25841246533c69a44f5a7"
+    }
+  ]
+}

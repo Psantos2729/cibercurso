@@ -1,0 +1,35 @@
+{
+  "id": "M15",
+  "slug": "incidentes-y-ctf-final",
+  "position": 15,
+  "title": "Respuesta a incidentes y CTF final",
+  "summary": "Las fases de la respuesta a un incidente, armar una línea de tiempo, indicadores de compromiso y un CTF final que junta todo el curso.",
+  "prerequisites": [
+    "M14"
+  ],
+  "concepts": [
+    "fases de la respuesta a incidentes",
+    "triage y severidad",
+    "línea de tiempo",
+    "indicadores de compromiso (IOC)",
+    "lecciones aprendidas",
+    "metodología CTF"
+  ],
+  "sources": [
+    "NIST SP 800-61 Rev. 2, Guía de manejo de incidentes de seguridad (dominio público)",
+    "CyBOK v1.1, área Operaciones de seguridad y gestión de incidentes, y Forense (OGL v3, © Crown Copyright, NCSC 2021)",
+    "CS50 Introduction to Cybersecurity, Harvard (CC BY-NC-SA 4.0): redacción propia",
+    "picoCTF / picoGym, OverTheWire y pwn.college (solo enlazados: dónde seguir practicando)"
+  ],
+  "boss": {
+    "title": "Mímico del CTF",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

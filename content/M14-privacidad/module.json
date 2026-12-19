@@ -1,0 +1,34 @@
+{
+  "id": "M14",
+  "slug": "privacidad",
+  "position": 14,
+  "title": "Privacidad",
+  "summary": "Lo que revelan los metadatos, cómo te rastrean en la web, anonimizar datos de verdad y reducir lo que compartes.",
+  "prerequisites": [
+    "M13"
+  ],
+  "concepts": [
+    "metadatos (EXIF)",
+    "rastreo: cookies de terceros y huella digital",
+    "datos personales y minimización",
+    "enmascarar y seudonimizar",
+    "k-anonimato",
+    "OSINT con ética"
+  ],
+  "sources": [
+    "CS50 Introduction to Cybersecurity, Harvard, semana «Preserving Privacy» (CC BY-NC-SA 4.0): redacción propia",
+    "CyBOK v1.1, área Privacidad y derechos en línea (OGL v3, © Crown Copyright, NCSC 2021)",
+    "Princeton COS432, temas de privacidad y rastreo web (solo referencia)"
+  ],
+  "boss": {
+    "title": "Pluma de los Metadatos",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

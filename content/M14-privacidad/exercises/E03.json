@@ -1,0 +1,32 @@
+{
+  "id": "M14-E03",
+  "title": "¿Qué tan anónima es la tabla?",
+  "statement": "Lee `n` filas `grado genero edad nota`. Los cuasi-identificadores son `grado`, `genero` y `edad`. Imprime el valor de `k` de la tabla. Luego **generaliza** la edad a rangos de 5 (`15` → `15-19`, `12` → `10-14`) y vuelve a imprimir `k`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "Si una combinación de grado, género y edad aparece una sola vez, ¿cuánto vale k?",
+      "options": [
+        "0",
+        "1",
+        "el número de filas"
+      ],
+      "answer": 1,
+      "why": "k es el tamaño del grupo **más pequeño**: esa persona está sola y se le puede identificar."
+    }
+  ],
+  "hints": [
+    "Cuenta las tuplas `(grado, genero, edad)` en un diccionario; k es el mínimo de los conteos.",
+    "El inicio del rango es `edad // 5 * 5`; el rango, `f\"{a}-{a + 4}\"`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\n5to F 16 92\n5to F 17 71\n5to M 16 88\n5to M 18 80\n",
+      "stdout": "1\n2\n"
+    },
+    {
+      "stdin": "3\n4to F 12 70\n4to F 12 75\n4to F 14 90\n",
+      "stdout": "1\n3\n"
+    }
+  ]
+}

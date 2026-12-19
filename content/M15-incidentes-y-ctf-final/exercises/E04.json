@@ -1,0 +1,31 @@
+{
+  "id": "M15-E04",
+  "title": "Triage de alertas",
+  "statement": "Lee `n` alertas `impacto activo nombre…` (impacto de 1 a 5, activo `si` o `no`, nombre con espacios). La severidad es `impacto × 2 + 3` si está activa, o `impacto × 2` si no. Imprime las alertas de mayor a menor severidad (en empate, en el orden en que llegaron) como `severidad nombre`, y al final `atender ya: nombre` para la primera de la lista.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué es más urgente?",
+      "options": [
+        "Impacto 4, ya contenido",
+        "Impacto 3, todavía activo"
+      ],
+      "answer": 1,
+      "why": "4 × 2 = 8 contra 3 × 2 + 3 = **9**: lo que sigue activo causa daño mientras esperas."
+    }
+  ],
+  "hints": [
+    "`imp, act, nombre = input().split(\" \", 2)`.",
+    "Ordena con `key=lambda a: -a[0]` (sorted es estable)."
+  ],
+  "tests": [
+    {
+      "stdin": "3\n2 no phishing reportado\n5 si ransomware cifrando\n1 si escaneo de puertos\n",
+      "stdout": "13 ransomware cifrando\n5 escaneo de puertos\n4 phishing reportado\natender ya: ransomware cifrando\n"
+    },
+    {
+      "stdin": "2\n4 no cuenta robada contenida\n3 si malware en laboratorio\n",
+      "stdout": "9 malware en laboratorio\n8 cuenta robada contenida\natender ya: malware en laboratorio\n"
+    }
+  ]
+}

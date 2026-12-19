@@ -1,0 +1,31 @@
+{
+  "id": "M14-E04",
+  "title": "Contar rastreadores",
+  "statement": "Lee el dominio de la página que visitas y luego `n` peticiones que hizo el navegador (`dominio/ruta`). Un dominio es **del mismo sitio** si es igual al de la página o termina en `.` + el de la página. Imprime los dominios de **terceros** distintos en orden alfabético, uno por línea, y al final `terceros X`.",
+  "starter": "pagina = input()\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿`cdn.noticias.com` es un tercero cuando visitas `noticias.com`?",
+      "options": [
+        "Sí",
+        "No: es un subdominio del mismo sitio"
+      ],
+      "answer": 1,
+      "why": "Termina en `.noticias.com`: es el **mismo sitio**."
+    }
+  ],
+  "hints": [
+    "El dominio de cada petición es `p.split(\"/\")[0]`.",
+    "Es del mismo sitio si `d == pagina or d.endswith(\".\" + pagina)`. Usa un conjunto para los terceros."
+  ],
+  "tests": [
+    {
+      "stdin": "noticias.com\n5\nnoticias.com/inicio\ncdn.noticias.com/a.css\nanuncios-x.net/pixel.gif\nestadisticas-y.com/t.js\nanuncios-x.net/otro.gif\n",
+      "stdout": "anuncios-x.net\nestadisticas-y.com\nterceros 2\n"
+    },
+    {
+      "stdin": "a.com\n2\nmalaa.com/x\nb.a.com/y\n",
+      "stdout": "malaa.com\nterceros 1\n"
+    }
+  ]
+}
