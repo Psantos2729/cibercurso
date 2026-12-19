@@ -3,8 +3,8 @@ export type StepState = 'done' | 'now' | 'todo' | 'self' | 'locked';
 export type RowState = 'done' | 'next' | 'todo';
 
 /**
- * Pasos: lección, práctica, tareas reales, labs C5, examen.
- * Tareas y labs no se registran en la app: quedan "por tu cuenta" hasta dominar el módulo.
+ * Pasos: lección, práctica, retos, laboratorio externo, examen.
+ * Retos y laboratorios externos no se registran en el camino: quedan "por tu cuenta" hasta dominar el módulo.
  */
 export function pathStates(open: boolean, mastered: boolean, lessonsDone: boolean, practiceDone: boolean): StepState[] {
   if (!open) return Array(5).fill('locked');

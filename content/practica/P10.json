@@ -1,0 +1,23 @@
+{
+  "id": "P10",
+  "title": "La IP más insistente",
+  "statement": "Lee `n` líneas de auth.log. Imprime la IP con más `Failed password` y su cantidad; en empate, la que apareció primero. Si no hay fallos, `ninguna`.",
+  "starter": "import re\nn = int(input())\n",
+  "predict": [],
+  "hints": [
+    "Regex: `Failed password for \\S+ from (\\S+)`."
+  ],
+  "level": "medio",
+  "topic": "registros",
+  "tests": [
+    {
+      "stdin": "4\nFailed password for root from 1.1.1.1 port 1\nFailed password for x from 2.2.2.2 port 2\nAccepted password for a from 3.3.3.3 port 3\nFailed password for y from 2.2.2.2 port 4\n",
+      "stdout": "2.2.2.2 2\n"
+    },
+    {
+      "stdin": "1\ncron ok\n",
+      "stdout": "ninguna\n"
+    }
+  ],
+  "zone": 3
+}

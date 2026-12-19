@@ -1,0 +1,16 @@
+{
+  "id": "P15",
+  "title": "UNION a la tabla secreta",
+  "statement": "El buscador del editor es vulnerable. Además de `productos`, la base tiene otra tabla con secretos. Usa una inyección con `UNION SELECT` en `buscar(...)` para leerla. (Pista: `sqlite_master` lista las tablas.)",
+  "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE productos (nombre TEXT)\")\ndb.executemany(\"INSERT INTO productos VALUES (?)\", [(\"cuaderno\",), (\"lapiz\",)])\ndb.execute(\"CREATE TABLE z_\" + \"9f2\" + \" (dato TEXT)\")\ndb.execute(\"INSERT INTO z_9f2 VALUES (?)\", (bytes.fromhex(\"4354467b756e696f6e5f6c6f5f756e655f746f646f7d\").decode(),))\n\ndef buscar(texto):\n    return db.execute(\"SELECT nombre FROM productos WHERE nombre LIKE '%\" + texto + \"%'\").fetchall()\n\nprint(buscar(\"cua\"))\n",
+  "predict": [],
+  "hints": [
+    "Primero: `buscar(\"x' UNION SELECT name FROM sqlite_master --\")`.",
+    "Luego lee la columna de esa tabla con otro `UNION SELECT`."
+  ],
+  "level": "dificil",
+  "topic": "inyección SQL",
+  "tests": [],
+  "zone": 4,
+  "flag": "0c166be3ec527154c8d915e29a76a568056151542cccefabcabc298d20c59d46"
+}

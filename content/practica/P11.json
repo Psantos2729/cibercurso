@@ -1,0 +1,23 @@
+{
+  "id": "P11",
+  "title": "Reglas que sobran",
+  "statement": "Lee `r` reglas `accion puerto` de un cortafuegos. Una regla es **inútil** si antes hay otra con el mismo puerto (la primera ya decide). Imprime las reglas inútiles como `N accion puerto` (N desde 1), o `todas sirven`.",
+  "starter": "r = int(input())\n",
+  "predict": [],
+  "hints": [
+    "Guarda en un conjunto los puertos ya vistos."
+  ],
+  "level": "dificil",
+  "topic": "cortafuegos",
+  "tests": [
+    {
+      "stdin": "4\npermitir 443\nbloquear 22\npermitir 22\nbloquear 443\n",
+      "stdout": "3 permitir 22\n4 bloquear 443\n"
+    },
+    {
+      "stdin": "2\npermitir 1\npermitir 2\n",
+      "stdout": "todas sirven\n"
+    }
+  ],
+  "zone": 3
+}

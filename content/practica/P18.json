@@ -1,0 +1,15 @@
+{
+  "id": "P18",
+  "title": "Coordenadas",
+  "statement": "Una foto lleva `GPS: 14 33 25.2 N, 90 44 2.4 W`. Pásalo a decimal con 4 decimales. La bandera es `CTF{latitud,longitud}`, por ejemplo `CTF{1.2345,-6.7890}`.",
+  "starter": "",
+  "predict": [],
+  "hints": [
+    "Decimal = grados + minutos/60 + segundos/3600; oeste es negativo."
+  ],
+  "level": "medio",
+  "topic": "metadatos",
+  "tests": [],
+  "zone": 5,
+  "flag": "72122426669bcc75534030de4ca92ee5d6eebe51598600ca4c077c5bd3bb19e4"
+}

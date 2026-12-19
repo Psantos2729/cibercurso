@@ -1,0 +1,16 @@
+{
+  "id": "P08",
+  "title": "XOR con clave repetida",
+  "statement": "Un mensaje se cifró con XOR usando una clave de **4 bytes** que se repite. Sabes que empieza con `CTF{`.\n\n```\n28673f5a0752264207520f4434401c7e195609481f56265834401c7e055c0d4016\n```",
+  "starter": "c = bytes.fromhex(\"28673f5a0752264207520f4434401c7e195609481f56265834401c7e055c0d4016\")\n",
+  "predict": [],
+  "hints": [
+    "Si conoces 4 bytes del texto claro, `cifrado ^ claro` te da los 4 bytes de la clave.",
+    "Luego aplica la clave repetida: `bytes(c ^ clave[i % 4] for i, c in enumerate(datos))`."
+  ],
+  "level": "muy-dificil",
+  "topic": "XOR",
+  "tests": [],
+  "zone": 2,
+  "flag": "a1fa36aa4092e63bd94ac79798182e1af336b448a7c9b56e6a3efb7fb30c9a43"
+}

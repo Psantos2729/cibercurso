@@ -1,0 +1,15 @@
+{
+  "id": "P05",
+  "title": "César sin pista",
+  "statement": "Mensaje cifrado con César, clave desconocida:\n\n```\ncr sreuvir uv yfp vj tkw{mvzekztzetf_tcrmvj} p erur drj\n```\n\nPega la bandera con `CTF` en mayúsculas.",
+  "starter": "m = \"cr sreuvir uv yfp vj tkw{mvzekztzetf_tcrmvj} p erur drj\"\n",
+  "predict": [],
+  "hints": [
+    "Solo hay 25 claves: pruébalas todas."
+  ],
+  "level": "medio",
+  "topic": "César",
+  "tests": [],
+  "zone": 2,
+  "flag": "3b2967f0e8e6f5f84229ee2d1c6d3605eaa111fccc012e28d1f4a47901dec4ff"
+}

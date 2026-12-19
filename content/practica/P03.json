@@ -1,0 +1,24 @@
+{
+  "id": "P03",
+  "title": "Resumen de subredes",
+  "statement": "Lee `n` direcciones IPv4 y agrúpalas por su red `/24` (los tres primeros números). Imprime cada red como `a.b.c.0/24 cantidad`, de la que tiene más direcciones a la que menos; en empate, en orden numérico de la red.",
+  "starter": "n = int(input())\n",
+  "predict": [],
+  "hints": [
+    "Agrupa con un diccionario cuya clave sea la tupla de los tres primeros números como enteros.",
+    "Ordena con `key=lambda p: (-cantidad, red)`."
+  ],
+  "level": "dificil",
+  "topic": "redes",
+  "tests": [
+    {
+      "stdin": "5\n10.0.0.1\n10.0.0.9\n192.168.1.4\n10.0.1.1\n192.168.1.7\n",
+      "stdout": "10.0.0.0/24 2\n192.168.1.0/24 2\n10.0.1.0/24 1\n"
+    },
+    {
+      "stdin": "3\n10.0.10.1\n10.0.9.1\n10.0.10.2\n",
+      "stdout": "10.0.10.0/24 2\n10.0.9.0/24 1\n"
+    }
+  ],
+  "zone": 1
+}

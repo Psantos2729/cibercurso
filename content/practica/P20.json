@@ -1,0 +1,15 @@
+{
+  "id": "P20",
+  "title": "Mensaje en las mayúsculas",
+  "statement": "En este texto aparentemente normal hay un mensaje escondido: cada letra **mayúscula** es un bit 1 y cada minúscula un bit 0 (ignora lo que no sea letra). Agrupa los bits de 8 en 8 y conviértelos en caracteres.\n\n```\neL sileNCiO dE lAs leTras TAmbIEN HaBLa PAra qUieN Lo SabE lEER cOn toDA CalMA y AtENCIOn SIemPrE qUE qUIEra ApRENDEr ALgO NuEvO Cada dIa SIN PriSa Y SIn MiEdO A EquIVoCARSE eL\n```",
+  "starter": "",
+  "predict": [],
+  "hints": [
+    "Recorre solo las letras (`c.isalpha()`).",
+    "Junta los bits en una cadena y convierte cada 8 con `int(b, 2)`."
+  ],
+  "level": "muy-dificil",
+  "topic": "esteganografía",
+  "tests": [],
+  "flag": "3082dc3ec74e0408eb56c5d9695498f80e777b5027da102b198e75f0968a5f69"
+}

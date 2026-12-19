@@ -2,7 +2,7 @@
 
 El pseudocódigo de los laboratorios es **otro lenguaje, en inglés**, sin tantas reglas como Python: sirve para escribir la parte más importante del programa antes de programarla. Va en cada entrega (portada, análisis, **pseudocódigo**, diagrama de flujo, pruebas).
 
-Aquí cada ejemplo **se corre**: pylab lo traduce a Python por detrás y te dice en español qué falta. Abre "ver en Python" para comparar los dos lenguajes línea por línea.
+Aquí cada ejemplo **se corre**: el curso lo traduce a Python por detrás y te dice en español qué falta. Abre "ver en Python" para comparar los dos lenguajes línea por línea.
 
 ## Las reglas en una tabla
 
@@ -28,7 +28,7 @@ Aquí cada ejemplo **se corre**: pylab lo traduce a Python por detrás y te dice
 
 ## La sangría es obligatoria
 
-El pseudocódigo **siempre va bien indentado**: cada nivel es **un Tab** (o 4 espacios) y pylab lo revisa.
+El pseudocódigo **siempre va bien indentado**: cada nivel es **un Tab** (o 4 espacios) y el curso lo revisa.
 
 - `Begin`, `Function` y su `End` van pegados al margen.
 - Todo lo que está dentro de un bloque va **un nivel más adentro** que el bloque.
@@ -46,9 +46,9 @@ Begin
 End
 ```
 
-Si una línea está corrida, pylab te dice cuántas sangrías lleva y dentro de qué bloque está.
+Si una línea está corrida, el curso te dice cuántas sangrías lleva y dentro de qué bloque está.
 
-## Lo que pylab acepta porque así se escribe en los labs
+## Lo que el curso acepta por costumbre
 
 
 - **Mayúsculas no importan**: `End While` = `end while`, y `Largo` es la misma variable que `largo`.
@@ -184,7 +184,7 @@ Begin
 End
 ```
 
-## Errores comunes (pylab te los marca)
+## Errores comunes (el curso te los marca)
 
 - Escribir Python: `print(`, `input(`, `def`, `elif`, `range(` o dos puntos al final de la línea.
 - Asignar con `=` (`x = 5`, o `for i = 0 to n-1`) o comparar con `==`: siempre se asigna con `←`, también en el `for`.

@@ -1,0 +1,23 @@
+{
+  "id": "P19",
+  "title": "Evidencia alterada",
+  "statement": "Lee `n` archivos `nombre sha256_guardado contenido…`. Imprime los alterados (el SHA-256 del contenido no coincide) en orden alfabético, o `todo intacto`.",
+  "starter": "import hashlib\nn = int(input())\n",
+  "predict": [],
+  "hints": [
+    "`nombre, h, contenido = input().split(\" \", 2)`."
+  ],
+  "level": "dificil",
+  "topic": "incidentes",
+  "tests": [
+    {
+      "stdin": "3\nb.log b221d9dbb083a7f33428d7c2a3c3198ae925614d70210e28716ccaa7cd4ddb79 hola\na.log 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 y\nc.log 594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06 z \n",
+      "stdout": "a.log\nc.log\n"
+    },
+    {
+      "stdin": "1\nx c8687a08aa5d6ed2044328fa6a697ab8e96dc34291e8c2034ae8c38e6fcc6d65 a b\n",
+      "stdout": "todo intacto\n"
+    }
+  ],
+  "zone": 5
+}

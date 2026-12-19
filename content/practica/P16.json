@@ -1,0 +1,23 @@
+{
+  "id": "P16",
+  "title": "Sanitizador con lista blanca",
+  "statement": "Lee una línea de HTML de un comentario. Deja pasar **solo** las etiquetas `<b>`, `</b>`, `<i>` e `</i>` exactamente así (sin atributos); escapa con `html.escape` todo lo demás. Imprime el resultado.",
+  "starter": "import html, re\nt = input()\n",
+  "predict": [],
+  "hints": [
+    "Parte el texto con `re.split(r\"(</?[bi]>)\", t)`: los trozos que coinciden se dejan, los demás se escapan."
+  ],
+  "level": "dificil",
+  "topic": "XSS",
+  "tests": [
+    {
+      "stdin": "<b>hola</b> <script>x()</script>\n",
+      "stdout": "<b>hola</b> &lt;script&gt;x()&lt;/script&gt;\n"
+    },
+    {
+      "stdin": "<i onclick=\"x\">a</i> & <b>\n",
+      "stdout": "&lt;i onclick=&quot;x&quot;&gt;a</i> &amp; <b>\n"
+    }
+  ],
+  "zone": 4
+}

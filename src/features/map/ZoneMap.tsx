@@ -2,7 +2,7 @@ import { ISLANDS } from '@/features/game/islands';
 import type { ModuleView } from './masteryView';
 
 // Posición de cada zona en el mapa (centro del círculo), como la propuesta A.
-const NODES = [{ x: 125, y: 300 }, { x: 325, y: 170 }, { x: 525, y: 290 }, { x: 725, y: 150 }, { x: 895, y: 260 }];
+const NODES = [{ x: 100, y: 300 }, { x: 270, y: 170 }, { x: 440, y: 290 }, { x: 610, y: 150 }, { x: 780, y: 260 }];
 
 /** Mapa de 5 zonas conectadas como una red. La línea encendida llega hasta la zona en curso. */
 export function ZoneMap({ views, selectedId, currentId, onSelect }: {
@@ -13,7 +13,7 @@ export function ZoneMap({ views, selectedId, currentId, onSelect }: {
   return (
     <div className="panel zonemap" role="group" aria-label="Mapa de zonas">
       <div className="zonemap__world">
-        <svg className="zonemap__lines" width="980" height="440" aria-hidden="true">
+        <svg className="zonemap__lines" width="880" height="440" aria-hidden="true">
           <path d={path(5)} stroke="var(--line-strong)" strokeWidth="2" fill="none" strokeDasharray="6 6" />
           <path d={path(at + 1)} stroke="var(--accent)" strokeWidth="2" fill="none" />
         </svg>

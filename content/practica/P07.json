@@ -1,0 +1,16 @@
+{
+  "id": "P07",
+  "title": "Contraseña de diccionario",
+  "statement": "Encontraste este hash MD5 en una base filtrada:\n\n```\nf631e33a72fe2fa519940704fe8c86f8\n```\n\nEs una palabra de esta lista seguida de un año entre 2000 y 2030: `gato`, `dragon`, `futbol`, `colegio`. La bandera es `CTF{` + la contraseña + `}`.",
+  "starter": "import hashlib\nobjetivo = \"f631e33a72fe2fa519940704fe8c86f8\"\n",
+  "predict": [],
+  "hints": [
+    "Dos ciclos anidados: palabras y años.",
+    "`hashlib.md5(p.encode()).hexdigest()`."
+  ],
+  "level": "medio",
+  "topic": "hashes",
+  "tests": [],
+  "zone": 2,
+  "flag": "7211982a401107767a3bb8ecfbbb944fd16b70dab66fb229e8f4f123ff4673cb"
+}

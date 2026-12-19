@@ -40,12 +40,12 @@ export function PracticePage() {
 
   return (
     <main className="lesson practice">
-      <span className="accent small">práctica general · {passed.size ? `${PROBLEMS.filter((p) => passed.has(p.id)).length} de ` : ''}{PROBLEMS.length} problemas</span>
-      <h1 className="display">Zona de práctica</h1>
-      <p className="muted">Problemas sueltos de nivel medio a muy difícil, como los de los labs. Cada uno dice con qué zona del mapa se relaciona, o qué tema extra practica. Dan XP la primera vez que pasas todas sus pruebas.</p>
+      <span className="accent small">retos · {passed.size ? `${PROBLEMS.filter((p) => passed.has(p.id)).length} de ` : ''}{PROBLEMS.length} retos</span>
+      <h1 className="display">Retos</h1>
+      <p className="muted">Retos sueltos estilo CTF, de nivel medio a muy difícil: banderas que buscar y programas que escribir. Cada uno dice con qué zona del mapa se relaciona, o qué tema extra practica.</p>
       {!open && (
         <>
-          <p className="small">Se abre al vencer al {ISLANDS[0].boss.name}, el jefe del {ISLANDS[0].name} (examen de dominio de M3).</p>
+          <p className="small">Se abre al vencer al {ISLANDS[0].boss.name}, el jefe de la {ISLANDS[0].name} (examen de dominio de M3).</p>
           <LockedNotice moduleId={GATE_MODULE} />
         </>
       )}
