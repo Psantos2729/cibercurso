@@ -1,0 +1,36 @@
+{
+  "id": "M00-E03",
+  "title": "Detectar fuerza bruta",
+  "statement": "Un sistema registra cada intento de entrar como `ok` o `fallo`. Lee un entero `n` y luego `n` líneas con los intentos.\n\nImprime la **racha más larga** de fallos seguidos y luego, en otra línea, `BLOQUEAR` si esa racha es de 3 o más, o `NORMAL` si no.\n\nEjemplo: con `5`, `fallo`, `fallo`, `ok`, `fallo`, `ok` imprime `2` y `NORMAL`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "Intentos: fallo, fallo, ok, fallo, fallo, fallo. ¿Cuál es la racha más larga?",
+      "options": [
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "why": "El `ok` reinicia el contador: la primera racha es 2 y la segunda 3. La más larga es **3**."
+    }
+  ],
+  "hints": [
+    "Lleva dos variables: `seguidos` (la racha actual) y `peor` (la mayor vista).",
+    "Con `ok`, `seguidos` vuelve a 0. Con `fallo`, súmale 1 y actualiza `peor = max(peor, seguidos)`."
+  ],
+  "tests": [
+    {
+      "stdin": "5\nfallo\nfallo\nok\nfallo\nok\n",
+      "stdout": "2\nNORMAL\n"
+    },
+    {
+      "stdin": "6\nfallo\nfallo\nok\nfallo\nfallo\nfallo\n",
+      "stdout": "3\nBLOQUEAR\n"
+    },
+    {
+      "stdin": "2\nok\nok\n",
+      "stdout": "0\nNORMAL\n"
+    }
+  ]
+}

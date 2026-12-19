@@ -1,0 +1,82 @@
+/* Pantalla de lección */
+.lesson { width: min(760px, 100%); margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 12px; }
+.lesson__nav { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+
+.prose { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.prose h2 { font-family: var(--display); font-size: 20px; margin: 16px 0 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 8px; }
+.prose code { background: var(--bg-code); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.prose pre { background: var(--bg-code); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; overflow-x: auto; }
+.prose pre code { border: 0; padding: 0; }
+
+.runnable { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-code); overflow: hidden; }
+.runnable__code {
+  display: block; width: 100%; resize: vertical; border: 0; padding: 12px;
+  background: transparent; color: var(--text); font: 14px/1.6 var(--mono);
+}
+.runnable__bar { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
+.runnable__out { margin: 0; padding: 12px; border-top: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--green); }
+.runnable__err { color: var(--red); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.prose th { background: var(--bg-raised); color: var(--muted); font-weight: 400; }
+
+/* Recorrido paso a paso (bloques ```pasos) */
+.walk { margin: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-code); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.walk__row { display: flex; gap: 4px; align-items: flex-end; min-height: 150px; overflow-x: auto; padding-bottom: 2px; }
+.walk__cell { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 150px; gap: 2px; --c: var(--accent); }
+.walk__bar { width: 100%; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--c) 35%, transparent); border: 1px solid var(--c); transition: height .35s, background .35s; max-height: calc(100% - 40px); }
+.walk__val { font: 13px var(--mono); color: var(--c); border: 1px solid var(--c); border-radius: 4px; padding: 2px 4px; min-width: 100%; text-align: center; background: color-mix(in srgb, var(--c) 12%, transparent); }
+.walk__idx { font: 11px var(--mono); color: var(--muted); }
+.walk__cell--n { --c: var(--accent); }
+.walk__cell--c { --c: var(--amber); }
+.walk__cell--i { --c: var(--red); }
+.walk__cell--o { --c: var(--green); }
+.walk__cell--k { --c: var(--purple); }
+.walk__cell--x { --c: var(--locked); opacity: .55; }
+.walk__note { min-height: 2.6em; font-size: 14px; }
+.walk__bar-ui { display: flex; flex-wrap: wrap; gap: 8px; }
+.walk__legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.walk__dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); }
+.walk__row--text { min-height: 0; }
+.walk__row--text .walk__cell { height: auto; }
+.walk__grids { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; overflow-x: auto; }
+.walk__grid { display: grid; gap: 4px; justify-items: start; }
+.walk__grid table { border-collapse: separate; border-spacing: 3px; width: auto; }
+.walk__grid th { font-weight: normal; padding: 0 4px; border: 0; background: none; text-align: center; }
+.walk__grid td { padding: 0; border: 0; }
+.walk__grid td .walk__val { display: block; min-width: 34px; }
+.runnable .files { padding: 8px 12px; }
+
+/* Escena: tu robot frente al jefe del módulo */
+.scene {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 12px;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 179, 71, 0.08));
+}
+.scene__me { position: relative; }
+.scene__robot { display: block; filter: drop-shadow(0 0 8px rgba(255, 179, 71, 0.35)); }
+.scene__text { margin: 0; align-self: center; text-align: center; }
+.scene__bosses { display: flex; gap: 8px; align-items: end; }
+.scene__boss { display: block; filter: drop-shadow(0 0 8px rgba(255, 146, 87, 0.4)); transition: transform 0.5s, opacity 0.5s; }
+.scene--end { padding: 18px 14px 10px; margin-top: 16px; }
+.scene__bubble {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; white-space: nowrap;
+  padding: 4px 10px; border-radius: 12px; background: var(--text); color: var(--bg);
+  font: 700 13px var(--display); animation: bubble-pop 0.35s ease-out both;
+}
+.scene__bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  border: 6px solid transparent; border-top-color: var(--text);
+}
+.scene--cheer .scene__robot { animation: robot-hop 0.6s ease-out 2; }
+.scene--cheer .scene__boss { transform: rotate(14deg) translateY(4px); opacity: 0.55; }
+.scene--cheer .scene__text { color: var(--green); }
+@keyframes bubble-pop { from { opacity: 0; transform: scale(0.6) translateY(6px); } }
+@keyframes robot-hop { 40% { transform: translateY(-10px); } }
+
+/* Explicación en español de un error de Python */
+.error-explain { margin-top: 8px; padding: 10px 12px; border-top: 1px solid var(--line); border-left: 3px solid var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); font-size: 14px; }
+.error-explain p { margin: 0 0 4px; }
+.error-explain__title { font-family: var(--mono); color: var(--red); }
+.error-explain__hint { color: var(--amber); margin: 0; }

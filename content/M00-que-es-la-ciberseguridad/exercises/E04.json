@@ -1,0 +1,36 @@
+{
+  "id": "M00-E04",
+  "title": "Contar puertas abiertas",
+  "statement": "Lee `n` y luego `n` líneas con el formato `servicio estado`, donde el estado es `on` u `off`.\n\nImprime cuántos servicios están encendidos y, en la siguiente línea, sus nombres en el mismo orden, separados por espacios. Si ninguno está encendido, la segunda línea dice `ninguno`.\n\nEjemplo: con `3`, `web on`, `ftp off`, `ssh on` imprime `2` y `web ssh`.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué da `\"ssh on\".split()`?",
+      "options": [
+        "[\"ssh on\"]",
+        "[\"ssh\", \"on\"]",
+        "\"ssh\""
+      ],
+      "answer": 1,
+      "why": "`split()` sin argumentos corta en los espacios y devuelve una **lista** de palabras."
+    }
+  ],
+  "hints": [
+    "`nombre, estado = input().split()` separa la línea en dos.",
+    "Guarda los encendidos en una lista y al final usa `\" \".join(lista)`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nweb on\nftp off\nssh on\n",
+      "stdout": "2\nweb ssh\n"
+    },
+    {
+      "stdin": "2\nftp off\ntelnet off\n",
+      "stdout": "0\nninguno\n"
+    },
+    {
+      "stdin": "4\nweb on\ndns on\nsmb on\nrdp off\n",
+      "stdout": "3\nweb dns smb\n"
+    }
+  ]
+}

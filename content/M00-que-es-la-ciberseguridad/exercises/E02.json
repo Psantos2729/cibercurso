@@ -1,0 +1,40 @@
+{
+  "id": "M00-E02",
+  "title": "Calcular el riesgo",
+  "statement": "Lee la **probabilidad** y el **impacto** (enteros de 1 a 5, uno por línea). Imprime el riesgo (`probabilidad × impacto`) y su nivel, separados por un espacio:\n\n- `alto` si el riesgo es 15 o más,\n- `medio` si es de 7 a 14,\n- `bajo` si es 6 o menos.\n\nEjemplo: con `4` y `5` imprime `20 alto`.",
+  "starter": "p = int(input())\ni = int(input())\n",
+  "predict": [
+    {
+      "question": "Con probabilidad 2 e impacto 3, ¿qué nivel corresponde?",
+      "options": [
+        "bajo",
+        "medio",
+        "alto"
+      ],
+      "answer": 0,
+      "why": "2 × 3 = 6, y 6 o menos es **bajo**."
+    }
+  ],
+  "hints": [
+    "Primero calcula `r = p * i`.",
+    "Revisa de mayor a menor: `if r >= 15`, luego `elif r >= 7`, luego `else`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\n5\n",
+      "stdout": "20 alto\n"
+    },
+    {
+      "stdin": "2\n3\n",
+      "stdout": "6 bajo\n"
+    },
+    {
+      "stdin": "3\n5\n",
+      "stdout": "15 alto\n"
+    },
+    {
+      "stdin": "1\n7\n",
+      "stdout": "7 medio\n"
+    }
+  ]
+}

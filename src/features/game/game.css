@@ -1,0 +1,99 @@
+/* Personaje, XP y ranking */
+.xpbadge { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.xpbadge .progress { width: 72px; }
+.xpbadge__lvl { font: 700 12px var(--brand); color: var(--amber); }
+
+.panel.character { flex-direction: row; align-items: center; gap: 28px; }
+.character__robot { flex: none; filter: drop-shadow(0 0 10px rgba(255, 179, 71, 0.35)); }
+.character__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.character__form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.character__form label { flex-basis: 100%; }
+.character__form .input { flex: 1 1 180px; min-width: 0; }
+.character__colors { display: flex; gap: 6px; }
+.swatch { width: 26px; height: 26px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+.swatch[aria-checked='true'] { border-color: var(--text); box-shadow: var(--glow); }
+
+.ranking { width: min(820px, 100%); margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+.ranking__tabs { display: flex; gap: 8px; }
+.ranking__tab { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; color: var(--muted); font: 13px var(--sans); cursor: pointer; }
+.ranking__tab[aria-selected='true'] { color: var(--text); border-color: var(--accent); box-shadow: var(--glow); }
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.board__row { display: grid; grid-template-columns: 28px 30px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 8px; }
+.board__row--me { background: rgba(255, 179, 71, 0.1); outline: 1px solid var(--line-strong); }
+.board__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board__xp { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green); }
+.xp-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
+.xp-rules li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 4px 0; }
+
+@media (max-width: 760px) {
+  .xpbadge .progress, .xpbadge .muted { display: none; }
+  .panel.character { flex-direction: column; align-items: flex-start; }
+  .board__row { grid-template-columns: 24px 28px minmax(0, 1fr) auto; }
+  .board__row > :nth-child(4) { display: none; }
+  .xp-rules { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Taller del robot */
+.workshop { width: min(1080px, 100%); margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+.workshop__grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel.workshop__preview { align-items: center; gap: 16px; padding: 24px; background: radial-gradient(220px 180px at 50% 35%, rgba(255, 179, 71, 0.22), transparent 70%), var(--bg-raised); }
+.workshop__preview svg { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
+.workshop__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.piece {
+  display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 110px; padding: 10px 8px;
+  border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.2); color: var(--text);
+  font: 12px var(--sans); text-align: center; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.piece[aria-checked='true'] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--glow); }
+.piece:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 760px) { .workshop__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Racha y misiones (portada) */
+.quests { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
+.panel.streak { gap: 6px; position: relative; overflow: hidden; }
+.streak__flame { font-size: 30px; line-height: 1; filter: grayscale(1) opacity(0.5); transition: filter 0.4s; }
+.streak--lit .streak__flame { filter: drop-shadow(0 0 10px rgba(255, 146, 87, 0.8)); animation: flame-flicker 2.4s ease-in-out infinite; }
+.streak--lit { border-color: rgba(255, 146, 87, 0.35); }
+.streak__days { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.streak__prize { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; }
+.missions__list { gap: 12px; }
+.mission { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.mission .progress { grid-column: 2 / -1; }
+.mission__xp { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green); font-size: 13px; }
+.mission--done .mission__label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--green); }
+@keyframes flame-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .streak--lit .streak__flame { animation: none; } }
+@media (max-width: 760px) { .quests { grid-template-columns: minmax(0, 1fr); } }
+
+/* Vitrina de logros y perfil público */
+.medals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.medal { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 8px; text-align: center; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.2); opacity: 0.55; }
+.medal__disc { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 2px dashed var(--line-strong); filter: grayscale(1); }
+.medal--got { opacity: 1; border-color: rgba(255, 146, 87, 0.35); }
+.medal--got .medal__disc { filter: none; border: 2px solid var(--amber); background: radial-gradient(circle at 50% 35%, rgba(255, 146, 87, 0.25), transparent 70%); box-shadow: 0 0 14px rgba(255, 146, 87, 0.35); }
+.panel.profile { flex-direction: row; align-items: center; gap: 28px; }
+.profile__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
+.profile__stats .stat { display: flex; flex-direction: column; gap: 2px; }
+.profile__stats .stat__value { font-size: 22px; }
+a.board__row { color: var(--text); transition: background 0.15s; }
+a.board__row:hover { background: rgba(255, 179, 71, 0.07); text-shadow: none; }
+@media (max-width: 760px) { .panel.profile { flex-direction: column; align-items: flex-start; } }
+
+/* «¡Logro completado!» */
+.achv { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; background: rgba(3, 5, 12, 0.72); backdrop-filter: blur(6px); animation: hud-enter 0.2s var(--ease-out); }
+.panel.achv__card { position: relative; overflow: hidden; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; align-items: center; text-align: center; gap: 12px; padding: 28px 20px;
+  border-color: rgba(255, 146, 87, 0.5); box-shadow: 0 0 40px rgba(255, 146, 87, 0.25), var(--glow); animation: achv-pop 0.45s var(--ease-out); }
+.achv__burst { position: absolute; inset: -40%; z-index: -1; background: repeating-conic-gradient(from 0deg, rgba(255, 181, 71, 0.12) 0 10deg, transparent 10deg 30deg); animation: hud-spin 18s linear infinite; }
+.achv__title { font-size: 34px; background: linear-gradient(90deg, #ffd34a, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.achv__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.achv__item { display: grid; justify-items: center; gap: 6px; width: 150px; padding: 12px 8px; border-radius: 14px; border: 1px solid rgba(255, 146, 87, 0.35); background: rgba(0, 0, 0, 0.25); }
+.achv__robot { filter: drop-shadow(0 0 12px rgba(255, 181, 71, 0.5)); animation: robot-hop 0.6s ease-out 0.4s 2; }
+.achv__actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+@keyframes achv-pop { from { opacity: 0; transform: scale(0.8) translateY(12px); } }
+@keyframes robot-hop { 40% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .achv, .achv * { animation: none !important; } }
+@media (max-width: 760px) { .achv__title { font-size: 26px; } .achv__item { width: 130px; } }
+.missions__week { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.medal__prog { display: grid; gap: 3px; width: 100%; padding: 0 6px; }
+.medal:has(.medal__prog) { opacity: 0.8; }
+.character__links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }

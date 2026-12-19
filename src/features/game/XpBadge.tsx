@@ -1,0 +1,21 @@
+import { NavLink } from 'react-router-dom';
+import { ProgressBar } from '@/ui/primitives/ProgressBar';
+import { Robot } from '@/ui/primitives/Robot';
+import { levelOf, XP_PER_LEVEL } from './game';
+import { useLeaderboard } from './useGame';
+import './game.css';
+
+/** Robot, nivel y XP en la barra superior; lleva al ranking. */
+export function XpBadge() {
+  const { me } = useLeaderboard();
+  if (!me) return null;
+  const { level, into } = levelOf(me.xp);
+  return (
+    <NavLink to="/historial" className="xpbadge" aria-label={`Nivel ${level}, ${me.xp} XP. Ver historial`}>
+      <Robot color={me.color} gear={me.gear} size={22} />
+      <span className="xpbadge__lvl">Nv {level}</span>
+      <ProgressBar value={into} max={XP_PER_LEVEL} label="XP del nivel" />
+      <span className="muted small">{me.xp} XP</span>
+    </NavLink>
+  );
+}

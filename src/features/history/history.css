@@ -1,0 +1,12 @@
+/* Historial de exámenes y repasos (fase 4). */
+.history__table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.history__table th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-strong); padding: 6px 8px; }
+.history__table td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+.history__table tr:last-child td { border-bottom: 0; }
+.history .panel { overflow-x: auto; }
+
+/* Revisar un intento */
+.history__problem { display: flex; flex-direction: column; gap: 12px; }
+.history__pre { margin: 0; white-space: pre-wrap; background: var(--bg-code); padding: 4px 8px; border-radius: 4px; font-family: var(--mono); }
+.history__option { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0; padding: 6px 10px; border: 1px solid transparent; border-radius: 6px; }
+.history__option--picked { border-color: var(--line-strong); background: rgba(255, 179, 71, 0.06); }

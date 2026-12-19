@@ -1,0 +1,157 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "El riesgo más alto",
+      "statement": "Lee `n` y luego `n` líneas con `nombre probabilidad impacto` (enteros de 1 a 5). Imprime el nombre del riesgo con mayor `probabilidad × impacto` y su valor, separados por un espacio. Si hay empate, gana el que apareció primero.",
+      "cases": [
+        {
+          "stdin": "3\nphishing 4 4\nincendio 1 5\nvirus 3 5\n",
+          "n": 2,
+          "h": "8cff8d3998a319874f987a507c0478995a76c709630cd04e14cad02c15fcbb74"
+        },
+        {
+          "stdin": "2\nusb 2 2\nwifi 1 4\n",
+          "n": 2,
+          "h": "3979202398c38d1eb30587194992f5b70b8a93f8b0688c5f05a98696ca819ad0"
+        },
+        {
+          "stdin": "4\na 1 1\nb 5 5\nc 5 5\nd 2 3\n",
+          "n": 2,
+          "h": "189d0390c746dd0a843ba9c4c153cd0af731f9b1ec78e6ba81f8e93a40c89150"
+        },
+        {
+          "stdin": "1\nsolo 3 3\n",
+          "n": 2,
+          "h": "87ac54068fbf3d9458e473e8a033c7c5ce0b12cd73d078ed9e1664ba1112527a"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Resumen CIA",
+      "statement": "Lee `n` y luego `n` eventos, cada uno `leida`, `modificada` o `caida`. Imprime tres líneas: `confidencialidad X`, `integridad Y` y `disponibilidad Z`, con cuántos eventos rompieron cada propiedad.",
+      "cases": [
+        {
+          "stdin": "4\nleida\ncaida\nleida\nmodificada\n",
+          "n": 6,
+          "h": "3aa2a789bea415531fa61ab707ae9ee0137746cc1b20a2b172d82478999680ae"
+        },
+        {
+          "stdin": "1\ncaida\n",
+          "n": 6,
+          "h": "cfb79db6a7172bfe88c41be2ed2fe38d4da8f3458f148aab05a9e417b7139056"
+        },
+        {
+          "stdin": "5\nmodificada\nmodificada\nmodificada\nleida\nmodificada\n",
+          "n": 6,
+          "h": "13b798f1e247ee14b14733ae603f82e3e7490a4eb01b3a795ba6f4bf0745b790"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Bloqueo por intentos",
+      "statement": "Lee `n` y luego `n` líneas `usuario resultado` (resultado `ok` o `fallo`). Un usuario queda bloqueado cuando acumula **3 fallos seguidos** (un `ok` suyo reinicia su cuenta). Imprime los usuarios bloqueados en el orden en que se bloquearon, uno por línea, o `nadie` si no hay.",
+      "cases": [
+        {
+          "stdin": "7\nana fallo\nleo fallo\nana fallo\nleo ok\nana fallo\nleo fallo\nleo fallo\n",
+          "n": 1,
+          "h": "24d4b96f58da6d4a8512313bbd02a28ebf0ca95dec6e4c86ef78ce7f01e788ac"
+        },
+        {
+          "stdin": "3\nx fallo\nx ok\nx fallo\n",
+          "n": 1,
+          "h": "31f4440284e9e6a5b4ff8e5888fb44c99f8cc00b9cb1187cbfebbfb3e9c3f4d5"
+        },
+        {
+          "stdin": "6\nb fallo\nb fallo\na fallo\nb fallo\na fallo\na fallo\n",
+          "n": 2,
+          "h": "beedb4a7ba34c4ea09727022655dd743d5dda2940f1c8e4ec56ff2904324026c"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Un ataque deja la página del colegio caída durante la semana de exámenes. ¿Qué propiedad se rompió?",
+      "options": [
+        "Confidencialidad",
+        "Integridad",
+        "Disponibilidad",
+        "Ninguna"
+      ],
+      "h": "f14f545d1053db78751e47e58007730886fb20546009b72245f96942fe5589c6"
+    },
+    {
+      "question": "Una contraseña repetida en varios sitios es, en el vocabulario de riesgo, un(a)…",
+      "options": [
+        "activo",
+        "amenaza",
+        "vulnerabilidad",
+        "control"
+      ],
+      "h": "1673a1c7cb463ef398fc433584702ce2247613416d9f0754a26e752b4779b538"
+    },
+    {
+      "question": "Contratar un seguro contra robo de equipos es una forma de…",
+      "options": [
+        "reducir el riesgo",
+        "evitar el riesgo",
+        "transferir el riesgo",
+        "aceptar el riesgo"
+      ],
+      "h": "0641d100c1cc9835dc1f949d14fad64c6298bcece0c2b77044dd4bae45e8cde5"
+    },
+    {
+      "question": "Un programa de notas que da permiso de administrador a todos los alumnos viola el principio de…",
+      "options": [
+        "defensa en profundidad",
+        "mínimo privilegio",
+        "falla segura",
+        "disponibilidad"
+      ],
+      "h": "34a9a8f85a6c82bea86356c80f8a458a94014cb824584dc8df195353068b3825"
+    },
+    {
+      "question": "¿Qué hace legal una prueba de penetración?",
+      "options": [
+        "Usar herramientas conocidas",
+        "No causar daños",
+        "El permiso explícito del dueño del sistema",
+        "Reportar después lo encontrado"
+      ],
+      "h": "4cd734ea92d1453a1b6b4e061a6de8ea07519858c0997b4e0ad4a41bb14949eb"
+    },
+    {
+      "question": "Si una cerradura electrónica se queda abierta cuando se va la luz, viola el principio de…",
+      "options": [
+        "falla segura",
+        "mínimo privilegio",
+        "seguridad por oscuridad",
+        "confidencialidad"
+      ],
+      "h": "c92e252430f313e49599d55204595ba80383ddf391b907b019a6224d51b9bf8c"
+    },
+    {
+      "question": "Un riesgo con probabilidad 2 e impacto 5 vale…",
+      "options": [
+        "7",
+        "10",
+        "25",
+        "3"
+      ],
+      "h": "aff6819e374dbd68119ad2228433a4ded5c909fdc8af68775cf3739deaf81bc9"
+    },
+    {
+      "question": "Apagar los servicios que nadie usa reduce…",
+      "options": [
+        "la superficie de ataque",
+        "la integridad",
+        "el impacto de todo ataque",
+        "la necesidad de respaldos"
+      ],
+      "h": "8bfe2a2efec6327e8926e8a3d9fb19caeb7071f39deb7f71e6192421363234a3"
+    }
+  ]
+}
