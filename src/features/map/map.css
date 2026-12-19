@@ -1,0 +1,84 @@
+/* Mapa: sendero de expedición y detalle a la izquierda, puerta del examen a la derecha */
+.map {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  align-items: start;
+}
+.map > .gate { grid-column: 2; grid-row: 1 / span 2; }
+
+.panel.route { display: none; }
+.route__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.route__item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 18px 36px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text);
+  font: 13px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.route__item { transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.route__item:hover { background: rgba(255, 179, 71, 0.07); }
+.route__item[aria-current='true'] { border-color: var(--accent); background: rgba(255, 179, 71, 0.12); box-shadow: var(--glow); }
+.route__icon { color: var(--muted); }
+.route__id { color: var(--muted); }
+.route__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.route__score { font-size: 12px; color: var(--muted); }
+
+.route__item--mastered .route__icon,
+.route__item--mastered .route__score { color: var(--green); }
+.route__item--in_progress .route__icon,
+.route__item--available .route__icon,
+.route__item--in_progress .route__score { color: var(--amber); }
+.route__item--reopened .route__icon,
+.route__item--reopened .route__score { color: var(--red); }
+.route__item--due .route__icon,
+.route__item--due .route__score { color: var(--amber); }
+.route__item--locked { color: var(--locked); }
+
+.detail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.detail__head { display: flex; flex-direction: column; gap: 8px; }
+.detail__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.gate { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--topbar-h) + 8px); }
+
+@media (max-width: 1000px) {
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .map > .gate { grid-column: 1; grid-row: auto; position: static; }
+}
+
+@media (max-width: 760px) {
+  .map { padding: 16px; }
+  .panel.route { display: flex; }
+  .detail__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.boss-line { display: flex; gap: 10px; align-items: center; }
+.boss-line svg { flex: none; }
+.gate__boss { display: flex; gap: 12px; align-items: center; }
+.gate__boss svg { flex: none; filter: drop-shadow(0 0 8px rgba(255, 146, 87, 0.45)); }
+
+/* Carta de navegación: mar que se desliza de lado, islas, barco */
+.zonemap { position: relative; padding: 0; height: 440px; overflow-x: auto; background: var(--bg-2, #0e1520); }
+.zonemap__world { position: relative; width: 980px; height: 440px; }
+.zonemap__lines { position: absolute; inset: 0; }
+.zone { position: absolute; width: 170px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: center; cursor: pointer; }
+.zone__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line-strong); background: var(--panel); font: 600 14px var(--mono); }
+.zone--done .zone__dot { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.zone--now .zone__dot { width: 72px; height: 72px; border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
+.zone--now, .zone--done { color: var(--text); }
+.zone:hover .zone__dot, .zone:focus-visible .zone__dot, .zone[aria-current='true'] .zone__dot { box-shadow: 0 0 0 3px var(--accent); outline: none; }
+.zone__name { font-weight: 600; }
+.zone__sub { font-size: 12px; color: var(--muted); }

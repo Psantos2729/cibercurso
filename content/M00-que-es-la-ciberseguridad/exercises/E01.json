@@ -1,0 +1,36 @@
+{
+  "id": "M00-E01",
+  "title": "¿Qué propiedad se rompió?",
+  "statement": "Lee una palabra que describe lo que le pasó a la información y escribe qué propiedad de la tríada CIA se rompió:\n\n| Entrada | Salida |\n| --- | --- |\n| `leida` | `confidencialidad` |\n| `modificada` | `integridad` |\n| `caida` | `disponibilidad` |\n\nEjemplo: con `modificada` imprime `integridad`.",
+  "starter": "evento = input()\n",
+  "predict": [
+    {
+      "question": "Alguien cambia tu nota de 60 a 95 en el sistema del colegio. ¿Qué se rompió?",
+      "options": [
+        "Confidencialidad",
+        "Integridad",
+        "Disponibilidad"
+      ],
+      "answer": 1,
+      "why": "La información sigue disponible y quizá nadie más la vio, pero **ya no es la correcta**: eso es integridad."
+    }
+  ],
+  "hints": [
+    "Usa `if`, `elif` y `else` comparando con `==`.",
+    "Ejemplo: `if evento == \"leida\": print(\"confidencialidad\")`."
+  ],
+  "tests": [
+    {
+      "stdin": "leida\n",
+      "stdout": "confidencialidad\n"
+    },
+    {
+      "stdin": "modificada\n",
+      "stdout": "integridad\n"
+    },
+    {
+      "stdin": "caida\n",
+      "stdout": "disponibilidad\n"
+    }
+  ]
+}

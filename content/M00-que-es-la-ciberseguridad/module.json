@@ -1,0 +1,33 @@
+{
+  "id": "M00",
+  "slug": "que-es-la-ciberseguridad",
+  "position": 0,
+  "title": "Qué es la ciberseguridad",
+  "summary": "La tríada CIA, activos, amenazas y riesgo; pensar como atacante con ética; Python como herramienta.",
+  "prerequisites": [],
+  "concepts": [
+    "tríada CIA",
+    "activo, amenaza, vulnerabilidad",
+    "riesgo = probabilidad × impacto",
+    "modelo de amenazas",
+    "ética y permiso",
+    "Python de repaso"
+  ],
+  "sources": [
+    "CS50 Introduction to Cybersecurity, Harvard (CC BY-NC-SA 4.0): idea general del curso, redacción propia",
+    "CyBOK v1.1, áreas Introducción y Gestión de riesgos (OGL v3, © Crown Copyright, NCSC 2021)",
+    "NIST SP 800-30 Rev. 1, Guía de evaluación de riesgos (dominio público)",
+    "Berkeley CS161, capítulo de principios de seguridad (referencia)"
+  ],
+  "boss": {
+    "title": "Matriz de riesgos de un colegio",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

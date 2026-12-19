@@ -1,0 +1,13 @@
+{
+  "id": "M00-E05",
+  "title": "La primera bandera",
+  "statement": "Un compañero te dejó este mensaje escrito al revés:\n\n```\n}erpmeis_osimrep_noc{FTC\n```\n\nUsa el editor de Python para darle la vuelta y pega la bandera completa (con `CTF{` y `}`).",
+  "starter": "s = \"}erpmeis_osimrep_noc{FTC\"\nprint(s)\n",
+  "hints": [
+    "En Python, `s[::-1]` da la cadena al revés.",
+    "La bandera empieza con `CTF{` y termina con `}`."
+  ],
+  "flag": "d84128c0370c1d998d8444d535c27f8f77c0c52c6ca18e8bc914aced5ff09cff",
+  "tests": [],
+  "predict": []
+}

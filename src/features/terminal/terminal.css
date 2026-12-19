@@ -1,0 +1,6 @@
+.term { background: var(--bg-code); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font: 14px/1.5 var(--mono); max-height: 420px; overflow-y: auto; }
+.term__out { margin: 0; white-space: pre-wrap; color: var(--text); }
+.term__line { display: flex; gap: 8px; align-items: center; }
+.term__prompt { color: var(--green); white-space: nowrap; }
+.term__in { flex: 1; min-width: 0; background: none; border: 0; color: var(--text); font: inherit; outline: none; }
+.term:focus-within { border-color: var(--accent); }
