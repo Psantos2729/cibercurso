@@ -70,15 +70,37 @@
 .gate__boss { display: flex; gap: 12px; align-items: center; }
 .gate__boss svg { flex: none; filter: drop-shadow(0 0 8px rgba(255, 146, 87, 0.45)); }
 
-/* Carta de navegación: mar que se desliza de lado, islas, barco */
-.zonemap { position: relative; padding: 0; height: 440px; overflow-x: auto; background: var(--bg-2, #0e1520); }
-.zonemap__world { position: relative; width: 880px; margin: 0 auto; height: 440px; }
-.zonemap__lines { position: absolute; inset: 0; }
-.zone { position: absolute; width: 170px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: center; cursor: pointer; }
-.zone__dot { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line-strong); background: var(--panel); font: 600 14px var(--mono); }
-.zone--done .zone__dot { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
-.zone--now .zone__dot { width: 72px; height: 72px; border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
-.zone--now, .zone--done { color: var(--text); }
-.zone:hover .zone__dot, .zone:focus-visible .zone__dot, .zone[aria-current='true'] .zone__dot { box-shadow: 0 0 0 3px var(--accent); outline: none; }
-.zone__name { font-weight: 600; }
-.zone__sub { font-size: 12px; color: var(--muted); }
+/* Mapa de zonas: pantalla del centro de operaciones (cuadrícula, líneas de escaneo y nodos de la red) */
+.soc { padding: 0; overflow: hidden; }
+.soc__bar { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); }
+.soc__bar > :nth-child(2) { margin-left: auto; }
+.soc__live { color: var(--green); }
+.soc__live::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--green); animation: soc-pulse 1.6s ease-in-out infinite; }
+.soc__screen { position: relative; overflow-x: auto; background:
+  linear-gradient(rgba(255, 179, 71, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(90deg, rgba(255, 179, 71, 0.05) 1px, transparent 1px) 0 0 / 40px 40px, #090d14; }
+.soc__screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.18) 3px 4px); }
+.soc__world { position: relative; width: 880px; height: 470px; margin: 0 auto; }
+.soc__links { position: absolute; inset: 0; width: 100%; height: 100%; }
+.soc__link { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+.soc__link--on { stroke: var(--accent); stroke-dasharray: 10 8; filter: drop-shadow(0 0 4px rgba(255, 179, 71, 0.6)); animation: soc-flow 1.2s linear infinite; }
+.node { position: absolute; width: 180px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: rgba(13, 19, 29, 0.94); color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.node__fx { position: absolute; bottom: calc(100% - 4px); left: 50%; width: 128px; height: 104px; translate: -50% 0; }
+.fx-canvas { image-rendering: pixelated; pointer-events: none; }
+.node__head { display: flex; justify-content: space-between; font: 11px var(--mono); letter-spacing: 0.06em; }
+.node__tag { text-transform: uppercase; }
+.node__name { font-weight: 600; color: var(--text); }
+.node__sub { font-size: 11px; }
+.node__leds { display: flex; gap: 5px; }
+.led { width: 18px; height: 6px; border-radius: 2px; background: var(--line-strong); }
+.led--ok { background: var(--green); box-shadow: 0 0 6px rgba(61, 220, 151, 0.6); }
+.led--open { background: var(--accent); box-shadow: 0 0 6px rgba(255, 179, 71, 0.6); }
+.node--done { border-color: rgba(61, 220, 151, 0.5); }
+.node--done .node__tag { color: var(--green); }
+.node--now { border-color: var(--accent); box-shadow: var(--glow); }
+.node--now .node__tag { color: var(--accent); }
+.node--far { opacity: 0.7; }
+.node:hover, .node:focus-visible, .node[aria-current='true'] { outline: 2px solid var(--accent); outline-offset: 2px; opacity: 1; }
+@keyframes soc-flow { to { stroke-dashoffset: -18; } }
+@keyframes soc-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .soc__link--on, .soc__live::before { animation: none; } }
