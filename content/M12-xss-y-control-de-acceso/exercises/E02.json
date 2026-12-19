@@ -1,0 +1,31 @@
+{
+  "id": "M12-E02",
+  "title": "Revisar comentarios",
+  "statement": "Lee `n` comentarios de un foro. Para cada uno, en minúsculas, imprime `XSS` si contiene `<script`, `javascript:` o un atributo de evento (la palabra `on` seguida de letras y luego `=`, como `onerror=` u `onload =`, con espacios opcionales antes del `=`); o `ok` si no. Al final imprime `peligrosos X`.",
+  "starter": "import re\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Basta con bloquear `<script>` para evitar XSS?",
+      "options": [
+        "Sí",
+        "No: `<img onerror=...>` y `javascript:` también ejecutan código"
+      ],
+      "answer": 1,
+      "why": "Hay muchas formas de ejecutar JavaScript. Por eso la defensa real es **escapar**, no filtrar."
+    }
+  ],
+  "hints": [
+    "Para los eventos: `re.search(r\"\\bon[a-z]+\\s*=\", comentario)`.",
+    "Combina las tres condiciones con `or`."
+  ],
+  "tests": [
+    {
+      "stdin": "4\nBuen trabajo!\n<SCRIPT>alert(1)</script>\n<img src=x OnError = \"x()\">\nlas canciones son buenas\n",
+      "stdout": "ok\nXSS\nXSS\nok\npeligrosos 2\n"
+    },
+    {
+      "stdin": "2\n<a href=\"javascript:alert(1)\">ver</a>\nconfirmación de asistencia\n",
+      "stdout": "XSS\nok\npeligrosos 1\n"
+    }
+  ]
+}

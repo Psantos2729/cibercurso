@@ -1,0 +1,32 @@
+{
+  "id": "M13-E04",
+  "title": "Errores que no hablan",
+  "statement": "Escribe un login que responda lo mismo cuando el usuario no existe y cuando la clave es incorrecta. Lee `u` cuentas `usuario clave`, luego `n` intentos `usuario clave`. Para cada intento imprime `bienvenido` o `usuario o clave incorrectos`.\n\nAdemás, al final imprime el **registro interno**: `registro: X usuarios inexistentes, Y claves incorrectas`.",
+  "starter": "u = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué gana un atacante si el login dice «ese usuario no existe»?",
+      "options": [
+        "Nada",
+        "Puede averiguar qué usuarios existen",
+        "La contraseña"
+      ],
+      "answer": 1,
+      "why": "Con eso arma una lista de usuarios reales para atacar después (**enumeración**)."
+    }
+  ],
+  "hints": [
+    "Guarda las cuentas en un diccionario.",
+    "Lleva dos contadores para el registro, pero muestra al usuario un solo mensaje para ambos fallos."
+  ],
+  "tests": [
+    {
+      "stdin": "2\nana gato\nleo perro\n4\nana gato\nana mal\nzoe x\nleo perro\n",
+      "stdout": "bienvenido\nusuario o clave incorrectos\nusuario o clave incorrectos\nbienvenido\nregistro: 1 usuarios inexistentes, 1 claves incorrectas\n"
+    },
+    {
+      "stdin": "1\na b\n1\nc d\n",
+      "stdout": "usuario o clave incorrectos\nregistro: 1 usuarios inexistentes, 0 claves incorrectas\n"
+    }
+  ]
+}

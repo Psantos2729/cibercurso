@@ -1,0 +1,36 @@
+{
+  "id": "M11-E02",
+  "title": "Ver la consulta envenenada",
+  "statement": "Un programa vulnerable arma así su consulta:\n\n```\n\"SELECT * FROM usuarios WHERE usuario = '\" + usuario + \"' AND clave = '\" + clave + \"'\"\n```\n\nLee el usuario y la clave e imprime la consulta resultante. En la línea siguiente imprime `INYECCION` si la entrada (usuario o clave) contiene una comilla simple `'` o `--`, o `normal` si no.",
+  "starter": "usuario = input()\nclave = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué hace `--` en SQL?",
+      "options": [
+        "Resta",
+        "Empieza un comentario hasta el final de la línea",
+        "Nada"
+      ],
+      "answer": 1,
+      "why": "Todo lo que sigue a `--` se ignora: así el atacante borra la condición de la clave."
+    }
+  ],
+  "hints": [
+    "Arma el texto igual que el programa vulnerable y muéstralo con `print`.",
+    "Revisa `\"'\" in usuario + clave or \"--\" in usuario + clave`."
+  ],
+  "tests": [
+    {
+      "stdin": "ana\ngato123\n",
+      "stdout": "SELECT * FROM usuarios WHERE usuario = 'ana' AND clave = 'gato123'\nnormal\n"
+    },
+    {
+      "stdin": "admin' --\nx\n",
+      "stdout": "SELECT * FROM usuarios WHERE usuario = 'admin' --' AND clave = 'x'\nINYECCION\n"
+    },
+    {
+      "stdin": "x\n' OR '1'='1\n",
+      "stdout": "SELECT * FROM usuarios WHERE usuario = 'x' AND clave = '' OR '1'='1'\nINYECCION\n"
+    }
+  ]
+}

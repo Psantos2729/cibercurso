@@ -1,0 +1,36 @@
+{
+  "id": "M10-E02",
+  "title": "Decodificar la consulta",
+  "statement": "Lee una URL completa. Imprime la ruta y luego cada parámetro de la consulta como `nombre = valor`, **decodificado** (con `%` y `+`), en el orden en que aparecen. Si un parámetro se repite, imprime cada aparición. Si no hay consulta, después de la ruta imprime `sin parametros`.",
+  "starter": "from urllib.parse import urlparse, parse_qsl\nurl = input()\n",
+  "predict": [
+    {
+      "question": "¿Qué es `%20` en una URL?",
+      "options": [
+        "El número 20",
+        "Un espacio",
+        "Un signo %"
+      ],
+      "answer": 1,
+      "why": "`20` hex = 32 = el **espacio** en ASCII."
+    }
+  ],
+  "hints": [
+    "`urlparse(url)` da `.path` y `.query`.",
+    "`parse_qsl(query)` devuelve una lista de pares ya decodificados, en orden."
+  ],
+  "tests": [
+    {
+      "stdin": "https://colegio.edu/buscar?q=hola+mundo&tipo=libro\n",
+      "stdout": "/buscar\nq = hola mundo\ntipo = libro\n"
+    },
+    {
+      "stdin": "https://x.com/a?n=CTF%7Bx%7D&n=%3Cscript%3E\n",
+      "stdout": "/a\nn = CTF{x}\nn = <script>\n"
+    },
+    {
+      "stdin": "https://x.com/inicio\n",
+      "stdout": "/inicio\nsin parametros\n"
+    }
+  ]
+}

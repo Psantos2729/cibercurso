@@ -1,0 +1,35 @@
+{
+  "id": "M13",
+  "slug": "programar-seguro",
+  "position": 13,
+  "title": "Programar seguro",
+  "summary": "Validar toda entrada, recorrido de rutas (../), errores que no revelan nada, secretos fuera del código y dependencias confiables.",
+  "prerequisites": [
+    "M12"
+  ],
+  "concepts": [
+    "validación con lista blanca",
+    "recorrido de rutas",
+    "manejo de errores seguro",
+    "secretos en el código",
+    "dependencias y cadena de suministro",
+    "aleatoriedad segura"
+  ],
+  "sources": [
+    "OpenSSF LFD121 Developing Secure Software, repositorio ossf/secure-sw-dev-fundamentals (CC BY 4.0): ideas adaptadas, redacción propia",
+    "OWASP Top 10 y Cheat Sheets de validación de entradas y manejo de errores (CC BY-SA 4.0)",
+    "CyBOK v1.1, área Seguridad de software (OGL v3, © Crown Copyright, NCSC 2021)",
+    "MIT 6.5660 (OCW, CC BY-NC-SA 4.0), clases de seguridad de software (referencia)"
+  ],
+  "boss": {
+    "title": "Gólem del Código Seguro",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

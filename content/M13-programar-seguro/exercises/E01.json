@@ -1,0 +1,31 @@
+{
+  "id": "M13-E01",
+  "title": "Validar un formulario",
+  "statement": "Lee `n` registros de un formulario, cada uno en una línea `usuario edad correo`. Imprime `valido` o `invalido: CAMPO` con el **primer** campo que falle, en este orden:\n\n- `usuario`: de 3 a 16 caracteres, solo minúsculas, dígitos o `_`.\n- `edad`: solo dígitos, entre 5 y 120.\n- `correo`: cumple `[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+` completo.\n\nSi la línea no tiene exactamente 3 partes, imprime `invalido: formato`.",
+  "starter": "import re\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Qué da `re.fullmatch(r\"[a-z]+\", \"ana'\")`?",
+      "options": [
+        "Una coincidencia",
+        "None"
+      ],
+      "answer": 1,
+      "why": "`fullmatch` exige que **toda** la cadena cumpla; la comilla no es `[a-z]`."
+    }
+  ],
+  "hints": [
+    "Usa `re.fullmatch(patrón, texto)`; da `None` si no cumple.",
+    "Revisa los campos en orden y deja de revisar en el primero que falle."
+  ],
+  "tests": [
+    {
+      "stdin": "5\nana_2026 17 ana@colegio.edu\nadmin'-- 17 x@y.com\nluis 999 l@c.edu\nmia 15 mia@@c.edu\nleo 12\n",
+      "stdout": "valido\ninvalido: usuario\ninvalido: edad\ninvalido: correo\ninvalido: formato\n"
+    },
+    {
+      "stdin": "1\nab 10 a@b.c\n",
+      "stdout": "invalido: usuario\n"
+    }
+  ]
+}

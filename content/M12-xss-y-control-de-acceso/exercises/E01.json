@@ -1,0 +1,35 @@
+{
+  "id": "M12-E01",
+  "title": "Escapar a mano",
+  "statement": "Lee una línea y escápala para HTML **sin usar el módulo html**: reemplaza `&`, `<`, `>`, `\"` y `'` por `&amp;`, `&lt;`, `&gt;`, `&quot;` y `&#x27;`. Imprime el resultado.",
+  "starter": "t = input()\n",
+  "predict": [
+    {
+      "question": "¿Por qué el `&` debe reemplazarse primero?",
+      "options": [
+        "Por orden alfabético",
+        "Para no volver a escapar los `&` de las entidades nuevas",
+        "Da igual"
+      ],
+      "answer": 1,
+      "why": "Si escapas `<` primero queda `&lt;`, y luego ese `&` se volvería `&amp;lt;`."
+    }
+  ],
+  "hints": [
+    "Encadena `.replace(...)` cinco veces, empezando por `&`."
+  ],
+  "tests": [
+    {
+      "stdin": "<script>alert('hola')</script>\n",
+      "stdout": "&lt;script&gt;alert(&#x27;hola&#x27;)&lt;/script&gt;\n"
+    },
+    {
+      "stdin": "Tom & Jerry <3\n",
+      "stdout": "Tom &amp; Jerry &lt;3\n"
+    },
+    {
+      "stdin": "<img src=x onerror=\"robar()\">\n",
+      "stdout": "&lt;img src=x onerror=&quot;robar()&quot;&gt;\n"
+    }
+  ]
+}

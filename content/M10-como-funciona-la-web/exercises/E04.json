@@ -1,0 +1,32 @@
+{
+  "id": "M10-E04",
+  "title": "Auditar cabeceras",
+  "statement": "Lee `n` y luego `n` cabeceras de una respuesta (`Nombre: valor`). Imprime `falta Nombre` por cada una de estas que no esté (en este orden): `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options`. Luego imprime `sobra Nombre` por cada cabecera presente que delate tecnología: `Server` o `X-Powered-By` **si su valor tiene algún dígito** (una versión). Si todo está bien, imprime `cabeceras ok`. Los nombres no distinguen mayúsculas.",
+  "starter": "n = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Por qué conviene ocultar `Server: Apache/2.4.29`?",
+      "options": [
+        "Ocupa espacio",
+        "Le dice al atacante qué versión vulnerable buscar",
+        "Es obligatorio por ley"
+      ],
+      "answer": 1,
+      "why": "Con la versión exacta, el atacante busca sus CVE (M08)."
+    }
+  ],
+  "hints": [
+    "Guarda las cabeceras en un diccionario con el nombre en minúsculas.",
+    "Para \"tiene un dígito\": `any(c.isdigit() for c in valor)`."
+  ],
+  "tests": [
+    {
+      "stdin": "3\nServer: Apache/2.4.29\nContent-Type: text/html\nX-Content-Type-Options: nosniff\n",
+      "stdout": "falta Strict-Transport-Security\nfalta Content-Security-Policy\nsobra Server\n"
+    },
+    {
+      "stdin": "4\nstrict-transport-security: max-age=31536000\nContent-Security-Policy: default-src 'self'\nX-Content-Type-Options: nosniff\nServer: nginx\n",
+      "stdout": "cabeceras ok\n"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "problems": [
+    {
+      "id": "P1",
+      "title": "Promedios por grado",
+      "statement": "Lee `n` líneas `nombre grado nota`, guárdalas en una tabla de sqlite3 en memoria **con parámetros**, y con una consulta SQL (`GROUP BY`) imprime cada grado con su promedio redondeado a un decimal y cuántos alumnos tiene, ordenado por grado: `grado promedio cantidad`.",
+      "cases": [
+        {
+          "stdin": "4\nana 5 92\nluis 5 71\nmia 4 88\nleo 4 90\n",
+          "n": 6,
+          "h": "96ea36e817031e5660190df3f9532e0572d93d9a050f06ba6c3e36c0056d0270"
+        },
+        {
+          "stdin": "1\nx 1 100\n",
+          "n": 3,
+          "h": "dc75d7926d41fbf18b3f08af97c0224284a6af2289a54bf2d3851fb30b064d78"
+        },
+        {
+          "stdin": "3\na 3 1\nb 3 2\nc 2 3\n",
+          "n": 6,
+          "h": "ba0f69d00743ced8187b0c15512f4602b242952f4a296a8c910723bfcd6cb2c4"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Detector de inyección",
+      "statement": "Lee `n` entradas de un formulario. Para cada una imprime `bloquear` si, en minúsculas, contiene alguna de estas señales: una comilla simple, `--`, `;`, ` or `, `union`, `/*`; o `ok` si no. Al final imprime `bloqueadas X`.",
+      "cases": [
+        {
+          "stdin": "4\nana\nadmin' --\nx OR 1=1\nnotas de mayo\n",
+          "n": 6,
+          "h": "9649ff1b657417e1b771fb0639770532d50d14af7dc1cbe4e661078fa43f52c7"
+        },
+        {
+          "stdin": "2\n1; DROP TABLE x\nhola /* c */\n",
+          "n": 4,
+          "h": "da5b4bbfd03e475a7007dd08ebcece907fd0b645bfeeed18b8feecbaddc7f246"
+        },
+        {
+          "stdin": "1\ncolor\n",
+          "n": 3,
+          "h": "66604699af5549a2e096610b263509c5c06686926b31170bb69a4d7caeda955e"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Buscador seguro",
+      "statement": "Crea una tabla `libros(titulo, autor)` con las `n` filas que lees (`titulo|autor`). Luego lee `m` búsquedas: para cada una imprime los títulos cuyo título **contenga** el texto buscado (sin distinguir mayúsculas), en orden alfabético, separados por `; `, o `sin resultados`. Usa parámetros: `WHERE lower(titulo) LIKE ?` con el valor `\"%\" + texto.lower() + \"%\"`.",
+      "cases": [
+        {
+          "stdin": "3\nEl principito|Saint-Exupéry\nCien años de soledad|García Márquez\nEl túnel|Sabato\n3\nel\nSOLEDAD\n' OR '1'='1\n",
+          "n": 10,
+          "h": "a0e610ddab3b486cb44fccbe2239adb1c0612e1a0c3466b1d7dd97a307ef4fb9"
+        },
+        {
+          "stdin": "1\nA|b\n1\nz\n",
+          "n": 2,
+          "h": "6eb0447f65e50ffa3883bb8e2b41d40e478f14c5f7e66a66dc8158dca75ac2cc"
+        },
+        {
+          "stdin": "2\nB|x\nA b|y\n1\nb\n",
+          "n": 3,
+          "h": "50f7660c005f7d26d3c6ba66d814a21d01a3e822a1c91a41cd5deb1a136204df"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Cuál es la causa de fondo de la inyección SQL?",
+      "options": [
+        "Usar SQLite",
+        "Mezclar datos del usuario con el código de la consulta",
+        "No tener cortafuegos",
+        "Las contraseñas cortas"
+      ],
+      "h": "9d24f6b280f85dbe7bfe08b8f01876c1539d7a9c2a05bac0fb4406d339591a3e"
+    },
+    {
+      "question": "¿Qué hace la entrada ' OR '1'='1 en una consulta vulnerable?",
+      "options": [
+        "Borra la tabla",
+        "Hace que la condición sea siempre verdadera",
+        "Cambia la contraseña",
+        "Nada"
+      ],
+      "h": "9c985307d3d7256d3190b051cd60b76078d041a241b99edbec8767c77257700f"
+    },
+    {
+      "question": "¿Cuál es la defensa principal contra la inyección SQL?",
+      "options": [
+        "Quitar las comillas",
+        "Consultas con parámetros",
+        "Ocultar los errores",
+        "Usar POST"
+      ],
+      "h": "bad7c690ae3adcf60d702922e27d91d1ec916792e8a420e94d9b374763a9f2ee"
+    },
+    {
+      "question": "¿Cómo se defiende un ORDER BY que elige el usuario?",
+      "options": [
+        "Con ? de parámetro",
+        "Con una lista blanca de columnas permitidas",
+        "Con Base64",
+        "No se puede"
+      ],
+      "h": "904b0e23c541456d9a16cf0c00e00465041c1b189c2b32f05efcb74065c06ba8"
+    },
+    {
+      "question": "En SQL, ¿qué inicia un comentario de línea?",
+      "options": [
+        "//",
+        "#",
+        "--",
+        "%%"
+      ],
+      "h": "f461dac57ae85fa4b3780aff4219cdbf8721e6c682b94e2f91e303836db58c1d"
+    },
+    {
+      "question": "Un sitio corre \"ping \" + ip. ¿Qué entrada sería inyección de comandos?",
+      "options": [
+        "8.8.8.8",
+        "8.8.8.8; cat /etc/passwd",
+        "10.0.0.1",
+        "localhost"
+      ],
+      "h": "86dd4cac59764b2fcf4a21462d1eb2a2926f55c41ec1a6829db7bdde17b73bca"
+    },
+    {
+      "question": "¿Con qué se escribe una tupla de un solo elemento en Python?",
+      "options": [
+        "(dato)",
+        "(dato,)",
+        "[dato]",
+        "{dato}"
+      ],
+      "h": "4b5930bd5a2574f856ed14b11a63d686b8fe163e3dd9dc8051eea59fbbd95a55"
+    },
+    {
+      "question": "¿Dónde es legal practicar inyección SQL?",
+      "options": [
+        "En cualquier sitio público",
+        "En el sitio del colegio si no causas daño",
+        "En laboratorios hechos para eso o sistemas propios",
+        "En ninguna parte"
+      ],
+      "h": "dd6bd51168fd9732f3ecf459920339bda40049bcafb1671ad72b41d859c2cd14"
+    }
+  ]
+}

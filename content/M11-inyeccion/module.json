@@ -1,0 +1,35 @@
+{
+  "id": "M11",
+  "slug": "inyeccion",
+  "position": 11,
+  "title": "Inyección SQL y de comandos",
+  "summary": "SQL desde cero con sqlite3, cómo una consulta armada pegando texto se vuelve inyección, y cómo cerrarla con parámetros y listas blancas.",
+  "prerequisites": [
+    "M10"
+  ],
+  "concepts": [
+    "tablas y SELECT",
+    "consultas armadas con texto",
+    "inyección SQL",
+    "consultas con parámetros",
+    "listas blancas",
+    "inyección de comandos"
+  ],
+  "sources": [
+    "OWASP Top 10 (A03 Inyección) y SQL Injection Prevention Cheat Sheet (CC BY-SA 4.0): ideas, redacción propia",
+    "Berkeley CS161, capítulo de inyección SQL (CC BY-SA 4.0)",
+    "OpenSSF LFD121 Developing Secure Software (CC BY 4.0), sección de validación de entradas",
+    "PortSwigger Web Security Academy, SQL injection (solo enlazado)"
+  ],
+  "boss": {
+    "title": "Sierpe Inyectora",
+    "source": "propio"
+  },
+  "passScore": 85,
+  "reviewDays": [
+    3,
+    7,
+    21,
+    60
+  ]
+}

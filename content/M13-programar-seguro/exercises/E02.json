@@ -1,0 +1,32 @@
+{
+  "id": "M13-E02",
+  "title": "Bloquear el recorrido de rutas",
+  "statement": "Un servidor sirve archivos de `/srv/archivos`. Lee `n` nombres pedidos. Para cada uno, únelo a la carpeta, normalízalo con `posixpath` e imprime la ruta final si queda **dentro** de `/srv/archivos/`, o `403 ruta` si se sale (o si el pedido empieza con `/`).",
+  "starter": "import posixpath\nBASE = \"/srv/archivos\"\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "¿A dónde lleva `/srv/archivos/../../etc/passwd`?",
+      "options": [
+        "/srv/etc/passwd",
+        "/etc/passwd",
+        "/srv/archivos/etc/passwd"
+      ],
+      "answer": 1,
+      "why": "Cada `..` sube una carpeta: dos `..` desde `/srv/archivos` llegan a `/`."
+    }
+  ],
+  "hints": [
+    "`posixpath.normpath(posixpath.join(BASE, nombre))`.",
+    "Comprueba `ruta.startswith(BASE + \"/\")`, con la barra, para que `/srv/archivos_secretos` no pase."
+  ],
+  "tests": [
+    {
+      "stdin": "5\ntarea1.pdf\n../../etc/passwd\nfotos/../tarea2.pdf\n../archivos_secretos/clave.txt\n/etc/passwd\n",
+      "stdout": "/srv/archivos/tarea1.pdf\n403 ruta\n/srv/archivos/tarea2.pdf\n403 ruta\n403 ruta\n"
+    },
+    {
+      "stdin": "1\na/b/../../../x\n",
+      "stdout": "403 ruta\n"
+    }
+  ]
+}

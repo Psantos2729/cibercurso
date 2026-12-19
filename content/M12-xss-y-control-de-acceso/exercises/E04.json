@@ -1,0 +1,32 @@
+{
+  "id": "M12-E04",
+  "title": "Token CSRF",
+  "statement": "Lee `s` sesiones `sesion token`, y luego `n` peticiones `metodo sesion token` (si no trae token, la línea tiene solo dos palabras). Imprime `aceptada` o `rechazada`:\n\n- `GET` siempre se acepta (no cambia nada).\n- `POST` solo se acepta si la sesión existe y el token coincide con el de esa sesión. Compara con `hmac.compare_digest`.",
+  "starter": "import hmac\ns = int(input())\n",
+  "predict": [
+    {
+      "question": "¿Por qué la página del atacante no puede incluir el token correcto?",
+      "options": [
+        "Porque es largo",
+        "Porque la misma política de origen le impide leer las páginas del sitio",
+        "Porque está cifrado"
+      ],
+      "answer": 1,
+      "why": "El atacante puede **enviar** peticiones al sitio, pero no **leer** sus respuestas, donde va el token."
+    }
+  ],
+  "hints": [
+    "`partes = input().split()`; si `len(partes) < 3`, no hay token.",
+    "`hmac.compare_digest(token, tokens[sesion])` da `True` si son iguales."
+  ],
+  "tests": [
+    {
+      "stdin": "2\ns1 a9f3\ns2 77bc\n5\nPOST s1 a9f3\nPOST s1 77bc\nGET s2\nPOST s2\nPOST s9 a9f3\n",
+      "stdout": "aceptada\nrechazada\naceptada\nrechazada\nrechazada\n"
+    },
+    {
+      "stdin": "1\nx t\n1\nPOST x t\n",
+      "stdout": "aceptada\n"
+    }
+  ]
+}

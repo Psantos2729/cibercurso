@@ -1,0 +1,31 @@
+{
+  "id": "M13-E03",
+  "title": "Buscar secretos en el código",
+  "statement": "Lee `n` líneas de código. Imprime `linea N: NOMBRE` por cada línea (contando desde 1) que asigne un valor **entre comillas** a una variable cuyo nombre contenga (sin distinguir mayúsculas) `password`, `secret`, `token` o `api_key`. Ignora las líneas que empiezan con `#`. Al final imprime `secretos X`.",
+  "starter": "import re\nn = int(input())\n",
+  "predict": [
+    {
+      "question": "Borraste una clave del código en un commit nuevo. ¿Ya está a salvo?",
+      "options": [
+        "Sí",
+        "No: sigue en la historia de git; hay que cambiar la clave"
+      ],
+      "answer": 1,
+      "why": "Git guarda **todos** los commits. Una clave filtrada se considera comprometida: se rota."
+    }
+  ],
+  "hints": [
+    "Patrón posible: `r\"^\\s*(\\w*(password|secret|token|api_key)\\w*)\\s*=\\s*[\\\"']\"` con `re.IGNORECASE`.",
+    "El nombre de la variable es `m.group(1)`."
+  ],
+  "tests": [
+    {
+      "stdin": "6\nDB_HOST = \"10.0.0.5\"\nAPI_KEY = \"sk_live_9f8a\"\n# password = \"vieja\"\ndb_password=\"Zx9!\"\ntoken = os.environ[\"TOKEN\"]\nnombre = \"ana\"\n",
+      "stdout": "linea 2: API_KEY\nlinea 4: db_password\nsecretos 2\n"
+    },
+    {
+      "stdin": "1\n    SECRET_word = 'x'\n",
+      "stdout": "linea 1: SECRET_word\nsecretos 1\n"
+    }
+  ]
+}

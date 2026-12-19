@@ -1,0 +1,26 @@
+{
+  "id": "M13-E05",
+  "title": "Git no olvida",
+  "statement": "Un compañero subió por error la clave de una API al repositorio del club y luego la borró. Investiga la carpeta del proyecto y demuestra que la clave sigue ahí.",
+  "starter": "",
+  "terminal": {
+    "user": "ana",
+    "cwd": "/home/ana/proyecto",
+    "files": {
+      "/home/ana/proyecto/LEEME.md": "Proyecto del club de robótica.\nUn compañero subió la clave de la API por error y luego la borró. ¿De verdad se fue?\n",
+      "/home/ana/proyecto/app.py": "import os\nAPI_KEY = os.environ[\"API_KEY\"]  # ahora se lee del entorno\nprint(\"hola\")\n",
+      "/home/ana/proyecto/.gitignore": ".env\n",
+      "/home/ana/proyecto/.git/HEAD": "ref: refs/heads/main\n",
+      "/home/ana/proyecto/.git/logs/HEAD": "a1f3 commit inicial\nb7c2 agrega app.py\nc9d4 quita la clave del codigo\n",
+      "/home/ana/proyecto/.git/objetos/b7c2/app.py": "API_KEY = \"CTF{git_no_olvida}\"\nprint(\"hola\")\n",
+      "/home/ana/proyecto/.git/objetos/c9d4/app.py": "import os\nAPI_KEY = os.environ[\"API_KEY\"]\nprint(\"hola\")\n"
+    }
+  },
+  "hints": [
+    "`ls -a`: la historia de git vive en una carpeta oculta.",
+    "`.git/logs/HEAD` lista los commits. Revisa las versiones viejas de `app.py` dentro de `.git/objetos`."
+  ],
+  "flag": "56b69869dc6bcb0552b573b9c29e68f965b9511c9132344b61daa904f1add523",
+  "tests": [],
+  "predict": []
+}
