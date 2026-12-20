@@ -15,15 +15,17 @@ interface Props {
   onChange: (key: string, value: string) => void;
   next: string;
   onDone: () => void;
+  intro?: string; // explicación corta antes de los campos
 }
 
 const MIN_CHARS = 10; // shortcut: solo exige algo escrito; la revisión real del análisis llega con el examen.
 
 /** Pasos de análisis y pseudocódigo: no se avanza hasta llenar cada campo. */
-export function TextStep({ fields, values, onChange, next, onDone }: Props) {
+export function TextStep({ fields, values, onChange, next, onDone, intro }: Props) {
   const complete = fields.every((f) => (values[f.key] ?? '').trim().length >= MIN_CHARS);
   return (
     <section className="panel">
+      {intro && <p className="muted">{intro}</p>}
       {fields.map((f) => (
         <label key={f.key} className="field">
           <span className="strong">{f.label}</span>
