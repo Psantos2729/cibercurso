@@ -28,6 +28,8 @@ const ANALYSIS: Field[] = [
   { key: 'process', label: 'Proceso', hint: '¿Qué cálculos o decisiones hay entre la entrada y la salida?' },
   { key: 'edge', label: 'Casos especiales', hint: '¿Qué entradas raras podrían romperlo? (cero, negativos, texto vacío…)' },
 ];
+const ANALYSIS_INTRO = 'Antes de programar, escribe el plan con tus palabras; todavía no es código. Di qué lee el programa, qué imprime y qué decide en medio. '
+  + 'Ejemplo, para un programa que dice si un número es par: entrada, un entero n; salida, «par» o «impar»; proceso, si n % 2 == 0 es par y si no, impar; casos especiales, el 0 y los negativos.';
 const PSEUDO: Field[] = [{ key: 'pseudo', label: 'Pseudocódigo', hint: 'En inglés, como en la guía: Begin, read n, if … end if, for i ← 0 to n-1 … end for, write …, End. Las reglas están en la guía de pseudocódigo.' }];
 
 interface Props {
@@ -77,7 +79,7 @@ export function ExerciseFlow({ exercise, saved, canSave }: Props) {
       </ol>
       <div className="step-panel" key={step}>
         {now === 'entender' && <UnderstandStep exercise={exercise} onDone={forward} />}
-        {now === 'analizar' && <TextStep fields={ANALYSIS} values={notes} onChange={note} next={nextLabel} onDone={forward} />}
+        {now === 'analizar' && <TextStep fields={ANALYSIS} intro={ANALYSIS_INTRO} values={notes} onChange={note} next={nextLabel} onDone={forward} />}
         {now === 'pseudocódigo' && <TextStep fields={PSEUDO} values={notes} onChange={note} next={nextLabel} onDone={forward} />}
         {now === FLOW && <FlowStep exercise={exercise} value={notes.flow} onChange={(v) => note('flow', v)} pseudo={notes.pseudo} next={nextLabel} onDone={forward} />}
         {step === codeStep && exercise.flag && <FlagStep exercise={exercise} initialCode={saved?.code ?? exercise.starter}

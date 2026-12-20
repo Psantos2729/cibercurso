@@ -1,7 +1,7 @@
 {
   "id": "M00-E01",
   "title": "¿Qué propiedad se rompió?",
-  "statement": "Lee una palabra que describe lo que le pasó a la información y escribe qué propiedad de la tríada CIA se rompió:\n\n| Entrada | Salida |\n| --- | --- |\n| `leida` | `confidencialidad` |\n| `modificada` | `integridad` |\n| `caida` | `disponibilidad` |\n\nEjemplo: con `modificada` imprime `integridad`.",
+  "statement": "**Para qué sirve:** en un centro de operaciones llegan avisos de lo que le pasó a la información, y lo primero es clasificarlos: ¿qué se rompió? Este programa es un clasificador en miniatura: recibe una palabra que describe el evento y, con `if`/`elif`/`else`, decide a cuál propiedad de la tríada CIA corresponde. Así practicas la tríada y el patrón «si pasó esto, la respuesta es aquello», que vas a usar en todo el curso.\n\nLee una palabra que describe lo que le pasó a la información y escribe qué propiedad de la tríada CIA se rompió:\n\n| Entrada | Salida |\n| --- | --- |\n| `leida` | `confidencialidad` |\n| `modificada` | `integridad` |\n| `caida` | `disponibilidad` |\n\nEjemplo: con `modificada` imprime `integridad`.",
   "starter": "evento = input()\n",
   "predict": [
     {
