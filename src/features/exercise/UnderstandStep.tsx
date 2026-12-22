@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { marked } from 'marked';
 import type { ExerciseDef } from '@/content/types';
 import { Button } from '@/ui/primitives/Button';
+import { Reminders } from '@/ui/Reminders';
 
 /** Paso 1: leer el enunciado y predecir antes de programar. Sigue solo con todas las predicciones bien. */
 export function UnderstandStep({ exercise, onDone }: { exercise: ExerciseDef; onDone: () => void }) {
@@ -12,6 +13,7 @@ export function UnderstandStep({ exercise, onDone }: { exercise: ExerciseDef; on
     <section className="panel">
       {/* El enunciado viene de content/ en este repo, no del usuario. */}
       <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(exercise.statement, { async: false }) }} />
+      <Reminders id={exercise.id} />
       {exercise.predict.map((q, i) => (
         <fieldset key={i} className="predict">
           <legend dangerouslySetInnerHTML={{ __html: marked.parseInline(q.question, { async: false }) }} />

@@ -1,0 +1,14 @@
+/* Tarjetas de recordatorio: tablas y funciones junto al enunciado */
+.reminders { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.reminders__intro { margin: 0; }
+.reminders__card { border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: var(--radius); padding: 0 12px; background: var(--bg-code); }
+.reminders__card[open] { padding-bottom: 10px; }
+.reminders__card summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--green-hi); }
+.reminders__body { font-size: 13px; gap: 8px; overflow-x: auto; }
+.reminders__body p { margin: 0; }
+.reminders__body pre { margin: 0; font-size: 12px; }
+.reminders .prose table { font-size: 12px; }
+.reminders .prose :is(th, td) { padding: 3px 5px; }
+.reminders .prose table code { padding: 0; border: 0; background: none; color: var(--accent-hi); }
+/* Al deslizar una tabla ancha en el teléfono, la primera columna se queda a la vista. */
+.reminders .prose :is(th, td):first-child { position: sticky; left: 0; background: var(--bg-raised); }
