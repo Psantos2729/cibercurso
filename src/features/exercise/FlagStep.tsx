@@ -5,6 +5,7 @@ import { Terminal } from '@/features/terminal/Terminal';
 import { runPython, type RunResult } from '@/features/runner/runner';
 import { ErrorExplain } from '@/features/runner/ErrorExplain';
 import { Button } from '@/ui/primitives/Button';
+import { Reminders } from '@/ui/Reminders';
 import { CodeEditor } from './CodeEditor';
 
 /** Reto de bandera: investiga con la terminal o con Python y pega la bandera que encuentres. */
@@ -43,6 +44,7 @@ export function FlagStep({ exercise, initialCode, onChecked }: {
       {verdict !== null && (
         <p role="status" className={verdict ? 'ok' : 'warn'}>{verdict ? '✓ Bandera correcta.' : '× Esa no es la bandera. Revisa con calma y vuelve a intentar.'}</p>
       )}
+      <Reminders id={exercise.id} />
     </section>
   );
 }

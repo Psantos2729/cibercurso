@@ -8,6 +8,7 @@ import { warmUp } from '@/features/runner/runner';
 import { splitBlocks } from './blocks';
 import { LessonBody } from './LessonBody';
 import { LessonScene } from './LessonScene';
+import { Reminders } from '@/ui/Reminders';
 import { ProgressBar } from '@/ui/primitives/ProgressBar';
 import { useMarkLessonRead } from './useLessonProgress';
 import './lesson.css';
@@ -51,6 +52,7 @@ export function LessonPage() {
       <ProgressBar value={i + 1} max={siblings.length} label="Avance en las lecciones del módulo" />
       <h1 className="display">{lesson.title}</h1>
       <LessonScene moduleId={lesson.moduleId} />
+      <Reminders key={`r-${lesson.id}`} id={lesson.id} />
       <LessonBody blocks={blocks} />
       <LessonScene key={lesson.id} moduleId={lesson.moduleId} end />
       <nav className="lesson__nav">

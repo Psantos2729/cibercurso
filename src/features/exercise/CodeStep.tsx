@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { marked } from 'marked';
 import type { ExerciseDef } from '@/content/types';
 import { Button } from '@/ui/primitives/Button';
+import { Reminders } from '@/ui/Reminders';
 import type { RunResult } from '@/features/runner/runner';
 import { preview, runCode } from '@/features/pseudo/run';
 import { PythonPreview } from '@/features/pseudo/PythonPreview';
@@ -42,6 +43,7 @@ export function CodeStep({ exercise, initialCode, onTested }: Props) {
       <div className="split__read">
         {/* El enunciado viene de content/ en este repo, no del usuario. */}
         <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(exercise.statement, { async: false }) }} />
+        <Reminders id={exercise.id} />
         <div className="hints">
           {exercise.hints.slice(0, hintsShown).map((h, i) => (
             <p key={i} className="hints__item enter">

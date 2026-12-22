@@ -21,6 +21,8 @@ Hermana de Estudio-Labs (pylab), de la que copia la base educativa, y de prep-ol
 - `content/MXX-slug/module.json`, `lessons/NN-nombre.md`, `exercises/ENN.json`, `exam.json` (generado).
 - Ejercicio de código: `tests` públicos. Reto de bandera: `flag` (sha-256 de `node tools/hash.mjs`) y,
   si se juega en la terminal simulada, `terminal` con sus archivos falsos.
+- `recordatorios/*.md`: tarjetas con tablas y funciones ya vistas; `recordatorios/usos.json` dice en qué ejercicio, problema
+  de práctica o lección sale cada una. Todo ejercicio nuevo lleva las suyas (lo exige `reminders.test.ts`).
 - Todo ```python de una lección debe correr solo; si usa input(), empieza con `// entrada: v1 v2 …`.
 
 ## Comandos
